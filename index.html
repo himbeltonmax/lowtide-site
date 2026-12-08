@@ -469,6 +469,8 @@
   .st-btn:hover { transform: translateY(-2px); }
   .st-btn svg { width: 20px; height: 20px; flex: none; }
   .st-btn small { font-weight: 500; opacity: .7; }
+  .how-line { margin-top: 12px; font: 400 clamp(20px, 2.6vw, 26px)/1.3 var(--serif); color: var(--foam); }
+  .how-line span[aria-hidden] { opacity: .6; margin: 0 6px; }
 </style>
 </head>
 <body>
@@ -555,15 +557,7 @@
       </div>
     </div>
     </div>
-    <div class="how-steps">
-      <h2><span lang="nl">Hoe werkt het?</span><span lang="en">How does it work?</span></h2>
-      <div class="flow">
-        <div class="fl"><i>1</i><span>Open Lowtide</span></div>
-        <b class="fa" aria-hidden="true">→</b>
-        <div class="fl"><i>2</i><span lang="nl">Log in op Instagram</span><span lang="en">Log in to Instagram</span></div>
-        <b class="fa" aria-hidden="true">→</b>
-      </div>
-    </div>
+    <p class="how-line">Open Lowtide <span aria-hidden="true">→</span> <span lang="nl">Log in op Instagram</span><span lang="en">Log in to Instagram</span></p>
   </div>
 </section>
 
