@@ -496,6 +496,9 @@
   .tab-p li i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 800 13px/1 var(--sans); font-style: normal; margin-top: 1px; }
   .tab-p li i.y { background: #dcefe3; color: #2f6b4f; }
   .tab-p li i.n { background: #f6e1de; color: #b3362b; }
+  .tab-p.ex h2 { font: 700 20px/1.3 var(--sans); margin-bottom: 10px; color: var(--ink); }
+  .tab-p.ex p { font: 400 16px/1.55 var(--sans); color: var(--ink2); }
+  .tab-p.ex p + p { margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -553,16 +556,12 @@
 
 <section class="tabs-s" id="uitleg">
   <div class="tabs-in">
-    <div class="tab-bar" role="tablist">
-      <button role="tab" id="t-how" aria-controls="p-how" aria-selected="true"><span lang="nl">Hoe werkt het?</span><span lang="en">How does it work?</span></button>
-      <button role="tab" id="t-safe" aria-controls="p-safe" aria-selected="false"><span lang="nl">Veiligheid</span><span lang="en">Safety</span></button>
+    <div class="tab-p ex">
+      <h2><span lang="nl">Hoe werkt het? En is het veilig?</span><span lang="en">How does it work? And is it safe?</span></h2>
+      <p><span lang="nl">Lowtide is een filter op je eigen telefoon. Je gebruikt gewoon je eigen Instagram, YouTube en Facebook: je vrienden, berichten en stories blijven. Reels, Shorts en Ontdekken gaan dicht, zodat het eindeloze scrollen stopt.</span><span lang="en">Lowtide is a filter on your own phone. You simply use your own Instagram, YouTube and Facebook: your friends, messages and stories stay. Reels, Shorts and Explore close, so the endless scrolling stops.</span></p>
+      <p><span lang="nl">Alles gebeurt op je telefoon zelf. Lowtide heeft geen database en geen cloud, en verzamelt geen gegevens. Je wachtwoord blijft bij Instagram.</span><span lang="en">Everything happens on your phone itself. Lowtide has no database and no cloud, and collects no data. Your password stays with Instagram.</span></p>
     </div>
-    <div class="tab-p" role="tabpanel" id="p-how" aria-labelledby="t-how"><ul><li><i class="y">✓</i><span><span lang="nl">Je eigen Instagram, YouTube en Facebook</span><span lang="en">Your own Instagram, YouTube and Facebook</span></span></li><li><i class="y">✓</i><span><span lang="nl">Vrienden, berichten en stories blijven</span><span lang="en">Friends, messages and stories stay</span></span></li><li><i class="y">✓</i><span><span lang="nl">Geen Reels, Shorts of Ontdekken</span><span lang="en">No Reels, Shorts or Explore</span></span></li><li><i class="y">✓</i><span><span lang="nl">Jij kiest wie &amp; wat je ziet</span><span lang="en">You choose who &amp; what you see</span></span></li></ul></div>
-    <div class="tab-p" role="tabpanel" id="p-safe" aria-labelledby="t-safe" hidden><ul><li><i class="y">✓</i><span><span lang="nl">Filtert volledig op je eigen telefoon</span><span lang="en">Filters fully on your own phone</span></span></li><li><i class="y">✓</i><span><span lang="nl">Je wachtwoord blijft bij Instagram</span><span lang="en">Your password stays with Instagram</span></span></li><li><i class="y">✓</i><span><span lang="nl">Geen database, geen cloud</span><span lang="en">No database, no cloud</span></span></li><li><i class="y">✓</i><span><span lang="nl">Verzamelt geen gegevens</span><span lang="en">Collects no data</span></span></li></ul></div>
   </div>
-  <script>
-  (function(){var b=document.querySelectorAll('.tab-bar button');b.forEach(function(t){t.addEventListener('click',function(){b.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});});});})();
-  </script>
 </section>
 
 <section class="maker" id="maker">
