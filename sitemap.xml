@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://lowtide.eu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lowtide.eu/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://lowtide.eu/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lowtide.eu/"/>
+  </url>
+  <url>
+    <loc>https://lowtide.eu/nl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lowtide.eu/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://lowtide.eu/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lowtide.eu/"/>
+  </url>
+  <url><loc>https://lowtide.eu/filter.html</loc></url>
+  <url><loc>https://lowtide.eu/support.html</loc></url>
+  <url><loc>https://lowtide.eu/privacy.html</loc></url>
+  <url><loc>https://lowtide.eu/terms.html</loc></url>
+</urlset>
