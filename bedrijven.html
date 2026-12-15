@@ -579,6 +579,14 @@
   .pt-card .pt-sign { font-size: 15px; opacity: .85; margin: 22px 0 0; }
   .pt-li[hidden] { display: none; }
   .pt-li { display: inline-block; margin-top: 14px; color: inherit; font-weight: 700; }
+  .pt-pay { margin: 4px 0 16px; }
+  .pt-pay .btn { display: inline-flex; width: auto; }
+  .pt-pay .pt-note { margin: 10px 0 0; font-size: 15px; opacity: .85; }
+  .pt-thx { margin: 0 0 16px; padding: 18px 20px; border-radius: 16px; background: rgba(247,250,245,.14); }
+  .pt-thx[hidden] { display: none; }
+  .pt-thx h3 { margin: 0 0 6px; font-size: 22px; }
+  .pt-thx p { margin: 0 0 10px; }
+  .pt-thx a { color: inherit; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -645,7 +653,13 @@
       <li>jullie logo als partner op lowtide.eu</li>
     </ul>
     <p><b>Eenmalig €500 excl btw</b><br>1.000 positieve impact kerstcadeaus ;)<br>Elk bedrijf kan meedoen</p>
-    <p class="pt-cta">Vandaag impact maken? <a href="mailto:himbelton@gmail.com?subject=Lowtide%20partner">Stuur me een bericht</a></p>
+    <!-- Betalen partnerpakket (12-15). Mollie-betaallink van max in PARTNER_PAY_URL (script onderaan); leeg = knop opent factuur-mail. Na betalen stuurt Mollie terug naar ?partner=betaald#partner. -->
+    <div class="pt-thx" id="ptThx" hidden><h3>Bedankt, u bent partner!</h3><p>Mail ons uw logo, KvK-nummer en factuurmail. U krijgt de factuur en de links voor Android en iPhone.</p><a href="mailto:himbelton@gmail.com?subject=Lowtide%20partner%3A%20betaald&body=Bedrijfsnaam%3A%0AKvK-nummer%3A%0AFactuurmail%3A%0A%0A%28logo%20als%20bijlage%29">Mail logo en gegevens ↗</a></div>
+    <div class="pt-pay">
+      <a class="btn" id="ptPay" href="mailto:himbelton@gmail.com?subject=Lowtide%20partnerpakket&body=Bedrijfsnaam%3A%0AKvK-nummer%3A%0AFactuurmail%3A%0A%0A%28logo%20als%20bijlage%29"><img class="btn-ico" src="icon.png" alt="" width="28" height="28"><span>Word partner · €605 incl. btw</span></a>
+      <p class="pt-note">€500 + €105 btw (21%). <span id="ptPayNote">Klik en mail uw bedrijfsnaam en KvK, dan krijgt u meteen de factuur.</span><span id="ptPayNow" hidden>Direct betalen met iDEAL of creditcard.</span></p>
+    </div>
+    <p class="pt-cta">Vragen? <a href="mailto:himbelton@gmail.com?subject=Lowtide%20partner">Stuur me een bericht</a></p>
     <p class="pt-sign">Lowtide | Robin Hood for Time<br>Dagen in ontwikkeling #54<br>Dagen live #5<br>Downloads #19</p>
     <a class="pt-li" id="ptLinkedin" href="" target="_blank" rel="noopener" hidden>Bekijk de post op LinkedIn ↗</a>
   </div>
@@ -1104,6 +1118,22 @@
     box.addEventListener('click', e => { if (e.target === box || e.target.closest('.x')) close(); });
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   })();
+</script>
+<script>
+/* Partnerpakket betalen. Zet hier de Mollie-betaallink (€605,00, herbruikbaar). */
+(() => {
+  const PARTNER_PAY_URL = "";
+  const pay = document.getElementById("ptPay");
+  if (pay && /^https:\/\/([a-z0-9-]+\.)*(mollie\.com|useplink\.com)\//.test(PARTNER_PAY_URL)) {
+    pay.href = PARTNER_PAY_URL; pay.rel = "noopener";
+    document.getElementById("ptPayNote").hidden = true;
+    document.getElementById("ptPayNow").hidden = false;
+  }
+  if (new URLSearchParams(location.search).get("partner") === "betaald") {
+    const thx = document.getElementById("ptThx");
+    if (thx) { thx.hidden = false; }
+  }
+})();
 </script>
 </body>
 </html>
