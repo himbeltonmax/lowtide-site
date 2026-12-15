@@ -930,12 +930,30 @@
   const fail = (msg) => { $("soon").textContent = msg; $("soon").style.display = "block"; };
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (API.startsWith("SUPABASE_URL")) { $("soon").style.display = "block"; return; }
     const company = $("company").value.trim(), kvk = $("kvk").value.replace(/\D/g, ""), email = $("email").value.trim(), invoice = $("invoice").value.trim();
     if (!company) return fail("Enter the company name.");
     if (kvk.length !== 8) return fail("Enter an 8-digit KvK number.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Enter a valid contact email.");
     if (invoice && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(invoice)) return fail("Enter a valid invoice email, or leave it empty.");
+    // No order server yet (12-15): the order goes to max as a prefilled mail; he sends the invoice from SnelStart.
+    if (API.startsWith("SUPABASE_URL")) {
+      const body = [
+        "Lowtide order", "",
+        `Plan: ${plan === "year" ? "Yearly" : "Monthly"}`,
+        `Accounts: ${Math.max(seats(), MIN)}`,
+        `Amount: ${$("lineAmount").textContent}`,
+        `VAT 21%: ${$("vat").textContent}`,
+        `Incl. VAT: ${$("incl").textContent}`,
+        `Start date: ${$("start").value || "today"}`,
+        `Company name: ${company}`,
+        `KvK number: ${kvk}`,
+        `Contact email: ${email}`,
+        `Invoice email: ${invoice || email}`,
+      ].join("\n");
+      location.href = `mailto:himbelton@gmail.com?subject=${encodeURIComponent("Order Lowtide for companies: " + company)}&body=${encodeURIComponent(body)}`;
+      $("soon").textContent = "Your order is ready in a new email. Send that email and you get the invoice and everything to get started."; $("soon").style.display = "block";
+      return;
+    }
     const btn = document.querySelector(".pay");
     btn.disabled = true; $("soon").style.display = "none";
     try {
@@ -1083,22 +1101,6 @@
     box.addEventListener('click', e => { if (e.target === box || e.target.closest('.x')) close(); });
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   })();
-</script>
-<script>
-/* Partnerpakket betalen. Zet hier de Mollie-betaallink (€605,00, herbruikbaar). */
-(() => {
-  const PARTNER_PAY_URL = "";
-  const pay = document.getElementById("ptPay");
-  if (pay && /^https:\/\/([a-z0-9-]+\.)*(mollie\.com|useplink\.com)\//.test(PARTNER_PAY_URL)) {
-    pay.href = PARTNER_PAY_URL; pay.rel = "noopener";
-    document.getElementById("ptPayNote").hidden = true;
-    document.getElementById("ptPayNow").hidden = false;
-  }
-  if (new URLSearchParams(location.search).get("partner") === "betaald") {
-    const thx = document.getElementById("ptThx");
-    if (thx) { thx.hidden = false; }
-  }
-})();
 </script>
 </body>
 </html>
