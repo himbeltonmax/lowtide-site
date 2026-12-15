@@ -12,7 +12,7 @@ src = open('index.html', encoding='utf-8').read()
 
 swap = [
     ('<html lang="en" data-lang="en">', '<html lang="nl" data-lang="nl">'),
-    ('Lowtide · Scroll less. See more.', 'Lowtide · Scroll minder. Zie meer.'),
+    ('Lowtide app · Your social apps, calm &amp; simple', 'Lowtide app · Jouw social apps, rustig &amp; simpel'),
     ("Your own Instagram, calm. Just the people you follow, and the feed ends when you're caught up.",
      'Je eigen Instagram, rustig. Alleen wie je volgt, en de feed stopt als je bij bent.'),
     ('<meta property="og:url" content="https://lowtide.eu/">', '<meta property="og:url" content="https://lowtide.eu/nl/">'),
