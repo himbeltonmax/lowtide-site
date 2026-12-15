@@ -488,13 +488,13 @@
   /* ---------- How it works / Safety tabs ---------- */
   .tabs-s { padding: 56px 16px 8px; }
   .tabs-in { max-width: 460px; margin: 0 auto; }
-  .tab-bar { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20,50,40,.22); border: 1px solid var(--edge); margin-bottom: 18px; }
+  .tab-bar { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20,50,40,.22); border: 1px solid var(--edge); margin-bottom: 12px; }
   .tab-bar button { flex: 1; border: 0; background: none; color: var(--foam); font: 600 15px var(--sans); padding: 11px 12px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s; }
   .tab-bar button[aria-selected="true"] { background: var(--foam); color: var(--bottom); }
-  .tab-p { background: var(--foam); color: var(--ink); border-radius: 22px; padding: 22px 24px; box-shadow: 0 10px 30px rgba(20,50,40,.18); }
-  .tab-p ul { list-style: none; display: grid; gap: 12px; }
-  .tab-p li { display: flex; gap: 12px; align-items: flex-start; font: 500 16.5px/1.4 var(--sans); }
-  .tab-p li i { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 800 13px/1 var(--sans); font-style: normal; margin-top: 1px; }
+  .tab-p { background: var(--foam); color: var(--ink); border-radius: 20px; padding: 16px 20px; box-shadow: 0 10px 30px rgba(20,50,40,.18); }
+  .tab-p ul { list-style: none; display: grid; gap: 8px; }
+  .tab-p li { display: flex; gap: 12px; align-items: flex-start; font: 500 15.5px/1.35 var(--sans); }
+  .tab-p li i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 800 13px/1 var(--sans); font-style: normal; margin-top: 1px; }
   .tab-p li i.y { background: #dcefe3; color: #2f6b4f; }
   .tab-p li i.n { background: #f6e1de; color: #b3362b; }
 </style>
@@ -558,7 +558,7 @@
       <button role="tab" id="t-how" aria-controls="p-how" aria-selected="true"><span lang="nl">Hoe werkt het?</span><span lang="en">How does it work?</span></button>
       <button role="tab" id="t-safe" aria-controls="p-safe" aria-selected="false"><span lang="nl">Veiligheid</span><span lang="en">Safety</span></button>
     </div>
-    <div class="tab-p" role="tabpanel" id="p-how" aria-labelledby="t-how"><ul><li><i class="y">✓</i><span><span lang="nl">Je eigen Instagram, YouTube en Facebook</span><span lang="en">Your own Instagram, YouTube and Facebook</span></span></li><li><i class="y">✓</i><span><span lang="nl">Vrienden, berichten en stories blijven</span><span lang="en">Friends, messages and stories stay</span></span></li><li><i class="y">✓</i><span><span lang="nl">Je kiest bewuster wie &amp; wat je ziet</span><span lang="en">You choose who &amp; what you see</span></span></li><li><i class="y">✓</i><span><span lang="nl">Geen eindeloos scrollen in Reels en Shorts</span><span lang="en">No endless scrolling in Reels and Shorts</span></span></li><li><i class="y">✓</i><span><span lang="nl">Geen Ontdekken-pagina</span><span lang="en">No Explore page</span></span></li><li><i class="y">✓</i><span><span lang="nl">Geen feed die nooit ophoudt (iPhone)</span><span lang="en">No feed that never ends (iPhone)</span></span></li></ul></div>
+    <div class="tab-p" role="tabpanel" id="p-how" aria-labelledby="t-how"><ul><li><i class="y">✓</i><span><span lang="nl">Je eigen Instagram, YouTube en Facebook</span><span lang="en">Your own Instagram, YouTube and Facebook</span></span></li><li><i class="y">✓</i><span><span lang="nl">Vrienden, berichten en stories blijven</span><span lang="en">Friends, messages and stories stay</span></span></li><li><i class="y">✓</i><span><span lang="nl">Geen Reels, Shorts of Ontdekken</span><span lang="en">No Reels, Shorts or Explore</span></span></li><li><i class="y">✓</i><span><span lang="nl">Jij kiest wie &amp; wat je ziet</span><span lang="en">You choose who &amp; what you see</span></span></li></ul></div>
     <div class="tab-p" role="tabpanel" id="p-safe" aria-labelledby="t-safe" hidden><ul><li><i class="y">✓</i><span><span lang="nl">Filtert volledig op je eigen telefoon</span><span lang="en">Filters fully on your own phone</span></span></li><li><i class="y">✓</i><span><span lang="nl">Je wachtwoord blijft bij Instagram</span><span lang="en">Your password stays with Instagram</span></span></li><li><i class="y">✓</i><span><span lang="nl">Geen database</span><span lang="en">No database</span></span></li><li><i class="y">✓</i><span><span lang="nl">Verzamelt geen gegevens</span><span lang="en">Collects no data</span></span></li><li><i class="y">✓</i><span><span lang="nl">Geen cloud</span><span lang="en">No cloud</span></span></li><li><i class="y">✓</i><span><span lang="nl">Geen Lowtide-account nodig</span><span lang="en">No Lowtide account needed</span></span></li></ul></div>
   </div>
   <script>
