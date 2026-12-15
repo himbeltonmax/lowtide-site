@@ -501,6 +501,15 @@
   .tab-p.ex p + p { margin-top: 10px; }
   .tab-bar button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   .tab-bar button svg { width: 18px; height: 18px; flex: none; }
+  /* sticky header with iPhone | Android choice */
+  .bar { position: fixed; top: 0; left: 0; right: 0; max-width: none; z-index: 20; padding: 10px max(16px, calc((100vw - 1120px) / 2 + 16px)); background: rgba(90,150,118,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 14px rgba(20,50,40,.15); }
+  .bar-r { display: flex; align-items: center; gap: 8px; }
+  .tab-bar.plat { margin: 0; padding: 3px; gap: 2px; }
+  .tab-bar.plat button { flex: none; padding: 7px 11px; font-size: 13px; gap: 5px; }
+  .tab-bar.plat button svg { width: 15px; height: 15px; }
+  .tab-bar.plat .nudge { animation: nudge 1.8s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .tab-bar.plat .nudge { animation: none; } }
+  @media (max-width: 440px) { .brand-t { display: none; } .tab-bar.plat button { padding: 7px 9px; } .langs a { padding: 7px 9px; } }
 </style>
 </head>
 <body>
@@ -508,8 +517,11 @@
 <header class="hero">
   <canvas id="sea" aria-hidden="true"></canvas>
   <div class="bar">
-    <a class="brand" href="./"><img class="brand-ic" src="icon.png" alt="" width="34" height="34">Lowtide</a>
-    <nav class="langs" aria-label="Language"><a href="/nl/" hreflang="nl" data-l="nl">NL</a><a href="/" hreflang="en" data-l="en">EN</a></nav>
+    <a class="brand" href="./"><img class="brand-ic" src="icon.png" alt="" width="34" height="34"><span class="brand-t">Lowtide</span></a>
+    <div class="bar-r"><div class="tab-bar plat" role="tablist" aria-label="Phone">
+      <button role="tab" id="t-ios" aria-controls="p-ios" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>iPhone</button>
+      <button role="tab" id="t-and" aria-controls="p-and" aria-selected="false" class="nudge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</button>
+    </div><nav class="langs" aria-label="Language"><a href="/nl/" hreflang="nl" data-l="nl">NL</a><a href="/" hreflang="en" data-l="en">EN</a></nav></div>
   </div>
 
   <div class="hero-in">
@@ -558,10 +570,7 @@
 
 <section class="tabs-s" id="uitleg">
   <div class="tabs-in">
-    <div class="tab-bar" role="tablist">
-      <button role="tab" id="t-ios" aria-controls="p-ios" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>iPhone</button>
-      <button role="tab" id="t-and" aria-controls="p-and" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</button>
-    </div>
+    
     <div class="tab-p ex" role="tabpanel" id="p-ios" aria-labelledby="t-ios">
       <h2><span lang="nl">Hoe werkt het? En is het veilig?</span><span lang="en">How does it work? And is it safe?</span></h2>
       <p><span lang="nl">Je opent Instagram en YouTube in Lowtide en logt in op de eigen pagina van Instagram. Aanbevolen posts gaan eruit en je feed stopt als je bij bent.</span><span lang="en">You open Instagram and YouTube in Lowtide and log in on Instagram’s own page. Recommended posts go out and your feed stops when you’re caught up.</span></p>
@@ -574,7 +583,7 @@
     </div>
   </div>
   <script>
-  (function(){var bar=document.querySelector('.tab-bar'),b=bar.querySelectorAll('button');bar.addEventListener('click',function(){b.forEach(function(o){var on=o.getAttribute('aria-selected')!=='true';o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});});})();
+  (function(){var bar=document.querySelector('.tab-bar'),b=bar.querySelectorAll('button');bar.addEventListener('click',function(){bar.querySelectorAll('.nudge').forEach(function(n){n.classList.remove('nudge');});b.forEach(function(o){var on=o.getAttribute('aria-selected')!=='true';o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});});})();
   </script>
 </section>
 
