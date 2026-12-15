@@ -735,8 +735,7 @@
           <p class="hint" id="impactSmall"></p>
         </div>
 
-        <label for="start">Start date (today up to 21 days ahead)</label>
-        <input id="start" type="date">
+        <input id="start" type="hidden">
 
 
         <label for="company">Company name</label>
@@ -869,9 +868,9 @@
   }
 
   const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-  // Start date: today … 21 days ahead (max, 2026-11-11); default one week ahead.
+  // Start date = today; date picker removed (max 12-15).
   { const t = new Date(), m = new Date(), d = new Date(); m.setDate(m.getDate() + 21); d.setDate(d.getDate() + 7);
-    $("start").min = iso(t); $("start").max = iso(m); $("start").value = iso(d); }
+    $("start").min = iso(t); $("start").max = iso(m); $("start").value = iso(t); }
 
   function render() {
     const n = Math.max(seats(), MIN);
@@ -944,7 +943,6 @@
         `Amount: ${$("lineAmount").textContent}`,
         `VAT 21%: ${$("vat").textContent}`,
         `Incl. VAT: ${$("incl").textContent}`,
-        `Start date: ${$("start").value || "today"}`,
         `Company name: ${company}`,
         `KvK number: ${kvk}`,
         `Contact email: ${email}`,
