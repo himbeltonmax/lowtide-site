@@ -557,12 +557,24 @@
 
 <section class="tabs-s" id="uitleg">
   <div class="tabs-in">
-    <div class="tab-p ex">
+    <div class="tab-bar" role="tablist">
+      <button role="tab" id="t-ios" aria-controls="p-ios" aria-selected="true">iPhone</button>
+      <button role="tab" id="t-and" aria-controls="p-and" aria-selected="false">Android</button>
+    </div>
+    <div class="tab-p ex" role="tabpanel" id="p-ios" aria-labelledby="t-ios">
       <h2><span lang="nl">Hoe werkt het? En is het veilig?</span><span lang="en">How does it work? And is it safe?</span></h2>
-      <p><span lang="nl">Lowtide is een filter op je eigen telefoon. Je gebruikt gewoon je eigen Instagram, YouTube en Facebook: je vrienden, berichten en stories blijven. Reels, Shorts en Ontdekken gaan dicht, zodat het eindeloze scrollen stopt.</span><span lang="en">Lowtide is a filter on your own phone. You simply use your own Instagram, YouTube and Facebook: your friends, messages and stories stay. Reels, Shorts and Explore close, so the endless scrolling stops.</span></p>
-      <p><span lang="nl">Alles gebeurt op je telefoon zelf. Lowtide heeft geen database en geen cloud, en verzamelt geen gegevens. Je wachtwoord blijft bij Instagram.</span><span lang="en">Everything happens on your phone itself. Lowtide has no database and no cloud, and collects no data. Your password stays with Instagram.</span></p>
+      <p><span lang="nl">Je opent Instagram en YouTube in Lowtide en logt in op de eigen pagina van Instagram. Aanbevolen posts gaan eruit en je feed stopt als je bij bent.</span><span lang="en">You open Instagram and YouTube in Lowtide and log in on Instagram’s own page. Recommended posts go out and your feed stops when you’re caught up.</span></p>
+      <p><span lang="nl">Geen database, geen cloud. Je wachtwoord blijft bij Instagram.</span><span lang="en">No database, no cloud. Your password stays with Instagram.</span></p>
+    </div>
+    <div class="tab-p ex" role="tabpanel" id="p-and" aria-labelledby="t-and" hidden>
+      <h2><span lang="nl">Hoe werkt het? En is het veilig?</span><span lang="en">How does it work? And is it safe?</span></h2>
+      <p><span lang="nl">Lowtide werkt over je eigen Instagram-, YouTube- en Facebook-app. Reels, Shorts en Ontdekken gaan dicht.</span><span lang="en">Lowtide works on top of your own Instagram, YouTube and Facebook apps. Reels, Shorts and Explore close.</span></p>
+      <p><span lang="nl">Geen login, geen internet. Alles blijft op je telefoon.</span><span lang="en">No login, no internet. Everything stays on your phone.</span></p>
     </div>
   </div>
+  <script>
+  (function(){var b=document.querySelectorAll('.tab-bar button');b.forEach(function(t){t.addEventListener('click',function(){b.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});});});})();
+  </script>
 </section>
 
 <section class="maker" id="maker">
