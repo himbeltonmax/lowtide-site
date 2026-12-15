@@ -23,7 +23,7 @@
   a { color: inherit; }
 
   .hero { padding: 64px 16px 80px; background: linear-gradient(var(--top), var(--bottom)); }
-  .hero-in { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .hero-in { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
   .hero .name { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
   .bean-s { width: 26px; height: 26px; flex: none; }
   .hero h1 { font-size: clamp(44px, 7.5vw, 80px); line-height: 1.02; max-width: none; margin: 0; text-align: left; }
@@ -594,7 +594,7 @@
       </div>
       <div style="margin-top:16px;display:none" hidden><div class="stores"><a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</a><a class="st-btn" href="https://testflight.apple.com/join/Edq4h1nu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>iPhone <small>beta</small></a></div></div>
     </div>
-    <div class="hero-card">
+    <div class="hero-card" hidden style="display:none">
       <div class="gift-stage" id="giftStage">
       <button class="box" type="button" id="openGift" aria-controls="giftCard" aria-expanded="false">
         <span class="rib-v"></span><span class="rib-h"></span>
@@ -761,7 +761,7 @@
           <div class="row total"><span>Incl. btw</span><span id="incl"></span></div>
         </div>
         <p class="agenda" id="agenda"></p>
-        <button type="submit" class="btn pay"><img class="btn-ico" src="icon.png" alt="" width="28" height="28"><span>Geef Lowtide cadeau</span></button>
+        <button type="submit" class="btn pay"><img class="btn-ico" src="icon.png" alt="" width="28" height="28"><span>Bestel voor uw team</span></button>
         <p id="soon">Betalen kan over een paar dagen. Wilt u nu al bestellen? Mail <a href="mailto:himbelton@gmail.com?subject=Lowtide%20voor%20bedrijven">himbelton@gmail.com</a>, dan regelen we het meteen.</p>
         <div class="cost pay-kpi" hidden style="display:none">
           <p class="eyebrow" style="text-align:left">Wist u dat..</p>
