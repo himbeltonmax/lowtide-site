@@ -741,8 +741,6 @@
         <label for="company">Bedrijfsnaam</label>
         <input id="company" autocomplete="organization" placeholder="Bedrijf B.V.">
 
-        <label for="kvk">KvK-nummer</label>
-        <input id="kvk" inputmode="numeric" maxlength="8" placeholder="12345678">
 
         <label for="email">Contact mail</label>
         <input id="email" type="email" autocomplete="email" placeholder="naam@bedrijf.nl">
@@ -929,9 +927,8 @@
   const fail = (msg) => { $("soon").textContent = msg; $("soon").style.display = "block"; };
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const company = $("company").value.trim(), kvk = $("kvk").value.replace(/\D/g, ""), email = $("email").value.trim(), invoice = $("invoice").value.trim();
+    const company = $("company").value.trim(), email = $("email").value.trim(), invoice = $("invoice").value.trim();
     if (!company) return fail("Vul de bedrijfsnaam in.");
-    if (kvk.length !== 8) return fail("Vul een KvK-nummer van 8 cijfers in.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Vul een geldig contactmailadres in.");
     if (invoice && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(invoice)) return fail("Vul een geldig factuurmailadres in, of laat het leeg.");
     // No order server yet (12-15): the order goes to max as a prefilled mail; he sends the invoice from SnelStart.
@@ -944,7 +941,6 @@
         `Btw 21%: ${$("vat").textContent}`,
         `Incl. btw: ${$("incl").textContent}`,
         `Bedrijfsnaam: ${company}`,
-        `KvK-nummer: ${kvk}`,
         `Contact mail: ${email}`,
         `Factuurmail: ${invoice || email}`,
       ].join("\n");
@@ -957,13 +953,13 @@
     try {
       const r = await fetch(`${API}/create-order`, { method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ plan: plan === "year" ? "yearly" : "monthly", seats: Math.max(seats(), MIN),
-          company_name: company, kvk, billing_email: email, invoice_email: invoice, start_date: $("start").value }) });
+          company_name: company, billing_email: email, invoice_email: invoice, start_date: $("start").value }) });
       const d = await r.json();
       if (d.t) { location.href = `bedankt.html?t=${d.t}`; return; }
       fail({
         name_taken: "Deze bedrijfsnaam is al in gebruik. Mail ons, dan regelen we het.",
         free_mail: "Gebruik een contactmail op het domein van uw bedrijf (geen Gmail, Hotmail en dergelijke).",
-        already_ordered: "Voor dit KvK-nummer of maildomein is al besteld. Mail himbelton@gmail.com, dan regelen we het.",
+        already_ordered: "Voor dit maildomein is al besteld. Mail himbelton@gmail.com, dan regelen we het.",
         too_many: "Te veel bestellingen vanaf deze verbinding. Probeer het morgen opnieuw of mail himbelton@gmail.com.",
         start_date: "Kies een startdatum van vandaag tot uiterlijk 21 dagen vooruit.",
       }[d.error] || "Er ging iets mis. Controleer de gegevens of mail himbelton@gmail.com.");

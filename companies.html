@@ -741,8 +741,6 @@
         <label for="company">Company name</label>
         <input id="company" autocomplete="organization" placeholder="Company Ltd.">
 
-        <label for="kvk">Chamber of Commerce (KvK) number</label>
-        <input id="kvk" inputmode="numeric" maxlength="8" placeholder="12345678">
 
         <label for="email">Contact email</label>
         <input id="email" type="email" autocomplete="email" placeholder="name@company.com">
@@ -929,9 +927,8 @@
   const fail = (msg) => { $("soon").textContent = msg; $("soon").style.display = "block"; };
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const company = $("company").value.trim(), kvk = $("kvk").value.replace(/\D/g, ""), email = $("email").value.trim(), invoice = $("invoice").value.trim();
+    const company = $("company").value.trim(), email = $("email").value.trim(), invoice = $("invoice").value.trim();
     if (!company) return fail("Enter the company name.");
-    if (kvk.length !== 8) return fail("Enter an 8-digit KvK number.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Enter a valid contact email.");
     if (invoice && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(invoice)) return fail("Enter a valid invoice email, or leave it empty.");
     // No order server yet (12-15): the order goes to max as a prefilled mail; he sends the invoice from SnelStart.
@@ -944,7 +941,6 @@
         `VAT 21%: ${$("vat").textContent}`,
         `Incl. VAT: ${$("incl").textContent}`,
         `Company name: ${company}`,
-        `KvK number: ${kvk}`,
         `Contact email: ${email}`,
         `Invoice email: ${invoice || email}`,
       ].join("\n");
@@ -957,13 +953,13 @@
     try {
       const r = await fetch(`${API}/create-order`, { method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ plan: plan === "year" ? "yearly" : "monthly", seats: Math.max(seats(), MIN),
-          company_name: company, kvk, billing_email: email, invoice_email: invoice, start_date: $("start").value }) });
+          company_name: company, billing_email: email, invoice_email: invoice, start_date: $("start").value }) });
       const d = await r.json();
       if (d.t) { location.href = `bedankt.html?t=${d.t}`; return; }
       fail({
         name_taken: "This company name is already in use. Email us and we will sort it out.",
         free_mail: "Use a contact email on your company domain (not Gmail, Hotmail or similar).",
-        already_ordered: "An order already exists for this KvK number or email domain. Email himbelton@gmail.com and we will sort it out.",
+        already_ordered: "An order already exists for this email domain. Email himbelton@gmail.com and we will sort it out.",
         too_many: "Too many orders from this connection. Try again tomorrow or email himbelton@gmail.com.",
         start_date: "Choose a start date from today up to 21 days ahead.",
       }[d.error] || "Something went wrong. Check the details or email himbelton@gmail.com.");
