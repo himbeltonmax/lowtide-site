@@ -520,8 +520,8 @@
   <div class="bar">
     <a class="brand" href="./"><img class="brand-ic" src="../icon.png" alt="" width="34" height="34"><span class="brand-t">Lowtide</span></a>
     <div class="bar-r"><div class="tab-bar plat" role="tablist" aria-label="Phone">
-      <button role="tab" id="t-ios" aria-controls="p-ios" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>iPhone</button>
-      <button role="tab" id="t-and" aria-controls="p-and" aria-selected="false" class="nudge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</button>
+      <button role="tab" data-p="ios" aria-controls="p-ios" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>iPhone</button>
+      <button role="tab" data-p="and" aria-controls="p-and" aria-selected="false" class="nudge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</button>
     </div><nav class="langs" aria-label="Language"><a href="/nl/" hreflang="nl" data-l="nl">NL</a><a href="/" hreflang="en" data-l="en">EN</a></nav></div>
   </div>
 
@@ -571,20 +571,24 @@
 
 <section class="tabs-s" id="uitleg">
   <div class="tabs-in">
+    <div class="tab-bar" role="tablist" aria-label="Phone">
+      <button role="tab" data-p="ios" aria-controls="p-ios" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>iPhone</button>
+      <button role="tab" data-p="and" aria-controls="p-and" aria-selected="false" class="nudge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</button>
+    </div>
     
-    <div class="tab-p ex" role="tabpanel" id="p-ios" aria-labelledby="t-ios">
+    <div class="tab-p ex" role="tabpanel" id="p-ios" >
       <h2><span lang="nl">Hoe werkt het? En is het veilig?</span><span lang="en">How does it work? And is it safe?</span></h2>
       <p><span lang="nl">Je opent Instagram en YouTube in Lowtide en logt in op de eigen pagina van Instagram. Aanbevolen posts gaan eruit en je feed stopt als je bij bent.</span><span lang="en">You open Instagram and YouTube in Lowtide and log in on Instagram’s own page. Recommended posts go out and your feed stops when you’re caught up.</span></p>
       <p><span lang="nl">Geen database, geen cloud. Je wachtwoord blijft bij Instagram.</span><span lang="en">No database, no cloud. Your password stays with Instagram.</span></p>
     </div>
-    <div class="tab-p ex" role="tabpanel" id="p-and" aria-labelledby="t-and" hidden>
+    <div class="tab-p ex" role="tabpanel" id="p-and"  hidden>
       <h2><span lang="nl">Hoe werkt het? En is het veilig?</span><span lang="en">How does it work? And is it safe?</span></h2>
       <p><span lang="nl">Lowtide werkt over je eigen Instagram-, YouTube- en Facebook-app. Reels, Shorts en Ontdekken gaan dicht.</span><span lang="en">Lowtide works on top of your own Instagram, YouTube and Facebook apps. Reels, Shorts and Explore close.</span></p>
       <p><span lang="nl">Geen login, geen internet. Alles blijft op je telefoon.</span><span lang="en">No login, no internet. Everything stays on your phone.</span></p>
     </div>
   </div>
   <script>
-  (function(){var bar=document.querySelector('.tab-bar'),b=bar.querySelectorAll('button');bar.addEventListener('click',function(){bar.querySelectorAll('.nudge').forEach(function(n){n.classList.remove('nudge');});b.forEach(function(o){var on=o.getAttribute('aria-selected')!=='true';o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});});})();
+  (function(){var cur='ios';var bars=document.querySelectorAll('.tab-bar');function set(v){cur=v;document.querySelectorAll('.tab-bar button').forEach(function(o){var on=o.dataset.p===v;o.setAttribute('aria-selected',on);o.classList.remove('nudge');});document.getElementById('p-ios').hidden=v!=='ios';document.getElementById('p-and').hidden=v!=='and';}bars.forEach(function(x){x.addEventListener('click',function(){set(cur==='ios'?'and':'ios');});});})();
   </script>
 </section>
 
