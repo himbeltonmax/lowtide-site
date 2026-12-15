@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Lowtide QR</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Lowtide cijfers</title>
 <link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
 <style>
 :root{--bg:#45806b;--deep:#3a6d5b;--foam:#f7faf5;--ink:#24443a;--soft:rgba(247,250,245,.78);--faint:rgba(247,250,245,.12);--edge:rgba(247,250,245,.22);--and:#b8e6c4;--ios:#f2d6a2;--oth:rgba(247,250,245,.45);
@@ -25,11 +25,26 @@ button,.btn{font:inherit;font-size:15px;border:0;border-radius:999px;padding:10p
 .ghost{background:transparent;color:var(--foam);border:1px solid var(--edge)}
 input,select{font:inherit;font-size:16px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--edge);background:rgba(0,0,0,.12);color:var(--foam);margin:4px 0 10px}
 select option{color:#000}label{font-size:13px;color:var(--soft)}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-top:1px solid var(--edge)}.kv:first-of-type{border-top:0}.kv b{font-variant-numeric:tabular-nums}
+h3{font-size:13px;font-weight:600;color:var(--soft);margin:14px 0 4px}
 .err{color:#ffd9d0;font-size:14px}.muted{color:var(--soft);font-size:13px}
 </style></head><body><main>
-<h1>QR-scans</h1><p class="sub" id="sub">Lowtide · alleen voor jou</p>
+<h1>Cijfers</h1><p class="sub" id="sub">Lowtide · alleen voor jou</p>
 <div id="login" class="card" hidden><h2>Sleutel</h2><input id="key" type="password" autocomplete="current-password" placeholder="Dashboard-sleutel"><button id="go">Openen</button><p class="err" id="lerr"></p></div>
 <div id="app" hidden>
+ <h2 style="font-family:var(--serif);font-weight:600;font-size:21px;margin:4px 0 10px">Website lowtide.eu</h2>
+ <div class="tiles"><div class="tile"><b id="w1">–</b><span>Bezoeken vandaag</span></div><div class="tile"><b id="w7">–</b><span>7 dagen</span></div><div class="tile"><b id="w30">–</b><span>30 dagen</span></div></div>
+ <div class="card"><h2>Paginabezoeken per dag (30 dagen)</h2><svg id="wchart" viewBox="0 0 300 110" preserveAspectRatio="none"></svg></div>
+ <div class="card"><h2>Laatste 30 dagen</h2>
+  <h3>Knoppen getikt</h3><div id="wclicks"></div>
+  <h3>Waar ze vandaan komen</h3><div id="wrefs"></div>
+  <h3>Campagne in de link</h3><div id="wsrcs"></div>
+  <h3>Pagina's</h3><div id="wpages"></div>
+  <h3>Toestel</h3><div id="wos"></div>
+  <h3>Taal</h3><div id="wlang"></div>
+ </div>
+ <p class="muted">Telt alleen: pagina, Android/iPhone/overig, taal, de site waar ze vandaan komen en de campagnenaam. Geen cookies, geen IP.</p>
+ <h2 style="font-family:var(--serif);font-weight:600;font-size:21px;margin:26px 0 10px">QR-scans</h2>
  <div class="tiles"><div class="tile"><b id="t1">–</b><span>Vandaag</span></div><div class="tile"><b id="t7">–</b><span>7 dagen</span></div><div class="tile"><b id="ta">–</b><span>Totaal</span></div></div>
  <div class="card"><h2>Scans per dag (30 dagen)</h2><svg id="chart" viewBox="0 0 300 110" preserveAspectRatio="none"></svg></div>
  <div class="card"><h2>Per QR-code</h2><div class="legend" style="margin:0 0 6px"><span><i style="background:var(--and)"></i>Android</span><span><i style="background:var(--ios)"></i>iPhone</span><span><i style="background:var(--oth)"></i>Overig</span></div><div id="list"></div></div>
@@ -57,7 +72,16 @@ function link(n){return "https://lowtide.eu/q?"+n}
 var DEST={app:"Lowtide app",android:"Google Play",iphone:"TestFlight",site:"Website",bedrijven:"Bedrijvenpagina"};
 function qrCanvas(text,scale){var q=qrcode(0,"L");q.addData(text);q.make();var m=q.getModuleCount(),b=2,s=scale,c=document.createElement("canvas");c.width=c.height=(m+b*2)*s;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#1d3b32";for(var r=0;r<m;r++)for(var k=0;k<m;k++)if(q.isDark(r,k))x.fillRect((k+b)*s,(r+b)*s,s,s);return c}
 function day(d){return d.toLocaleDateString("sv-SE",{timeZone:"Europe/Amsterdam"})}
-function load(){rpc("qr_stats",{k:KEY}).then(function(d){localStorage.setItem("ltqr",KEY);$("login").hidden=true;$("app").hidden=false;draw(d)}).catch(function(e){$("app").hidden=true;$("login").hidden=false;$("lerr").textContent=KEY?"Sleutel klopt niet of geen verbinding.":""})}
+var NAMES={android:"Android-knop",iphone:"iPhone-knop",bedrijven:"Naar bedrijven",mail:"Mail",whatsapp:"WhatsApp",ios:"iPhone",other:"Overig",nl:"Nederlands",en:"Engels"};
+function kv(id,arr,empty){$(id).innerHTML=arr.length?arr.map(function(r){return '<div class="kv"><span>'+esc(NAMES[r.k]||r.k)+'</span><b>'+r.n+'</b></div>'}).join(""):'<p class="muted">'+(empty||"Nog niets.")+'</p>'}
+function loadSite(){rpc("site_stats",{k:KEY}).then(function(d){$("w1").textContent=d.today;$("w7").textContent=d.week;$("w30").textContent=d.month;
+ var by={};d.days.forEach(function(r){by[r.day]=r.n});var days=[],max=1;for(var i=29;i>=0;i--){var k=day(new Date(Date.now()-i*864e5));days.push([k,by[k]||0]);max=Math.max(max,by[k]||0)}
+ var w=300/30,s="";days.forEach(function(p,i){var h=p[1]/max*92;s+='<rect x="'+(i*w+1.5)+'" y="'+(100-h)+'" width="'+(w-3)+'" height="'+Math.max(h,p[1]?2:.8)+'" rx="2" fill="'+(p[1]?"#f7faf5":"rgba(247,250,245,.25)")+'"><title>'+p[0]+": "+p[1]+'</title></rect>'});
+ s+='<text x="0" y="109" font-size="8" fill="rgba(247,250,245,.7)">'+days[0][0].slice(5)+'</text><text x="300" y="109" font-size="8" text-anchor="end" fill="rgba(247,250,245,.7)">vandaag</text><text x="0" y="8" font-size="8" fill="rgba(247,250,245,.7)">'+max+'</text>';
+ $("wchart").innerHTML=s;
+ kv("wclicks",d.clicks);kv("wrefs",d.refs,"Nog niemand via een andere site.");kv("wsrcs",d.srcs,"Nog geen links met campagnenaam.");kv("wpages",d.pages);kv("wos",d.os);kv("wlang",d.langs);
+}).catch(function(){})}
+function load(){loadSite();rpc("qr_stats",{k:KEY}).then(function(d){localStorage.setItem("ltqr",KEY);$("login").hidden=true;$("app").hidden=false;draw(d)}).catch(function(e){$("app").hidden=true;$("login").hidden=false;$("lerr").textContent=KEY?"Sleutel klopt niet of geen verbinding.":""})}
 function draw(d){
  var today=day(new Date()),by={},tot=0,t1=0,t7=0,week=day(new Date(Date.now()-6*864e5));
  d.links.forEach(function(l){tot+=l.total});
