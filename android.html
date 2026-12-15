@@ -1,6 +1,27 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Lowtide</title><meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=eu.lowtide.app">
-<link rel="canonical" href="https://play.google.com/store/apps/details?id=eu.lowtide.app">
-<script>location.replace("https://play.google.com/store/apps/details?id=eu.lowtide.app")</script></head>
-<body><a href="https://play.google.com/store/apps/details?id=eu.lowtide.app">Lowtide</a></body></html>
+<html lang="en"><head><meta charset="utf-8"><title>Lowtide</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<noscript><meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=eu.lowtide.app"></noscript>
+<script>window.QR_FIX="android";</script>
+<script>
+(function(){
+var SB="https://ldhlguogzvajrakgsqga.supabase.co/rest/v1/rpc/qr_hit",K="sb_publishable_IRhRSxIL23BigSGPsKMJ1Q_Lpb7UILi";
+var PLAY="https://play.google.com/store/apps/details?id=eu.lowtide.app",TF="https://testflight.apple.com/join/Edq4h1nu";
+var q=location.search.slice(1),n=(q.indexOf("=")>-1?(new URLSearchParams(q).get("n")||""):decodeURIComponent(q)).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40);
+var ua=navigator.userAgent,os=/android/i.test(ua)?"android":(/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))?"ios":"other";
+var FIX=window.QR_FIX,name=n||FIX||"",done=false;
+function url(d){d=d||"app";
+ if(d=="app")d=os=="android"?"android":os=="ios"?"iphone":"site";
+ if(d=="android")return PLAY+"&referrer="+encodeURIComponent("utm_source=qr&utm_medium=qr&utm_campaign="+(name||"direct"));
+ if(d=="iphone")return TF;
+ if(d=="site")return "/";
+ if(d=="bedrijven")return "/bedrijven";
+ if(/^https?:\/\//.test(d)||d.charAt(0)=="/")return d;
+ return "/";}
+function go(d){if(done)return;done=true;location.replace(url(FIX||d));}
+if(!name){go();return;}
+setTimeout(function(){go();},1500);
+try{fetch(SB,{method:"POST",keepalive:true,headers:{"apikey":K,"Content-Type":"application/json"},body:JSON.stringify({n:name,os:os})})
+ .then(function(r){return r.ok?r.json():null}).then(function(d){go(d)},function(){go()});}catch(e){go();}
+})();
+</script>
+</head><body style="background:#45806b"><a href="https://play.google.com/store/apps/details?id=eu.lowtide.app" style="color:#f7faf5;font-family:sans-serif">Lowtide</a></body></html>
