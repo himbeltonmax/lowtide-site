@@ -517,6 +517,20 @@
   .tab-p.ex h2 { padding-right: 40px; }
   .ex-lock { position: absolute; top: -22px; right: -10px; width: 60px; height: 60px; padding: 9px; background: var(--foam); border-radius: 50%; box-shadow: 0 6px 18px rgba(20,50,40,.22); color: var(--bottom); }
   .h-sites { margin: 6px 0 14px; font: 600 17px/1.5 var(--sans); letter-spacing: .01em; opacity: .9; }
+
+  /* Side by side phones (max 12-16): Instagram and Lowtide at the same time, loops every 12 s. */
+  .duo { --z: .74; display: flex; justify-content: center; gap: 22px; }
+  .d-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .d-lbl { font: 600 15px var(--sans); padding: 8px 16px; border-radius: 999px; white-space: nowrap; }
+  .d-lbl.l { background: rgba(20,50,40,.22); color: var(--foam); }
+  .d-lbl.c { background: var(--foam); color: var(--bottom); }
+  .d-fit { width: calc(300px * var(--z)); height: calc(560px * var(--z)); }
+  .duo .phone { width: 300px; height: 560px; aspect-ratio: auto; zoom: var(--z); }
+  .duo .reel .img { height: 386px; }
+  .duo .phone.is-calm .c-scroll { animation: duoscroll 12s linear infinite; }
+  @keyframes duoscroll { 0% { transform: translateY(0); opacity: 0; } 4% { opacity: 1; } 10% { transform: translateY(0); animation-timing-function: cubic-bezier(.45,0,.25,1); } 68% { transform: translateY(calc(-1 * var(--dist, 0px))); } 95% { transform: translateY(calc(-1 * var(--dist, 0px))); opacity: 1; } 100% { transform: translateY(calc(-1 * var(--dist, 0px))); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .duo .phone.is-calm .c-scroll { animation: none; } }
+  @media (max-width: 520px) { .duo { gap: 12px; } .d-lbl { font-size: 13px; padding: 7px 12px; } .duo .phone-logo { right: -14px; top: -14px; } }
 </style>
 <script src="/s.js" defer></script>
 </head>
@@ -544,7 +558,37 @@
       </div>
     </div>
 
-    <div class="phone-wrap">
+    <!-- Side by side (max 12-16): both phones at once. Old single switching phone kept below, hidden (restore: remove hidden from .phone-wrap, hide .duo). -->
+    <div class="duo" id="duo">
+      <div class="d-col"><span class="d-lbl l"><span lang="nl">Zonder Lowtide</span><span lang="en">Without Lowtide</span></span><div class="d-fit"><div class="phone" aria-hidden="true">
+        <div class="screen loud">
+          <div class="s-head"><span></span><span class="thief" title=""><svg viewBox="0 0 24 24"><path d="M2.5 22c0-3.2 1.6-5.6 3.6-6.8C5.5 8.5 8 2.5 12 2.5s6.5 6 5.9 12.7c2 1.2 3.6 3.6 3.6 6.8z" fill="currentColor" stroke="none"/><ellipse cx="12" cy="11.6" rx="4.2" ry="5" fill="#fff5f3" stroke="none"/><rect x="7.4" y="9.6" width="9.2" height="3.4" rx="1.7" fill="currentColor" stroke="none"/><circle cx="10.2" cy="11.3" r=".95" fill="#fff" stroke="none"/><circle cx="13.8" cy="11.3" r=".95" fill="#fff" stroke="none"/></svg></span></div><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="feed">
+            <div class="post reel"><div class="img"><div class="r-track"><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill"><span lang="nl">AI-aanbevolen post</span><span lang="en">AI-recommended post</span></em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#e5867a)"><em class="r-pill"><span lang="nl">AI-gegenereerde foto</span><span lang="en">AI-generated photo</span></em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#d9665b)"><em class="r-pill"><span lang="nl">Advertentie</span><span lang="en">Advertisement</span></em><b></b></i><i style="background:linear-gradient(160deg,#eb9a90,#d35f55)"><em class="r-pill"><span lang="nl">Aanbevolen reel</span><span lang="en">Suggested reel</span></em><b></b></i><i style="background:linear-gradient(160deg,#f4c0b4,#e27b6f)"><em class="r-pill"><span lang="nl">Onbekend account</span><span lang="en">Unknown account</span></em><b></b></i><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill"><span lang="nl">AI-aanbevolen post</span><span lang="en">AI-recommended post</span></em><b></b></i></div><span class="r-swipe"><svg viewBox="0 0 24 24"><path d="M12 20V5M6.5 10.5L12 5l5.5 5.5"/></svg></span><span class="r-more">∞</span></div></div>
+          </div>
+        </div>
+        <div class="screen calm">
+          <div class="s-head"><span></span><span class="tag">Filter <b>✓</b></span></div>
+          <div class="feed c-scroll" id="cScroll"><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Je vriendin</span><span lang="en">Your friend</span></em></div><div class="img vid" style="background:linear-gradient(160deg,#cfe3d6,#a9ccb6)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Je broer</span><span lang="en">Your brother</span></em></div><div class="img" style="background:linear-gradient(160deg,#dcebe0,#c0dccb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img vid tall" style="background:linear-gradient(160deg,#d3e6d9,#aed0bb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img vid" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b lang="nl">Je bent helemaal bij</b><b lang="en">You're all caught up</b><span lang="nl">Tijd voor iets anders.</span><span lang="en">Time for something else.</span></div>
+          </div>
+        </div>
+      </div></div></div>
+      <div class="d-col"><span class="d-lbl c"><span lang="nl">Met Lowtide</span><span lang="en">With Lowtide</span></span><div class="d-fit"><div class="phone is-calm" aria-hidden="true">
+        <img class="phone-logo" src="../icon.png" alt="" width="56" height="56">
+        <div class="screen loud">
+          <div class="s-head"><span></span><span class="thief" title=""><svg viewBox="0 0 24 24"><path d="M2.5 22c0-3.2 1.6-5.6 3.6-6.8C5.5 8.5 8 2.5 12 2.5s6.5 6 5.9 12.7c2 1.2 3.6 3.6 3.6 6.8z" fill="currentColor" stroke="none"/><ellipse cx="12" cy="11.6" rx="4.2" ry="5" fill="#fff5f3" stroke="none"/><rect x="7.4" y="9.6" width="9.2" height="3.4" rx="1.7" fill="currentColor" stroke="none"/><circle cx="10.2" cy="11.3" r=".95" fill="#fff" stroke="none"/><circle cx="13.8" cy="11.3" r=".95" fill="#fff" stroke="none"/></svg></span></div><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="feed">
+            <div class="post reel"><div class="img"><div class="r-track"><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill"><span lang="nl">AI-aanbevolen post</span><span lang="en">AI-recommended post</span></em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#e5867a)"><em class="r-pill"><span lang="nl">AI-gegenereerde foto</span><span lang="en">AI-generated photo</span></em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#d9665b)"><em class="r-pill"><span lang="nl">Advertentie</span><span lang="en">Advertisement</span></em><b></b></i><i style="background:linear-gradient(160deg,#eb9a90,#d35f55)"><em class="r-pill"><span lang="nl">Aanbevolen reel</span><span lang="en">Suggested reel</span></em><b></b></i><i style="background:linear-gradient(160deg,#f4c0b4,#e27b6f)"><em class="r-pill"><span lang="nl">Onbekend account</span><span lang="en">Unknown account</span></em><b></b></i><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill"><span lang="nl">AI-aanbevolen post</span><span lang="en">AI-recommended post</span></em><b></b></i></div><span class="r-swipe"><svg viewBox="0 0 24 24"><path d="M12 20V5M6.5 10.5L12 5l5.5 5.5"/></svg></span><span class="r-more">∞</span></div></div>
+          </div>
+        </div>
+        <div class="screen calm">
+          <div class="s-head"><span></span><span class="tag">Filter <b>✓</b></span></div>
+          <div class="feed c-scroll" id="duoScroll"><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Je vriendin</span><span lang="en">Your friend</span></em></div><div class="img vid" style="background:linear-gradient(160deg,#cfe3d6,#a9ccb6)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Je broer</span><span lang="en">Your brother</span></em></div><div class="img" style="background:linear-gradient(160deg,#dcebe0,#c0dccb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img vid tall" style="background:linear-gradient(160deg,#d3e6d9,#aed0bb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img vid" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b lang="nl">Je bent helemaal bij</b><b lang="en">You're all caught up</b><span lang="nl">Tijd voor iets anders.</span><span lang="en">Time for something else.</span></div>
+          </div>
+        </div>
+      </div></div></div>
+    </div>
+    <div class="phone-wrap" hidden style="display:none">
       <div class="switch" role="group" aria-label="Instagram / Lowtide">
         <button type="button" data-view="loud" aria-pressed="false" class="nudge"><span lang="nl">Zonder Lowtide</span><span lang="en">Without Lowtide</span></button>
         <button type="button" data-view="calm" aria-pressed="true"><span lang="nl">Met Lowtide</span><span lang="en">With Lowtide</span></button>
@@ -664,6 +708,21 @@
     const lang = document.documentElement.dataset.lang === 'nl' ? 'nl' : 'en';
     document.querySelectorAll('.langs a').forEach(a => a.setAttribute('aria-current', String(a.dataset.l === lang)));
     if (lang === 'nl') document.querySelectorAll('[data-nl-placeholder]').forEach(el => { el.placeholder = el.dataset.nlPlaceholder; });
+  })();
+
+
+  // Side by side phones: scale to fit the column, and set the Lowtide feed's scroll distance.
+  (function () {
+    const duo = document.getElementById('duo'), feed = document.getElementById('duoScroll');
+    if (!duo || !feed) return;
+    function fit() {
+      const w = duo.parentElement.clientWidth || duo.clientWidth;
+      const gap = innerWidth <= 520 ? 12 : 22;
+      duo.style.setProperty('--z', Math.max(.4, Math.min(.8, (w - gap - 8) / 600)).toFixed(3));
+      const screen = feed.parentElement;
+      feed.style.setProperty('--dist', Math.max(0, feed.offsetTop + feed.scrollHeight - screen.clientHeight + 8) + 'px');
+    }
+    fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
   })();
 
   // Phone: starts on Lowtide (max 11-12); the visitor taps the switch to see Instagram without it.
