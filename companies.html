@@ -1035,6 +1035,20 @@
     if (!company) return fail("Enter the company name.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Enter a valid contact email.");
     if (invoice && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(invoice)) return fail("Enter a valid invoice email, or leave it empty.");
+    // Pay on the page (max 12-16): Mollie Checkout via our company-pay function, which computes the amount itself.
+    // Empty = the order mail below. Fill in only after a test payment worked.
+    const PAY_API = "";
+    if (PAY_API) {
+      const btn = document.querySelector(".pay"); btn.disabled = true; $("soon").style.display = "none";
+      try {
+        const r = await fetch(`${PAY_API}/checkout`, { method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ plan, seats: Math.max(seats(), MIN), company, email, invoice, lang: "en" }) });
+        const d = await r.json();
+        if (d.url) { location.href = d.url; return; }
+      } catch {}
+      btn.disabled = false;
+      return fail("Payment is not available right now. Try again shortly or email himbelton@gmail.com.");
+    }
     // No order server yet (12-15): the order goes to max as a prefilled mail; he sends the invoice from SnelStart.
     if (API.startsWith("SUPABASE_URL")) {
       const body = [
