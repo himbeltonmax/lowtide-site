@@ -245,6 +245,13 @@
   .order { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; margin-top: 40px; }
   .panel { background: var(--faint); border: 1px solid var(--edge); border-radius: 22px; padding: 24px; }
   .impact { font: 22px var(--serif); margin: 10px 0 6px; color: var(--foam); }
+  .paybox { margin-top: 14px; padding: 14px; border-radius: 14px; background: rgba(0,0,0,.14); }
+  .paybox[hidden] { display: none; }
+  .paybox .btn { margin: 10px 0 6px; display: inline-flex; }
+  .tiers { width: 100%; margin: 12px 0 4px; border-collapse: collapse; font-size: 14px; }
+  .tiers th, .tiers td { padding: 6px 8px; text-align: left; border-bottom: 1px solid rgba(247,250,245,.18); }
+  .tiers th { font-weight: 600; opacity: .8; }
+  .tiers tr.on td { font-weight: 700; }
   .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .plan { position: relative; text-align: left; border: 1.5px solid var(--edge); border-radius: 16px; padding: 14px; cursor: pointer; background: transparent; color: var(--foam); font: inherit; }
   .plan[aria-pressed="true"] { border-color: var(--foam); background: rgba(247,250,245,.10); }
@@ -662,7 +669,7 @@
     <div class="hero-text">
       <p class="name"><svg class="bean-s" viewBox="-70 -70 140 140" aria-hidden="true"><g transform="rotate(35.5)"><ellipse rx="46" ry="64" fill="#f7faf5"/><line y1="-42" y2="42" stroke="#61a680" stroke-width="5.5"/></g></svg>Lowtide voor bedrijven</p>
       <h1>Geef uw team<br>tijd terug.</h1>
-      <div class="sub"><ul class="stats" hidden style="display:none"><li><b class="st-n">2,5<small> uur/dag</small></b><a class="st-t" href="https://www.frankwatching.com/archive/2026/01/23/social-media-onderzoek-2026/" target="_blank" rel="noopener">gem. social media schermtijd</a><div class="st-pop" hidden><b class="sp-h">2,5 uur per dag</b><p>Jongeren van 15 tot 19 jaar zitten gemiddeld 2 uur en 40 minuten per dag op social media (160 minuten). Over alle Nederlanders van 15 jaar en ouder is het gemiddelde ongeveer 2 uur. De 2,5 uur hier is het cijfer voor jongeren, naar beneden afgerond. Zelf opgegeven in een online vragenlijst onder 6.685 Nederlanders, 2026.</p><span class="sp-l"><a href="https://www.newcom.nl/publicaties/nationale-social-media-onderzoek-basis-2026/" target="_blank" rel="noopener">Newcom, Nationale Social Media Onderzoek 2026 ↗</a><a href="https://www.frankwatching.com/archive/2026/01/23/social-media-onderzoek-2026/" target="_blank" rel="noopener">Samenvatting op Frankwatching ↗</a></span></div></li><li><b class="st-n">50<small>%+</small></b><a class="st-t" href="https://s21.q4cdn.com/399680738/files/doc_financials/2024/q1/META-Q1-2024-Earnings-Call-Transcript.pdf" target="_blank" rel="noopener">is voorgesteld door AI</a><div class="st-pop" hidden><b class="sp-h">Meer dan 50% voorgesteld door AI</b><p><b>Het is meer dan 50%.</b> Mark Zuckerberg (Meta) zei op 24 april 2024: “voor het eerst ooit wordt meer dan 50% van de content die mensen op Instagram zien door AI aanbevolen.” Dit geldt wereldwijd voor Instagram, niet voor alle social media. Voor de Facebook-feed noemde hij ongeveer 30%.</p><span class="sp-l"><a href="https://s21.q4cdn.com/399680738/files/doc_financials/2024/q1/META-Q1-2024-Earnings-Call-Transcript.pdf" target="_blank" rel="noopener">Meta, Q1 2024 earnings call (transcript, PDF) ↗</a></span></div></li></ul><p class="st-q"><b>Social apps zonder de ruis en het eindeloze scrollen.</b><br>Voor uw hele team, vanaf €2,49 per persoon per maand (excl. btw).</p></div>
+      <div class="sub"><ul class="stats" hidden style="display:none"><li><b class="st-n">2,5<small> uur/dag</small></b><a class="st-t" href="https://www.frankwatching.com/archive/2026/01/23/social-media-onderzoek-2026/" target="_blank" rel="noopener">gem. social media schermtijd</a><div class="st-pop" hidden><b class="sp-h">2,5 uur per dag</b><p>Jongeren van 15 tot 19 jaar zitten gemiddeld 2 uur en 40 minuten per dag op social media (160 minuten). Over alle Nederlanders van 15 jaar en ouder is het gemiddelde ongeveer 2 uur. De 2,5 uur hier is het cijfer voor jongeren, naar beneden afgerond. Zelf opgegeven in een online vragenlijst onder 6.685 Nederlanders, 2026.</p><span class="sp-l"><a href="https://www.newcom.nl/publicaties/nationale-social-media-onderzoek-basis-2026/" target="_blank" rel="noopener">Newcom, Nationale Social Media Onderzoek 2026 ↗</a><a href="https://www.frankwatching.com/archive/2026/01/23/social-media-onderzoek-2026/" target="_blank" rel="noopener">Samenvatting op Frankwatching ↗</a></span></div></li><li><b class="st-n">50<small>%+</small></b><a class="st-t" href="https://s21.q4cdn.com/399680738/files/doc_financials/2024/q1/META-Q1-2024-Earnings-Call-Transcript.pdf" target="_blank" rel="noopener">is voorgesteld door AI</a><div class="st-pop" hidden><b class="sp-h">Meer dan 50% voorgesteld door AI</b><p><b>Het is meer dan 50%.</b> Mark Zuckerberg (Meta) zei op 24 april 2024: “voor het eerst ooit wordt meer dan 50% van de content die mensen op Instagram zien door AI aanbevolen.” Dit geldt wereldwijd voor Instagram, niet voor alle social media. Voor de Facebook-feed noemde hij ongeveer 30%.</p><span class="sp-l"><a href="https://s21.q4cdn.com/399680738/files/doc_financials/2024/q1/META-Q1-2024-Earnings-Call-Transcript.pdf" target="_blank" rel="noopener">Meta, Q1 2024 earnings call (transcript, PDF) ↗</a></span></div></li></ul><p class="st-q"><b>Social apps zonder de ruis en het eindeloze scrollen.</b><br>Voor uw hele team, vanaf €1,49 per persoon per maand (excl. btw).</p></div>
       <div class="cta-row">
         <button class="btn" type="button" data-go="bestellen"><img class="btn-ico" src="icon.png" alt="" width="28" height="28"><span>Bestel voor uw team</span></button>
       </div>
@@ -819,13 +826,20 @@
             <div class="s">altijd opzegbaar</div>
           </button>
           <button type="button" class="plan" data-plan="year" aria-pressed="false">
-            <span class="tag">Bespaar 45%</span>
+            <span class="tag" id="yearTag">Bespaar 45%</span>
             <div class="t">Jaarlijks</div>
-            <div class="p">€2,49</div>
+            <div class="p" id="yearP">€2,49</div>
             <div class="s">pp per maand</div>
             <div class="s">1 factuur per jaar</div>
           </button>
         </div>
+        <!-- Staffelkorting (max 12-16), jaarlijks plan. Zelfde getallen als YEAR_TIERS in het script. -->
+        <table class="tiers" aria-label="Staffelkorting jaarlijks">
+          <tr><th>Aantal licenties</th><th>Prijs p.p./maand</th><th>Korting</th></tr>
+          <tr data-min="5"><td>5–49</td><td>€2,49</td><td>0%</td></tr>
+          <tr data-min="50"><td>50–249</td><td>€1,99</td><td>20%</td></tr>
+          <tr data-min="250"><td>250+</td><td>€1,49</td><td>40%</td></tr>
+        </table>
 
         <label for="seats">Aantal accounts (minimaal 5)</label>
         <div class="seats">
@@ -863,6 +877,11 @@
         </div>
         <p class="agenda" id="agenda"></p>
         <button type="submit" class="btn pay"><img class="btn-ico" src="icon.png" alt="" width="28" height="28"><span>Bestel voor uw team</span></button>
+        <div class="paybox" id="payBox" hidden>
+          <p>Vul op de Mollie-pagina dit bedrag in: <b id="payAmt"></b></p>
+          <a class="btn" id="payLink" href="#" target="_blank" rel="noopener"><span>Betaal nu via Mollie</span></a>
+          <p class="hint">Verstuur ook de bestelmail, dan krijgt u de factuur en alles om te starten.</p>
+        </div>
         <p id="soon">Betalen kan over een paar dagen. Wilt u nu al bestellen? Mail <a href="mailto:max@lowtide.eu?subject=Lowtide%20voor%20bedrijven">max@lowtide.eu</a>, dan regelen we het meteen.</p>
         <div class="cost pay-kpi" hidden style="display:none">
           <p class="eyebrow" style="text-align:left">Wist u dat..</p>
@@ -958,6 +977,9 @@
   if (ACTIVE_USERS > 0 && savedDays > 0) { const h = document.getElementById("pfHours"); h.querySelector("b").textContent = (ACTIVE_USERS * savedDays * 1).toLocaleString("nl-NL"); h.hidden = false; }
   if (DOWNLOADS > 0) { const d = document.getElementById("pfDownloads"); d.querySelector("b").textContent = DOWNLOADS.toLocaleString("nl-NL"); d.hidden = false; }
   const PRICE = { month: 4.49, year: 2.49 }, MIN = 5, VAT = 0.21;
+  // Volume discount on the yearly plan (max 12-16): 5–49 €2,49 · 50–249 €1,99 · 250+ €1,49 pp/month.
+  const YEAR_TIERS = [[250, 1.49], [50, 1.99], [5, 2.49]];
+  const rate = (p, n) => p === "year" ? YEAR_TIERS.find(([m]) => n >= m)[1] : PRICE.month;
   // Impact: max's assumption (11-04) until the anonymous impact-review total gives a real number.
   const HOURS_PER_DAY = 1;
   const $ = (id) => document.getElementById(id);
@@ -978,16 +1000,19 @@
     const n = Math.max(seats(), MIN);
     // Monthly plan: one month per invoice. Yearly plan (companies): the whole year on one invoice, paid at once.
     const months = { month: 1, year: 12 }[plan];
-    const excl = Math.round(n * PRICE[plan] * months * 100) / 100;
+    const excl = Math.round(n * rate(plan, n) * months * 100) / 100;
     $("sumLabel").textContent = plan === "year" ? "Per jaar, in één keer" : "Per maand";
     const vat = Math.round(excl * VAT * 100) / 100;
     const other = Math.round(n * PRICE.month * 100) / 100;
     $("big").innerHTML = `${eur(excl)} <small>excl. btw</small>`;
-    $("lineLabel").textContent = plan === "year" ? `${n} accounts × ${eur(PRICE.year)} × 12 maanden` : `${n} accounts × ${eur(PRICE[plan])} excl. btw`;
+    $("lineLabel").textContent = plan === "year" ? `${n} accounts × ${eur(rate("year", n))} × 12 maanden` : `${n} accounts × ${eur(rate(plan, n))} excl. btw`;
     $("lineAmount").textContent = eur(excl);
     $("vat").textContent = eur(vat);
     $("incl").textContent = eur(excl + vat);
-    const yearExcl = Math.round(n * PRICE.year * 100) / 100;
+    const yr = rate("year", n);
+    $("yearP").textContent = eur(yr);
+    $("yearTag").textContent = `Bespaar ${Math.round((1 - yr / PRICE.month) * 100)}%`;
+    document.querySelectorAll(".tiers tr[data-min]").forEach((r) => r.classList.toggle("on", yr === rate("year", +r.dataset.min)));
     const day = n * HOURS_PER_DAY, yearH = day * 365;
     const num = (x) => Math.round(x).toLocaleString("nl-NL");
     $("impactBig").innerHTML = `U redt <b>${num(yearH)} uur</b> per jaar.`;
@@ -1029,6 +1054,8 @@
   // URL is filled in here, the button shows the "mail us" note.
   const API = "SUPABASE_URL/functions/v1";
   const fail = (msg) => { $("soon").textContent = msg; $("soon").style.display = "block"; };
+  // Mollie payment link where the customer enters the amount (made by max in Mollie > Betaallinks). Fill in to show "Betaal nu".
+  const MOLLIE_LINK = "";
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const company = $("company").value.trim(), email = $("email").value.trim(), invoice = $("invoice").value.trim();
@@ -1050,6 +1077,11 @@
       ].join("\n");
       location.href = `mailto:max@lowtide.eu?subject=${encodeURIComponent("Bestelling Lowtide voor bedrijven: " + company)}&body=${encodeURIComponent(body)}`;
       $("soon").textContent = "Uw bestelling staat klaar in een nieuwe mail. Verstuur die mail, dan krijgt u de factuur en alles om te starten."; $("soon").style.display = "block";
+      // Open-amount Mollie payment link (max 12-16: everything via Mollie, no own server). Empty = order mail only.
+      if (MOLLIE_LINK) {
+        $("payAmt").textContent = $("incl").textContent; $("payLink").href = MOLLIE_LINK;
+        $("payBox").hidden = false; $("soon").style.display = "none";
+      }
       return;
     }
     const btn = document.querySelector(".pay");
