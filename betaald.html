@@ -36,7 +36,7 @@
 <script>
 // Return page after Mollie Checkout from /bedrijven or /companies (max 12-16). Shows only paid / not paid;
 // the invoice comes from SnelStart, the start mail from max.
-const PAY_API = ""; // same URL as PAY_API on bedrijven.html, e.g. https://<ref>.supabase.co/functions/v1/company-pay
+const PAY_API = "https://lowtide-pay.onrender.com"; // same as on bedrijven.html
 const q = new URLSearchParams(location.search), id = q.get("id") || "", en = q.get("lang") === "en";
 const $ = (x) => document.getElementById(x);
 const T = en ? {

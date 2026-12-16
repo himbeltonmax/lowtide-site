@@ -1029,6 +1029,11 @@
   // URL is filled in here, the button shows the "mail us" note.
   const API = "SUPABASE_URL/functions/v1";
   const fail = (msg) => { $("soon").textContent = msg; $("soon").style.display = "block"; };
+  // Mollie checkout server on Render (max 12-16). Turn PAY_ON to true only after a test payment worked.
+  const PAY_API = "https://lowtide-pay.onrender.com";
+  const PAY_ON = false || new URLSearchParams(location.search).has("betaaltest");
+  // The free Render server sleeps when idle: wake it as soon as someone opens the page.
+  if (PAY_ON) fetch(`${PAY_API}/health`).catch(() => {});
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const company = $("company").value.trim(), email = $("email").value.trim(), invoice = $("invoice").value.trim();
@@ -1036,9 +1041,8 @@
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Enter a valid contact email.");
     if (invoice && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(invoice)) return fail("Enter a valid invoice email, or leave it empty.");
     // Pay on the page (max 12-16): Mollie Checkout via our company-pay function, which computes the amount itself.
-    // Empty = the order mail below. Fill in only after a test payment worked.
-    const PAY_API = "";
-    if (PAY_API) {
+    // PAY_ON false = the order mail below; ?betaaltest on the URL uses checkout anyway (for max's test payment).
+    if (PAY_ON) {
       const btn = document.querySelector(".pay"); btn.disabled = true; $("soon").style.display = "none";
       try {
         const r = await fetch(`${PAY_API}/checkout`, { method: "POST", headers: { "content-type": "application/json" },
