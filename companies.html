@@ -863,7 +863,7 @@
         </div>
         <p class="agenda" id="agenda"></p>
         <button type="submit" class="btn pay"><img class="btn-ico" src="icon.png" alt="" width="28" height="28"><span>Order for your team</span></button>
-        <p id="soon">Payment will be possible in a few days. Want to order now? Email <a href="mailto:himbelton@gmail.com?subject=Lowtide%20for%20companies">himbelton@gmail.com</a> and we will arrange it right away.</p>
+        <p id="soon">Payment will be possible in a few days. Want to order now? Email <a href="mailto:max@lowtide.eu?subject=Lowtide%20for%20companies">max@lowtide.eu</a> and we will arrange it right away.</p>
         <div class="cost pay-kpi" hidden style="display:none">
           <p class="eyebrow" style="text-align:left">Did you know..</p>
           <div class="k-row">
@@ -1048,7 +1048,7 @@
         `Contact email: ${email}`,
         `Invoice email: ${invoice || email}`,
       ].join("\n");
-      location.href = `mailto:himbelton@gmail.com?subject=${encodeURIComponent("Order Lowtide for companies: " + company)}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:max@lowtide.eu?subject=${encodeURIComponent("Order Lowtide for companies: " + company)}&body=${encodeURIComponent(body)}`;
       $("soon").textContent = "Your order is ready in a new email. Send that email and you get the invoice and everything to get started."; $("soon").style.display = "block";
       return;
     }
@@ -1063,10 +1063,10 @@
       fail({
         name_taken: "This company name is already in use. Email us and we will sort it out.",
         free_mail: "Use a contact email on your company domain (not Gmail, Hotmail or similar).",
-        already_ordered: "An order already exists for this email domain. Email himbelton@gmail.com and we will sort it out.",
-        too_many: "Too many orders from this connection. Try again tomorrow or email himbelton@gmail.com.",
+        already_ordered: "An order already exists for this email domain. Email max@lowtide.eu and we will sort it out.",
+        too_many: "Too many orders from this connection. Try again tomorrow or email max@lowtide.eu.",
         start_date: "Choose a start date from today up to 21 days ahead.",
-      }[d.error] || "Something went wrong. Check the details or email himbelton@gmail.com.");
+      }[d.error] || "Something went wrong. Check the details or email max@lowtide.eu.");
     } catch { fail("No connection. Please try again shortly."); }
     btn.disabled = false;
   });

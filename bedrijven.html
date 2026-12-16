@@ -863,7 +863,7 @@
         </div>
         <p class="agenda" id="agenda"></p>
         <button type="submit" class="btn pay"><img class="btn-ico" src="icon.png" alt="" width="28" height="28"><span>Bestel voor uw team</span></button>
-        <p id="soon">Betalen kan over een paar dagen. Wilt u nu al bestellen? Mail <a href="mailto:himbelton@gmail.com?subject=Lowtide%20voor%20bedrijven">himbelton@gmail.com</a>, dan regelen we het meteen.</p>
+        <p id="soon">Betalen kan over een paar dagen. Wilt u nu al bestellen? Mail <a href="mailto:max@lowtide.eu?subject=Lowtide%20voor%20bedrijven">max@lowtide.eu</a>, dan regelen we het meteen.</p>
         <div class="cost pay-kpi" hidden style="display:none">
           <p class="eyebrow" style="text-align:left">Wist u dat..</p>
           <div class="k-row">
@@ -1048,7 +1048,7 @@
         `Contact mail: ${email}`,
         `Factuurmail: ${invoice || email}`,
       ].join("\n");
-      location.href = `mailto:himbelton@gmail.com?subject=${encodeURIComponent("Bestelling Lowtide voor bedrijven: " + company)}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:max@lowtide.eu?subject=${encodeURIComponent("Bestelling Lowtide voor bedrijven: " + company)}&body=${encodeURIComponent(body)}`;
       $("soon").textContent = "Uw bestelling staat klaar in een nieuwe mail. Verstuur die mail, dan krijgt u de factuur en alles om te starten."; $("soon").style.display = "block";
       return;
     }
@@ -1063,10 +1063,10 @@
       fail({
         name_taken: "Deze bedrijfsnaam is al in gebruik. Mail ons, dan regelen we het.",
         free_mail: "Gebruik een contactmail op het domein van uw bedrijf (geen Gmail, Hotmail en dergelijke).",
-        already_ordered: "Voor dit maildomein is al besteld. Mail himbelton@gmail.com, dan regelen we het.",
-        too_many: "Te veel bestellingen vanaf deze verbinding. Probeer het morgen opnieuw of mail himbelton@gmail.com.",
+        already_ordered: "Voor dit maildomein is al besteld. Mail max@lowtide.eu, dan regelen we het.",
+        too_many: "Te veel bestellingen vanaf deze verbinding. Probeer het morgen opnieuw of mail max@lowtide.eu.",
         start_date: "Kies een startdatum van vandaag tot uiterlijk 21 dagen vooruit.",
-      }[d.error] || "Er ging iets mis. Controleer de gegevens of mail himbelton@gmail.com.");
+      }[d.error] || "Er ging iets mis. Controleer de gegevens of mail max@lowtide.eu.");
     } catch { fail("Geen verbinding. Probeer het zo opnieuw."); }
     btn.disabled = false;
   });
