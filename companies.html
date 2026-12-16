@@ -892,8 +892,8 @@
 </section>
 
 <section class="maker" id="maker">
-  <div class="mk-card">
-    <div class="mk-photo"><img src="/max.jpg" width="360" height="440" alt="Max Zijlstra" loading="lazy" decoding="async"></div>
+  <div class="mk-card" style="grid-template-columns:1fr;max-width:760px"><!-- photo hidden (max 12-16); restore: remove hidden + the inline style -->
+    <div class="mk-photo" hidden style="display:none"><img src="/max.jpg" width="360" height="440" alt="Max Zijlstra" loading="lazy" decoding="async"></div>
     <div class="mk-body">
       <h2 class="mk-h">The algorithm always won.</h2>
       <p>Three months ago I saw it everywhere around me.<br>People lost in social apps, sometimes for hours a day.</p>
