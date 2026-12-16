@@ -577,6 +577,79 @@
   .pt-thx h3 { margin: 0 0 6px; font-size: 22px; }
   .pt-thx p { margin: 0 0 10px; }
   .pt-thx a { color: inherit; font-weight: 700; }
+
+  /* Side by side phones (max 12-16), copied from homepage, scoped to .duo */
+  .duo .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .duo .phone { width: min(300px, 82vw); height: 560px; border-radius: 46px; background: #121414; padding: 12px; box-shadow: 0 0 0 2px #2b2f2e, 0 24px 60px rgba(10,25,20,.45); position: relative; overflow: visible; }
+  .duo .phone::before { content: ""; position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 86px; height: 24px; border-radius: 999px; background: #121414; z-index: 5; }
+  .duo .phone::after { content: ""; position: absolute; right: -4px; top: 120px; width: 4px; height: 64px; border-radius: 0 3px 3px 0; background: #2b2f2e }
+  .duo .screen { position: absolute; inset: 12px; border-radius: 36px; overflow: hidden; background: #fff; transition: opacity .6s ease; }
+  .duo .screen.calm { opacity: 0; }
+  .duo .phone.is-calm .screen.calm { opacity: 1; }
+  .duo .phone.is-calm .screen.loud { opacity: 0; }
+  .duo .s-head { height: 50px; padding: 4px 14px 0 18px; display: flex; align-items: center; justify-content: space-between; font: 700 14px var(--sans); letter-spacing: -.01em; color: var(--ink); border-bottom: 1px solid #eef1ee; }
+  .duo .stories { display: flex; gap: 10px; padding: 10px 12px 4px; overflow: hidden; }
+  .duo .stories i { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2.5px solid var(--line); box-shadow: inset 0 0 0 2px #fff; background: #cfe0d5; }
+  .duo .loud .stories i { border-color: #e0746a; background: #eea69d; }
+  .duo .feed { padding: 10px 12px; display: grid; gap: 10px; }
+  .duo .post { border-radius: 14px; background: #f2f5f2; padding: 10px; }
+  .duo .p-top { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--ink2); }
+  .duo .av { width: 22px; height: 22px; border-radius: 50%; background: #cfe0d5; flex: none; }
+  .duo .img { margin-top: 8px; height: 82px; border-radius: 10px; background: #dfe9e2; }
+  .duo .loud { background: #fff5f4; }
+  .duo .loud .s-head { color: #9a3b33; border-bottom-color: #f6dcd8; }
+  .duo .loud .post { background: #fbe4e1; }
+  .duo .loud .p-top { color: #8a3d36; }
+  .duo .loud .av { background: #eea69d; }
+  .duo .loud .img { background: linear-gradient(135deg, #f2a59b, #e0746a); height: 96px; }
+  .duo .loud .tag { background: #f3c4be; color: #8a2f27; }
+  .duo .reel { padding: 0; background: none; }
+  .duo .reel .img { margin-top: 0; border-radius: 16px; position: relative; overflow: hidden; height: 386px; background: #222; }
+  .duo .r-track i { position: relative; }
+  .duo .r-pill { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 11px var(--sans); font-style: normal; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.92); color: #8a2f27; box-shadow: 0 2px 8px rgba(80,20,15,.18); }
+  .duo .r-track { position: absolute; inset: 0; display: flex; flex-direction: column; animation: reel 6s cubic-bezier(.6,0,.3,1) infinite; }
+  .duo .r-track i { flex: none; height: 100%; display: grid; place-items: center; }
+  .duo .r-track b { width: 0; height: 0; border-left: 16px solid rgba(255,255,255,.85); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+  @keyframes reel { 0%,13% { transform: translateY(0); } 20%,33% { transform: translateY(-100%); } 40%,53% { transform: translateY(-200%); } 60%,73% { transform: translateY(-300%); } 80%,93% { transform: translateY(-400%); } 100% { transform: translateY(-500%); } }
+  .duo .r-swipe { position: absolute; right: 10px; bottom: 12px; width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,.28); display: grid; place-items: center; animation: swipe 1.2s ease-in-out infinite; }
+  .duo .r-swipe svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  @keyframes swipe { 0%,100% { transform: translateY(6px); opacity: .5; } 50% { transform: translateY(-10px); opacity: 1; } }
+  .duo .r-more { position: absolute; left: 10px; bottom: 10px; font: 700 15px var(--sans); color: rgba(255,255,255,.9); }
+  @media (prefers-reduced-motion: reduce) { .duo .r-track, .duo .r-swipe { animation: none; } }
+  .duo .tag { margin-left: auto; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e8d7d7; color: #8a4b4b; }
+  .duo .calm .feed { will-change: transform; }
+  .duo .calm .s-head { position: relative; z-index: 2; background: #fff; }
+  .duo .s-head .tag { display: inline-flex; align-items: center; gap: 5px; font: 600 11px var(--sans); color: #2f6b4a; background: #e7f2ea; border-radius: 999px; padding: 4px 10px; }
+  @media (max-width: 350px) { .duo .s-head { height: 66px; padding-top: 30px; } }
+  .duo .s-head .tag b { font-weight: 800; font-size: 12px; line-height: 1; }
+  .duo .loud .s-head .tag { color: #b3362b; background: #fbe1dd; }
+  .duo .s-head .thief { display: grid; place-items: center; color: #b3362b; }
+  .duo .s-head .thief svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .duo .c-scroll .stories { padding: 0 0 2px; }
+  .duo .c-scroll .img { height: 120px; }
+  .duo .c-scroll .vid { position: relative; }
+  .duo .c-scroll .img.tall { height: auto; aspect-ratio: 9 / 16; }
+  .duo .c-scroll .vid::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(36,86,63,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='white'/%3E%3C/svg%3E") center/24px no-repeat; }
+  .duo .f-pill { font: 700 11px var(--sans); font-style: normal; padding: 4px 10px; border-radius: 999px; background: #dcefe3; color: #2f6b4f; }
+  .duo .done { margin-top: 6px; text-align: center; padding: 18px 8px; color: var(--ink); }
+  .duo .done .ck { width: 40px; height: 40px; margin: 0 auto 8px; border-radius: 50%; background: var(--bottom); display: grid; place-items: center; }
+  .duo .done .ck svg { width: 20px; height: 20px; stroke: #fff; stroke-width: 2.5; fill: none; }
+  .duo .done b { display: block; font: 17px var(--serif); }
+  .duo .done span { font-size: 12px; color: var(--ink2); }
+  .duo .phone-logo { position: absolute; top: -20px; right: -20px; z-index: 4; width: 56px; height: 56px; border-radius: 12.5px; box-shadow: 0 6px 16px rgba(20,50,40,.35); transform: rotate(6deg); opacity: 0; transition: opacity .4s; }
+  .duo .phone.is-calm .phone-logo { opacity: 1; }
+  .duo { --z: .74; display: flex; justify-content: center; gap: 22px; }
+  .duo .d-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .duo .d-lbl { font: 600 15px var(--sans); padding: 8px 16px; border-radius: 999px; white-space: nowrap; }
+  .duo .d-lbl.l { background: rgba(20,50,40,.22); color: var(--foam); }
+  .duo .d-lbl.c { background: var(--foam); color: var(--bottom); }
+  .duo .d-fit { width: calc(300px * var(--z)); height: calc(560px * var(--z)); }
+  .duo .phone { width: 300px; height: 560px; aspect-ratio: auto; zoom: var(--z); }
+  .duo .reel .img { height: 386px; }
+  .duo .phone.is-calm .c-scroll { animation: duoscroll 12s linear infinite; }
+  @keyframes duoscroll { 0% { transform: translateY(0); opacity: 0; } 4% { opacity: 1; } 10% { transform: translateY(0); animation-timing-function: cubic-bezier(.45,0,.25,1); } 68% { transform: translateY(calc(-1 * var(--dist, 0px))); } 95% { transform: translateY(calc(-1 * var(--dist, 0px))); opacity: 1; } 100% { transform: translateY(calc(-1 * var(--dist, 0px))); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .duo .phone.is-calm .c-scroll { animation: none; } }
+  @media (max-width: 520px) { .duo { gap: 12px; } .duo .d-lbl { font-size: 13px; padding: 7px 12px; } .duo .phone-logo { right: -14px; top: -14px; } }
 </style>
 <script src="/s.js" defer></script>
 </head>
@@ -594,6 +667,36 @@
         <button class="btn" type="button" data-go="bestellen"><img class="btn-ico" src="icon.png" alt="" width="28" height="28"><span>Bestel voor uw team</span></button>
       </div>
       <div style="margin-top:16px;display:none" hidden><div class="stores"><a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</a><a class="st-btn" href="https://testflight.apple.com/join/Edq4h1nu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>iPhone <small>beta</small></a></div></div>
+    </div>
+    <!-- Side by side phones (max 12-16), same as homepage hero. -->
+    <div class="duo" id="duo">
+      <div class="d-col"><span class="d-lbl l">Zonder Lowtide</span><div class="d-fit"><div class="phone" aria-hidden="true">
+        <div class="screen loud">
+          <div class="s-head"><span></span><span class="thief" title=""><svg viewBox="0 0 24 24"><path d="M2.5 22c0-3.2 1.6-5.6 3.6-6.8C5.5 8.5 8 2.5 12 2.5s6.5 6 5.9 12.7c2 1.2 3.6 3.6 3.6 6.8z" fill="currentColor" stroke="none"/><ellipse cx="12" cy="11.6" rx="4.2" ry="5" fill="#fff5f3" stroke="none"/><rect x="7.4" y="9.6" width="9.2" height="3.4" rx="1.7" fill="currentColor" stroke="none"/><circle cx="10.2" cy="11.3" r=".95" fill="#fff" stroke="none"/><circle cx="13.8" cy="11.3" r=".95" fill="#fff" stroke="none"/></svg></span></div><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="feed">
+            <div class="post reel"><div class="img"><div class="r-track"><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill">AI-aanbevolen post</em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#e5867a)"><em class="r-pill">AI-gegenereerde foto</em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#d9665b)"><em class="r-pill">Advertentie</em><b></b></i><i style="background:linear-gradient(160deg,#eb9a90,#d35f55)"><em class="r-pill">Aanbevolen reel</em><b></b></i><i style="background:linear-gradient(160deg,#f4c0b4,#e27b6f)"><em class="r-pill">Onbekend account</em><b></b></i><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill">AI-aanbevolen post</em><b></b></i></div><span class="r-swipe"><svg viewBox="0 0 24 24"><path d="M12 20V5M6.5 10.5L12 5l5.5 5.5"/></svg></span><span class="r-more">∞</span></div></div>
+          </div>
+        </div>
+        <div class="screen calm">
+          <div class="s-head"><span></span><span class="tag">Filter <b>✓</b></span></div>
+          <div class="feed c-scroll" id="cScroll"><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill">Iemand die je volgt</em></div><div class="img" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill">Je vriendin</em></div><div class="img vid" style="background:linear-gradient(160deg,#cfe3d6,#a9ccb6)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill">Je broer</em></div><div class="img" style="background:linear-gradient(160deg,#dcebe0,#c0dccb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill">Iemand die je volgt</em></div><div class="img vid tall" style="background:linear-gradient(160deg,#d3e6d9,#aed0bb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill">Iemand die je volgt</em></div><div class="img vid" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Je bent helemaal bij</b>Tijd voor iets anders.</div>
+          </div>
+        </div>
+      </div></div></div>
+      <div class="d-col"><span class="d-lbl c">Met Lowtide</span><div class="d-fit"><div class="phone is-calm" aria-hidden="true">
+        <img class="phone-logo" src="icon.png" alt="" width="56" height="56">
+        <div class="screen loud">
+          <div class="s-head"><span></span><span class="thief" title=""><svg viewBox="0 0 24 24"><path d="M2.5 22c0-3.2 1.6-5.6 3.6-6.8C5.5 8.5 8 2.5 12 2.5s6.5 6 5.9 12.7c2 1.2 3.6 3.6 3.6 6.8z" fill="currentColor" stroke="none"/><ellipse cx="12" cy="11.6" rx="4.2" ry="5" fill="#fff5f3" stroke="none"/><rect x="7.4" y="9.6" width="9.2" height="3.4" rx="1.7" fill="currentColor" stroke="none"/><circle cx="10.2" cy="11.3" r=".95" fill="#fff" stroke="none"/><circle cx="13.8" cy="11.3" r=".95" fill="#fff" stroke="none"/></svg></span></div><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="feed">
+            <div class="post reel"><div class="img"><div class="r-track"><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill">AI-aanbevolen post</em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#e5867a)"><em class="r-pill">AI-gegenereerde foto</em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#d9665b)"><em class="r-pill">Advertentie</em><b></b></i><i style="background:linear-gradient(160deg,#eb9a90,#d35f55)"><em class="r-pill">Aanbevolen reel</em><b></b></i><i style="background:linear-gradient(160deg,#f4c0b4,#e27b6f)"><em class="r-pill">Onbekend account</em><b></b></i><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill">AI-aanbevolen post</em><b></b></i></div><span class="r-swipe"><svg viewBox="0 0 24 24"><path d="M12 20V5M6.5 10.5L12 5l5.5 5.5"/></svg></span><span class="r-more">∞</span></div></div>
+          </div>
+        </div>
+        <div class="screen calm">
+          <div class="s-head"><span></span><span class="tag">Filter <b>✓</b></span></div>
+          <div class="feed c-scroll" id="duoScroll"><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill">Iemand die je volgt</em></div><div class="img" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill">Je vriendin</em></div><div class="img vid" style="background:linear-gradient(160deg,#cfe3d6,#a9ccb6)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill">Je broer</em></div><div class="img" style="background:linear-gradient(160deg,#dcebe0,#c0dccb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill">Iemand die je volgt</em></div><div class="img vid tall" style="background:linear-gradient(160deg,#d3e6d9,#aed0bb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill">Iemand die je volgt</em></div><div class="img vid" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Je bent helemaal bij</b>Tijd voor iets anders.</div>
+          </div>
+        </div>
+      </div></div></div>
     </div>
     <div class="hero-card" hidden style="display:none">
       <div class="gift-stage" id="giftStage">
@@ -1095,6 +1198,20 @@
     const close = () => box.classList.remove('open');
     box.addEventListener('click', e => { if (e.target === box || e.target.closest('.x')) close(); });
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  })();
+
+  // Side by side phones: scale to fit the column, and set the Lowtide feed's scroll distance.
+  (function () {
+    const duo = document.getElementById('duo'), feed = document.getElementById('duoScroll');
+    if (!duo || !feed) return;
+    function fit() {
+      const w = duo.parentElement.clientWidth || duo.clientWidth;
+      const gap = innerWidth <= 520 ? 12 : 22;
+      duo.style.setProperty('--z', Math.max(.4, Math.min(.8, (w - gap - 8) / 600)).toFixed(3));
+      const screen = feed.parentElement;
+      feed.style.setProperty('--dist', Math.max(0, feed.offsetTop + feed.scrollHeight - screen.clientHeight + 8) + 'px');
+    }
+    fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
   })();
 </script>
 </body>
