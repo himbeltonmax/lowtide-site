@@ -248,6 +248,8 @@
   .paybox { margin-top: 14px; padding: 14px; border-radius: 14px; background: rgba(0,0,0,.14); }
   .paybox[hidden] { display: none; }
   .paybox .btn { margin: 10px 0 6px; display: inline-flex; }
+  .tier-nudge { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: #f7faf5; opacity: .9; }
+  .tier-nudge:empty { display: none; }
   .tiers { width: 100%; margin: 12px 0 4px; border-collapse: collapse; font-size: 14px; }
   .tiers th, .tiers td { padding: 6px 8px; text-align: left; border-bottom: 1px solid rgba(247,250,245,.18); }
   .tiers th { font-weight: 600; opacity: .8; }
@@ -833,14 +835,7 @@
             <div class="s">1 factuur per jaar</div>
           </button>
         </div>
-        <!-- Staffelkorting (max 12-16), jaarlijks plan. Zelfde getallen als YEAR_TIERS in het script. -->
-        <table class="tiers" aria-label="Staffelkorting jaarlijks">
-          <tr><th>Aantal licenties</th><th>Prijs p.p./maand</th><th>Korting</th></tr>
-          <tr data-min="5"><td>5–49</td><td>€2,49</td><td>0%</td></tr>
-          <tr data-min="50"><td>50–249</td><td>€1,99</td><td>20%</td></tr>
-          <tr data-min="250"><td>250+</td><td>€1,49</td><td>40%</td></tr>
-        </table>
-
+        
         <label for="seats">Aantal accounts (minimaal 5)</label>
         <div class="seats">
           <button type="button" id="minus" aria-label="Eén minder">−</button>
@@ -848,6 +843,7 @@
           <button type="button" id="plus" aria-label="Eén meer">+</button>
         </div>
         <p class="hint" id="seatHint" hidden></p>
+        <p class="tier-nudge" id="tierHint"></p>
         <div class="saved" aria-live="polite">
           <p id="impactBig"></p>
           <p class="hint" id="impactSmall"></p>
@@ -1012,7 +1008,11 @@
     const yr = rate("year", n);
     $("yearP").textContent = eur(yr);
     $("yearTag").textContent = `Bespaar ${Math.round((1 - yr / PRICE.month) * 100)}%`;
-    document.querySelectorAll(".tiers tr[data-min]").forEach((r) => r.classList.toggle("on", yr === rate("year", +r.dataset.min)));
+    // Nudge next to the + button instead of a tier table (max 12-17): "Nog 10 extra voor 20% korting".
+    { const next = YEAR_TIERS.slice().reverse().find(([m]) => m > n);
+      const pct = (r) => Math.round((1 - r / YEAR_TIERS[YEAR_TIERS.length - 1][1]) * 100);
+      $("tierHint").textContent = plan !== "year" ? "Jaarlijks: vanaf 50 accounts 20% korting"
+        : next ? `Nog ${next[0] - n} extra voor ${pct(next[1])}% korting` : "40% staffelkorting actief"; }
     const day = n * HOURS_PER_DAY, yearH = day * 365;
     const num = (x) => Math.round(x).toLocaleString("nl-NL");
     $("impactBig").innerHTML = `U redt <b>${num(yearH)} uur</b> per jaar.`;
