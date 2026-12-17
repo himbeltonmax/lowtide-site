@@ -865,7 +865,7 @@
           </button>
           <button type="button" class="plan" data-plan="year" aria-pressed="false">
             <span class="tag" id="yearTag">Save 45%</span>
-            <div class="t">Yearly</div>
+            <div class="t">1 year</div>
             <div class="p" id="yearP">€2.49</div>
             <div class="s">pp per month</div>
             <div class="s">1 invoice per year</div>
@@ -1124,7 +1124,7 @@
     if (API.startsWith("SUPABASE_URL")) {
       const body = [
         "Lowtide order", "",
-        `Plan: ${plan === "year" ? "Yearly" : "Monthly"}`,
+        `Plan: ${plan === "year" ? "1 year" : "Monthly"}`,
         `Accounts: ${Math.max(seats(), MIN)}`,
         `Amount: ${$("lineAmount").textContent}`,
         `VAT 21%: ${$("vat").textContent}`,

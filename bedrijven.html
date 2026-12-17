@@ -865,7 +865,7 @@
           </button>
           <button type="button" class="plan" data-plan="year" aria-pressed="false">
             <span class="tag" id="yearTag">Bespaar 45%</span>
-            <div class="t">Jaarlijks</div>
+            <div class="t">1 jaar</div>
             <div class="p" id="yearP">€2,49</div>
             <div class="s">pp per maand</div>
             <div class="s">1 factuur per jaar</div>
@@ -1124,7 +1124,7 @@
     if (API.startsWith("SUPABASE_URL")) {
       const body = [
         "Bestelling Lowtide", "",
-        `Looptijd: ${plan === "year" ? "Jaarlijks" : "Maandelijks"}`,
+        `Looptijd: ${plan === "year" ? "1 jaar" : "Maandelijks"}`,
         `Accounts: ${Math.max(seats(), MIN)}`,
         `Bedrag: ${$("lineAmount").textContent}`,
         `Btw 21%: ${$("vat").textContent}`,
