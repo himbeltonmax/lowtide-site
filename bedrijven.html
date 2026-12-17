@@ -248,7 +248,7 @@
   .paybox { margin-top: 14px; padding: 14px; border-radius: 14px; background: rgba(0,0,0,.14); }
   .paybox[hidden] { display: none; }
   .paybox .btn { margin: 10px 0 6px; display: inline-flex; }
-  .tier-nudge { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: #f7faf5; opacity: .9; }
+  .tier-nudge { margin: 8px 0 0; text-align: center; font-size: 14px; font-weight: 600; color: #f7faf5; opacity: .9; }
   .tier-nudge:empty { display: none; }
   .tiers { width: 100%; margin: 12px 0 4px; border-collapse: collapse; font-size: 14px; }
   .tiers th, .tiers td { padding: 6px 8px; text-align: left; border-bottom: 1px solid rgba(247,250,245,.18); }
@@ -872,7 +872,7 @@
           </button>
         </div>
         
-        <label for="seats">Aantal accounts (minimaal 5)</label>
+        <label for="seats" style="text-align:center">Aantal accounts (minimaal 5)</label>
         <div class="seats">
           <button type="button" id="minus" aria-label="Eén minder">−</button>
           <input id="seats" type="number" inputmode="numeric" min="5" step="1" value="10">
@@ -886,6 +886,8 @@
 
         <label for="company">Bedrijfsnaam</label>
         <input id="company" autocomplete="organization" placeholder="Bedrijf B.V.">
+        <label for="person">Naam</label>
+        <input id="person" autocomplete="name" placeholder="Voor- en achternaam">
 
 
         <label for="email">Email</label>
@@ -1098,8 +1100,9 @@
     ? "https://ldhlguogzvajrakgsqga.supabase.co/functions/v1/company-pay" : "";
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const company = $("company").value.trim(), email = $("email").value.trim(), invoice = "";
+    const company = $("company").value.trim(), person = $("person").value.trim(), email = $("email").value.trim(), invoice = "";
     if (!company) return fail("Vul de bedrijfsnaam in.");
+    if (!person) return fail("Vul uw naam in.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Vul een geldig contactmailadres in.");
     // Website fills in the amount (max 12-17): our checkout function computes it and returns Mollie Checkout.
     // Empty PAY_API = order mail (+ open Mollie link box) below.
@@ -1110,7 +1113,7 @@
       if (tab) tab.document.write('<title>Mollie</title><p style="font:16px system-ui;padding:40px;color:#333">Mollie wordt geopend…</p>');
       try {
         const r = await fetch(PAY_API, { method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify({ plan, seats: Math.max(seats(), MIN), company, email, invoice, lang: "nl" }) });
+          body: JSON.stringify({ plan, seats: Math.max(seats(), MIN), company, name: person, email, invoice, lang: "nl" }) });
         const d = await r.json();
         if (d.url) { if (tab) tab.location.href = d.url; else location.href = d.url; btn.disabled = false; return; }
       } catch {}
@@ -1130,6 +1133,7 @@
         `Btw 21%: ${$("vat").textContent}`,
         `Incl. btw: ${$("incl").textContent}`,
         `Bedrijfsnaam: ${company}`,
+        `Naam: ${person}`,
         `Contact mail: ${email}`,
       ].join("\n");
       location.href = `mailto:max@lowtide.eu?subject=${encodeURIComponent("Bestelling Lowtide voor bedrijven: " + company)}&body=${encodeURIComponent(body)}`;
