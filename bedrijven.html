@@ -859,8 +859,6 @@
         <label for="email">Contact mail</label>
         <input id="email" type="email" autocomplete="email" placeholder="naam@bedrijf.nl">
 
-        <label for="invoice">Factuurmail (optioneel)</label>
-        <input id="invoice" type="email" placeholder="finance@bedrijf.nl">
       </div>
 
       <div class="panel">
@@ -1062,10 +1060,9 @@
     ? "https://ldhlguogzvajrakgsqga.supabase.co/functions/v1/company-pay" : "";
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const company = $("company").value.trim(), email = $("email").value.trim(), invoice = $("invoice").value.trim();
+    const company = $("company").value.trim(), email = $("email").value.trim(), invoice = "";
     if (!company) return fail("Vul de bedrijfsnaam in.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Vul een geldig contactmailadres in.");
-    if (invoice && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(invoice)) return fail("Vul een geldig factuurmailadres in, of laat het leeg.");
     // Website fills in the amount (max 12-17): our checkout function computes it and returns Mollie Checkout.
     // Empty PAY_API = order mail (+ open Mollie link box) below.
     if (PAY_API) {
@@ -1090,7 +1087,6 @@
         `Incl. btw: ${$("incl").textContent}`,
         `Bedrijfsnaam: ${company}`,
         `Contact mail: ${email}`,
-        `Factuurmail: ${invoice || email}`,
       ].join("\n");
       location.href = `mailto:max@lowtide.eu?subject=${encodeURIComponent("Bestelling Lowtide voor bedrijven: " + company)}&body=${encodeURIComponent(body)}`;
       $("soon").textContent = "Uw bestelling staat klaar in een nieuwe mail. Verstuur die mail, dan krijgt u de factuur en alles om te starten."; $("soon").style.display = "block";
