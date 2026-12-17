@@ -546,9 +546,24 @@
     .hero-in { gap: 0; }
     .hero-in .sub { margin-top: 28px; }
     .hero-in .h1-row, .hero-in .h-get { order: 1; }
-    .hero-in .duo { order: 2; margin-top: 24px; padding-top: 0; border-top: 0; }
+    .hero-in .duo-box { order: 2; margin-top: 24px; }
+    .hero-in .duo { margin-top: 0; padding-top: 0; border-top: 0; }
     .hero-in .sub, .hero-in .cta-row { order: 3; }
   }
+  /* max 12-17: hero like bedrijven: 80% screen height on laptop, impact lines under each phone */
+  @media (min-width: 901px) {
+    .hero { height: 80vh; min-height: 520px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding-top: 56px; padding-bottom: 40px; }
+    .hero-in { width: 100%; }
+  }
+  .duo-box { min-width: 0; width: 100%; }
+  .dimp { margin: 18px auto 0; color: var(--foam); font-family: var(--sans); }
+  .dimp .im-cols { display: flex; justify-content: center; gap: 22px; }
+  .dimp .im-col { width: calc(300px * var(--z, .74)); text-align: center; }
+  .dimp ul { list-style: none; padding: 0; margin: 0; font-size: 15px; line-height: 1.7; }
+  .dimp li.bad { color: #ff9f91; font-weight: 600; }
+  .dimp li.mid { color: #ffd08a; font-weight: 600; }
+  .dimp li.good { color: #c9f7d4; font-weight: 600; }
+  @media (max-width: 520px) { .dimp .im-cols { gap: 12px; } .dimp ul { font-size: 14px; } }
   .h-get { margin: 18px 0 0; font: 500 clamp(19px, 2.4vw, 24px)/1.35 var(--sans); color: var(--foam); }
 </style>
 <script src="/s.js" defer></script>
@@ -576,6 +591,7 @@
     </div>
 
     <!-- Side by side (max 12-16): both phones at once. Old single switching phone kept below, hidden (restore: remove hidden from .phone-wrap, hide .duo). -->
+    <div class="duo-box">
     <div class="duo" id="duo">
       <div class="d-col"><span class="d-lbl l" aria-hidden="true">&nbsp;</span><div class="d-fit"><div class="phone" aria-hidden="true">
         <div class="screen loud">
@@ -604,6 +620,9 @@
           </div>
         </div>
       </div></div></div>
+    </div>
+    <!-- max 12-17: impact lines under the phones, same as bedrijven (example numbers, max's own) -->
+    <div class="dimp"><div class="im-cols"><div class="im-col l"><ul><li class="mid"><span lang="nl">20 vrienden gezien</span><span lang="en">20 friends seen</span></li><li class="bad"><span lang="nl">2 uur social media</span><span lang="en">2 hours of social media</span></li><li class="bad"><span lang="nl">28 advertenties</span><span lang="en">28 ads</span></li><li class="bad"><span lang="nl">52 aanbevolen posts</span><span lang="en">52 suggested posts</span></li></ul></div><div class="im-col c"><ul><li class="good"><span lang="nl">30 vrienden gezien</span><span lang="en">30 friends seen</span></li><li class="good"><span lang="nl">1 uur social media</span><span lang="en">1 hour of social media</span></li><li class="good"><span lang="nl">0 advertenties</span><span lang="en">0 ads</span></li><li class="good"><span lang="nl">0 aanbevolen posts</span><span lang="en">0 suggested posts</span></li></ul></div></div></div>
     </div>
     <div class="phone-wrap" hidden style="display:none">
       <div class="switch" role="group" aria-label="Instagram / Lowtide">
@@ -735,7 +754,10 @@
     function fit() {
       const w = duo.parentElement.clientWidth || duo.clientWidth;
       const gap = innerWidth <= 520 ? 12 : 22;
-      duo.style.setProperty('--z', Math.max(.4, Math.min(.8, (w - gap - 8) / 600)).toFixed(3));
+      let z = Math.min(.8, (w - gap - 8) / 600);
+      if (innerWidth > 900) z = Math.min(z, (Math.max(520, innerHeight * .8) - 250) / 600);
+      duo.style.setProperty('--z', Math.max(.4, z).toFixed(3));
+      duo.parentElement.style.setProperty('--z', Math.max(.4, z).toFixed(3));
       const screen = feed.parentElement;
       feed.style.setProperty('--dist', Math.max(0, feed.offsetTop + feed.scrollHeight - screen.clientHeight + 8) + 'px');
     }
