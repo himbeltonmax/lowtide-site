@@ -682,6 +682,23 @@
   .dimp summary::-webkit-details-marker { display: none; }
   .dimp summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
   .dimp[open] summary::after { transform: rotate(225deg) translateY(-2px); }
+  .im2 { margin-top: 16px; display: grid; gap: 14px; }
+  .im2-leg { display: flex; justify-content: center; gap: 18px; font: 600 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+  .im2-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
+  .im2 .k-bad { background: #ff9f91; } .im2 .k-mid { background: #ffd08a; } .im2 .k-good { background: #8fe3a5; }
+  .im2-card { background: rgba(20,50,40,.22); border: 1px solid rgba(247,250,245,.14); border-radius: 16px; padding: 14px 16px; }
+  .im2-t { font: 600 13px var(--sans); opacity: .85; margin-bottom: 10px; }
+  .im2-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; margin-top: 8px; }
+  .im2-bar { height: 12px; border-radius: 999px; background: rgba(247,250,245,.1); overflow: hidden; }
+  .im2-bar span { display: block; height: 100%; border-radius: 999px; width: 0; transition: width 1s cubic-bezier(.3,.7,.2,1); }
+  .dimp[open] .im2-bar span { width: var(--w); }
+  .im2-v { font: 700 16px var(--sans); min-width: 64px; text-align: right; }
+  .im2-v.bad { color: #ff9f91; } .im2-v.mid { color: #ffd08a; } .im2-v.good { color: #8fe3a5; }
+  .im2-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .im2-num { text-align: center; }
+  .im2-num b { display: block; font: 700 40px/1 var(--sans); color: #ff9f91; }
+  .im2-num span { display: block; margin-top: 6px; font: 600 13px var(--sans); }
+  .im2-num small { display: block; margin-top: 2px; font: 500 12px var(--sans); opacity: .7; }
   .im-in { margin-top: 14px; padding: 4px 4px 2px; }
   .im-h { font-weight: 700; font-size: 16px; margin: 0 0 12px; }
   .im-ex { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-left: 6px; }
@@ -743,7 +760,7 @@
       </div></div></div>
     </div>
     <!-- max 12-17: expandable impact, plain text (numbers are an example, not measured) -->
-      <details class="dimp"><summary>Show impact</summary><div class="im-in"><div class="im-cols"><div class="im-col l"><b>Without Lowtide</b><ul><li class="bad">2 hours of social media</li><li class="bad">28 ads</li><li class="bad">52 suggested posts</li><li class="mid">20 friends seen</li></ul></div><div class="im-col c"><b>With Lowtide</b><ul><li class="good">1 hour of social media</li><li class="good">30 friends seen</li></ul></div></div></div></details>
+      <details class="dimp"><summary>Show impact</summary><div class="im2"><div class="im2-leg"><span><i class="k-bad"></i>Without Lowtide</span><span><i class="k-good"></i>With Lowtide</span></div><div class="im2-card"><div class="im2-t">Social media</div><div class="im2-row"><div class="im2-bar"><span class="k-bad" style="--w:100%"></span></div><div class="im2-v bad">2 hours</div></div><div class="im2-row"><div class="im2-bar"><span class="k-good" style="--w:50%"></span></div><div class="im2-v good">1 hour</div></div></div><div class="im2-card"><div class="im2-t">Friends seen</div><div class="im2-row"><div class="im2-bar"><span class="k-mid" style="--w:66.7%"></span></div><div class="im2-v mid">20</div></div><div class="im2-row"><div class="im2-bar"><span class="k-good" style="--w:100%"></span></div><div class="im2-v good">30</div></div></div><div class="im2-card im2-nums"><div class="im2-num"><b>28</b><span>ads</span><small>Without Lowtide</small></div><div class="im2-num"><b>52</b><span>suggested posts</span><small>Without Lowtide</small></div></div></div></details>
     </div>
     <div class="hero-card" hidden style="display:none">
       <div class="gift-stage" id="giftStage">
