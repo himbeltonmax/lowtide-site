@@ -1056,12 +1056,27 @@
   const fail = (msg) => { $("soon").textContent = msg; $("soon").style.display = "block"; };
   // Mollie payment link where the customer enters the amount (made by max in Mollie > Betaallinks). Fill in to show "Betaal nu".
   const MOLLIE_LINK = "";
+  // Checkout function URL (Supabase Edge Function company-pay or similar). Fill in after a Mollie test payment worked.
+  const PAY_API = "";
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const company = $("company").value.trim(), email = $("email").value.trim(), invoice = $("invoice").value.trim();
     if (!company) return fail("Enter the company name.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Enter a valid contact email.");
     if (invoice && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(invoice)) return fail("Enter a valid invoice email, or leave it empty.");
+    // Website fills in the amount (max 12-17): our checkout function computes it and returns Mollie Checkout.
+    // Empty PAY_API = order mail (+ open Mollie link box) below.
+    if (PAY_API) {
+      const btn = document.querySelector(".pay"); btn.disabled = true; $("soon").style.display = "none";
+      try {
+        const r = await fetch(PAY_API, { method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ plan, seats: Math.max(seats(), MIN), company, email, invoice, lang: "en" }) });
+        const d = await r.json();
+        if (d.url) { location.href = d.url; return; }
+      } catch {}
+      btn.disabled = false;
+      return fail("Payment is not available right now. Try again shortly or email max@lowtide.eu.");
+    }
     // No order server yet (12-15): the order goes to max as a prefilled mail; he sends the invoice from SnelStart.
     if (API.startsWith("SUPABASE_URL")) {
       const body = [
