@@ -534,6 +534,15 @@
   .d-lbl, .d-lbl.l, .d-lbl.c { background: none; padding: 0; border-radius: 0; font: 600 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--foam); opacity: .8; }
   .d-lbl.c { opacity: 1; }
   @media (max-width: 900px) { .duo { margin-top: 72px; padding-top: 40px; border-top: 1px solid rgba(247,250,245,.22); } }
+  /* max 12-17: on mobile the buttons sit underneath the animation */
+  @media (max-width: 900px) {
+    .hero-txt { display: contents; }
+    .hero-in { gap: 0; }
+    .hero-in .sub { margin-top: 28px; }
+    .hero-in .h1-row { order: 1; }
+    .hero-in .duo { order: 2; margin-top: 24px; padding-top: 0; border-top: 0; }
+    .hero-in .sub, .hero-in .cta-row { order: 3; }
+  }
 </style>
 <script src="/s.js" defer></script>
 </head>
@@ -547,10 +556,10 @@
   </div>
 
   <div class="hero-in">
-    <div>
+    <div class="hero-txt">
       <div class="h1-row"><h1><span lang="nl"><span class="nw">Jouw Social Apps</span><br><span class="nw">Gefilterd</span></span><span lang="en"><span class="nw">Your Social Apps</span><br><span class="nw">Filtered</span></span></h1></div>
-      <div class="sub" lang="nl"><p class="h-sites">instagram.com<br>youtube.com<br>facebook.com</p><p class="h-tag"><b>Welke vriend kan dit gebruiken?</b></p><!-- <p class="h-tag"><b>Geeft Tijd. Rust. Focus.</b></p> --></div>
-      <div class="sub" lang="en"><p class="h-sites">instagram.com<br>youtube.com<br>facebook.com</p><p class="h-tag"><b>Which friend could use this?</b></p><!-- <p class="h-tag"><b>Gives Time. Calm. Focus.</b></p> --></div>
+      <div class="sub" lang="nl"><p class="h-tag"><b>Welke vriend kan dit gebruiken?</b></p><!-- <p class="h-tag"><b>Geeft Tijd. Rust. Focus.</b></p> --></div>
+      <div class="sub" lang="en"><p class="h-tag"><b>Which friend could use this?</b></p><!-- <p class="h-tag"><b>Gives Time. Calm. Focus.</b></p> --></div>
       <!-- old hero lines (restore): <div class="sub" lang="nl"><p class="h-tag">Zonder de ruis en het eindeloze scrollen.<br>Krijg terug: tijd, focus &amp; rust.</p><p class="st-q"><b>Geen voorgestelde posts.<br>Geen eindeloos scrollen.<br>Geen AI-posts.</b></p></div>
       <div class="sub" lang="en"><p class="h-tag">Without the noise and the endless scroll.<br>Get back your time, focus &amp; peace.</p><p class="st-q"><b>No suggested posts.<br>No endless scroll.<br>No AI posts.</b></p></div> -->
       <div class="cta-row">
@@ -560,7 +569,7 @@
 
     <!-- Side by side (max 12-16): both phones at once. Old single switching phone kept below, hidden (restore: remove hidden from .phone-wrap, hide .duo). -->
     <div class="duo" id="duo">
-      <div class="d-col"><span class="d-lbl l"><span lang="nl">Zonder Lowtide</span><span lang="en">Without Lowtide</span></span><div class="d-fit"><div class="phone" aria-hidden="true">
+      <div class="d-col"><span class="d-lbl l" aria-hidden="true">&nbsp;</span><div class="d-fit"><div class="phone" aria-hidden="true">
         <div class="screen loud">
           <div class="s-head"><span></span><span class="thief" title=""><svg viewBox="0 0 24 24"><path d="M2.5 22c0-3.2 1.6-5.6 3.6-6.8C5.5 8.5 8 2.5 12 2.5s6.5 6 5.9 12.7c2 1.2 3.6 3.6 3.6 6.8z" fill="currentColor" stroke="none"/><ellipse cx="12" cy="11.6" rx="4.2" ry="5" fill="#fff5f3" stroke="none"/><rect x="7.4" y="9.6" width="9.2" height="3.4" rx="1.7" fill="currentColor" stroke="none"/><circle cx="10.2" cy="11.3" r=".95" fill="#fff" stroke="none"/><circle cx="13.8" cy="11.3" r=".95" fill="#fff" stroke="none"/></svg></span></div><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="feed">
