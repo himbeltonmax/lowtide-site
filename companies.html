@@ -823,7 +823,7 @@
         <div class="plans" role="group" aria-label="Term">
           <button type="button" class="plan" data-plan="month" aria-pressed="true">
             <div class="t">Monthly</div>
-            <div class="p">€4.49</div>
+            <div class="p" id="monthP">€4.49</div>
             <div class="s">pp per month</div>
             <div class="s">cancel anytime</div>
           </button>
@@ -973,7 +973,9 @@
   const PRICE = { month: 4.49, year: 2.49 }, MIN = 5, VAT = 0.21;
   // Volume discount on the yearly plan (max 12-16): 5–49 €2,49 · 50–249 €1,99 · 250+ €1,49 pp/month.
   const YEAR_TIERS = [[250, 1.49], [50, 1.99], [5, 2.49]];
-  const rate = (p, n) => p === "year" ? YEAR_TIERS.find(([m]) => n >= m)[1] : PRICE.month;
+  // Same structure on the monthly plan (max 12-17 "hou die volume structuur aan"): 0% / 20% / 40% off €4,49.
+  const MONTH_TIERS = [[250, 2.69], [50, 3.59], [5, 4.49]];
+  const rate = (p, n) => (p === "year" ? YEAR_TIERS : MONTH_TIERS).find(([m]) => n >= m)[1];
   // Impact: max's assumption (11-04) until the anonymous impact-review total gives a real number.
   const HOURS_PER_DAY = 1;
   const $ = (id) => document.getElementById(id);
@@ -1005,12 +1007,12 @@
     $("incl").textContent = eur(excl + vat);
     const yr = rate("year", n);
     $("yearP").textContent = eur(yr);
-    $("yearTag").textContent = `Save ${Math.round((1 - yr / PRICE.month) * 100)}%`;
+    $("monthP").textContent = eur(rate("month", n));
+    $("yearTag").textContent = `Save ${Math.round((1 - yr / rate("month", n)) * 100)}%`;
     // Nudge next to the + button instead of a tier table (max 12-17): "Nog 10 extra voor 20% korting".
-    { const next = YEAR_TIERS.slice().reverse().find(([m]) => m > n);
-      const pct = (r) => Math.round((1 - r / YEAR_TIERS[YEAR_TIERS.length - 1][1]) * 100);
-      $("tierHint").textContent = plan !== "year" ? "Yearly: 20% off from 50 accounts"
-        : next ? `${next[0] - n} more for ${pct(next[1])}% off` : "40% volume discount applied"; }
+    { const T = plan === "year" ? YEAR_TIERS : MONTH_TIERS, next = T.slice().reverse().find(([m]) => m > n);
+      const pct = (r) => Math.round((1 - r / T[T.length - 1][1]) * 100);
+      $("tierHint").textContent = next ? `${next[0] - n} more for ${pct(next[1])}% off` : "40% volume discount applied"; }
     const day = n * HOURS_PER_DAY, yearH = day * 365;
     const num = (x) => Math.round(x).toLocaleString("en-GB");
     $("impactBig").innerHTML = `You save <b>${num(yearH)} hours</b> per year.`;
