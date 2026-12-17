@@ -1035,7 +1035,7 @@
     const yearly = months === 12, dom = start.getDate();
     const date = start.toLocaleDateString("nl-NL", { day: "numeric", month: "long", ...(yearly ? { year: "numeric" } : {}) });
     const when = yearly ? `elk jaar op ${start.toLocaleDateString("nl-NL", { day: "numeric", month: "long" })}` : `elke ${dom}e van de maand`;
-    $("agenda").innerHTML = `Vanaf <b>${date}</b> ${n} accounts actief, factuur ${when} (14 dagen), makkelijk opzegbaar.`;
+    $("agenda").innerHTML = yearly ? `<b>${n} accounts</b>, direct actief voor 1 jaar.` : `<b>${n} accounts</b>, direct actief. Maandelijks opzegbaar.`;
   }
 
   document.querySelectorAll(".plan").forEach((b) => b.addEventListener("click", () => {

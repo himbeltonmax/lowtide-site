@@ -1035,7 +1035,7 @@
     const yearly = months === 12, dom = start.getDate();
     const date = start.toLocaleDateString("en-GB", { day: "numeric", month: "long", ...(yearly ? { year: "numeric" } : {}) });
     const when = yearly ? `every year on ${start.toLocaleDateString("en-GB", { day: "numeric", month: "long" })}` : `on the ${dom}${[,"st","nd","rd"][dom % 10 * (Math.floor(dom / 10) !== 1)] || "th"} of every month`;
-    $("agenda").innerHTML = `From <b>${date}</b> ${n} accounts active, invoice ${when} (14 days to pay), easy to cancel.`;
+    $("agenda").innerHTML = yearly ? `<b>${n} accounts</b>, active right away for 1 year.` : `<b>${n} accounts</b>, active right away. Cancel monthly.`;
   }
 
   document.querySelectorAll(".plan").forEach((b) => b.addEventListener("click", () => {
