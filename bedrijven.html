@@ -839,7 +839,7 @@
         <label for="seats">Aantal accounts (minimaal 5)</label>
         <div class="seats">
           <button type="button" id="minus" aria-label="Eén minder">−</button>
-          <input id="seats" type="number" inputmode="numeric" min="5" step="1" value="50">
+          <input id="seats" type="number" inputmode="numeric" min="5" step="1" value="10">
           <button type="button" id="plus" aria-label="Eén meer">+</button>
         </div>
         <p class="hint" id="seatHint" hidden></p>
@@ -1069,12 +1069,16 @@
     // Empty PAY_API = order mail (+ open Mollie link box) below.
     if (PAY_API) {
       const btn = document.querySelector(".pay"); btn.disabled = true; $("soon").style.display = "none";
+      // Mollie opens in a new tab (max 12-17). Open it on the click itself so popup blockers allow it.
+      const tab = window.open("", "_blank");
+      if (tab) tab.document.write('<title>Mollie</title><p style="font:16px system-ui;padding:40px;color:#333">Mollie wordt geopend…</p>');
       try {
         const r = await fetch(PAY_API, { method: "POST", headers: { "content-type": "application/json" },
           body: JSON.stringify({ plan, seats: Math.max(seats(), MIN), company, email, invoice, lang: "nl" }) });
         const d = await r.json();
-        if (d.url) { location.href = d.url; return; }
+        if (d.url) { if (tab) tab.location.href = d.url; else location.href = d.url; btn.disabled = false; return; }
       } catch {}
+      if (tab) tab.close();
       btn.disabled = false;
       // Function unreachable: fall back to the open-amount Mollie link with the exact amount shown.
       if (MOLLIE_LINK) { $("payAmt").textContent = $("incl").textContent; $("payLink").href = MOLLIE_LINK; $("payBox").hidden = false; return; }
