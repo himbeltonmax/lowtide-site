@@ -667,6 +667,8 @@
   @media (min-width: 901px) {
     .hero-in { grid-template-columns: 1.1fr .9fr; }
     .hero h1 { font-size: clamp(44px, 5.4vw, 68px); }
+    .hero { height: 80vh; min-height: 520px; box-sizing: border-box; display: flex; align-items: center; padding-top: 16px; padding-bottom: 40px; }
+    .hero-in { width: 100%; }
   }
   @media (max-width: 900px) {
     .hero-text { display: contents; }
@@ -1308,7 +1310,9 @@
     function fit() {
       const w = duo.parentElement.clientWidth || duo.clientWidth;
       const gap = innerWidth <= 520 ? 12 : 22;
-      duo.style.setProperty('--z', Math.max(.4, Math.min(.8, (w - gap - 8) / 600)).toFixed(3));
+      let z = Math.min(.8, (w - gap - 8) / 600);
+      if (innerWidth > 900) z = Math.min(z, (Math.max(520, innerHeight * .8) - 150) / 600);
+      duo.style.setProperty('--z', Math.max(.4, z).toFixed(3));
       const screen = feed.parentElement;
       feed.style.setProperty('--dist', Math.max(0, feed.offsetTop + feed.scrollHeight - screen.clientHeight + 8) + 'px');
     }
