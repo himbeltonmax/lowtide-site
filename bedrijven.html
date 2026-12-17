@@ -1055,7 +1055,7 @@
   const API = "SUPABASE_URL/functions/v1";
   const fail = (msg) => { $("soon").textContent = msg; $("soon").style.display = "block"; };
   // Mollie payment link where the customer enters the amount (made by max in Mollie > Betaallinks). Fill in to show "Betaal nu".
-  const MOLLIE_LINK = "";
+  const MOLLIE_LINK = "https://payment-links.mollie.com/payment/sMFDsu8mgxrKym3gKekVG";
   // Checkout function URL (Supabase Edge Function company-pay or similar). Fill in after a Mollie test payment worked.
   const PAY_LIVE = false; // true after the Mollie test payment worked; until then only with ?betaaltest
   const PAY_API = (PAY_LIVE || new URLSearchParams(location.search).has("betaaltest"))
