@@ -1054,7 +1054,7 @@
     const day = n * HOURS_PER_DAY, yearH = day * 365;
     const num = (x) => Math.round(x).toLocaleString("en-GB");
     $("impactBig").innerHTML = `You save <b>${num(yearH)} hours</b> per year.`;
-    $("impactSmall").textContent = `Lowtide saves on average 1 hour/day of scrolling*`;
+    $("impactSmall").textContent = `Lowtide saves on average 1 hour of scrolling per day*`;
     const low = seats() < MIN;
     $("seatHint").textContent = low ? "Minimum 10 accounts" : "";
     $("seatHint").hidden = !low;
