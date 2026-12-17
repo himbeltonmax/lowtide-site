@@ -30,7 +30,8 @@
   .sub { margin-top: 20px; max-width: 30em; font-size: clamp(17px, 2.1vw, 20px); color: var(--soft); }
   .cta-row { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
   .cta-row .btn { margin-top: 0; }
-  .hero-btns .btn[data-go]:has(.btn-ico) { width: auto; }
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  .hero-btns .btn, .hero-btns .btn[data-go]:has(.btn-ico) { width: 380px; max-width: min(100%, calc(100vw - 32px)); min-height: 58px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
   .hero-btns .btn.btn-line { background: transparent; color: var(--foam); box-shadow: inset 0 0 0 2px var(--foam); }
   .from { font-size: 14px; color: var(--soft); }
   .facts { list-style: none; margin-top: 36px; display: grid; grid-template-columns: repeat(2, max-content); column-gap: 40px; gap: 14px; border-top: 1px solid var(--edge); padding-top: 22px; }
