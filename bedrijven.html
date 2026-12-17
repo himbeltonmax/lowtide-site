@@ -684,7 +684,7 @@
   .dimp summary::-webkit-details-marker { display: none; }
   .dimp summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
   .dimp[open] summary::after { transform: rotate(225deg) translateY(-2px); }
-  .im-in { margin-top: 14px; padding: 4px 4px 2px; }
+  .im-in { margin-top: 0; padding: 4px 4px 2px; }
   .im-h { font-weight: 700; font-size: 16px; margin: 0 0 12px; }
   .im-ex { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-left: 6px; }
   .im-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -760,7 +760,7 @@
       </div></div></div>
     </div>
     <!-- max 12-17: expandable impact, plain text (numbers are an example, not measured) -->
-      <details class="dimp"><summary>Toon impact</summary><div class="im-in"><div class="im-cols"><div class="im-col l"><b>Zonder Lowtide</b><ul><li class="bad">2 uur social media</li><li class="bad">28 advertenties</li><li class="bad">52 aanbevolen posts</li><li class="mid">20 vrienden gezien</li></ul></div><div class="im-col c"><b>Met Lowtide</b><ul><li class="good">1 uur social media</li><li class="good">30 vrienden gezien</li></ul></div></div></div></details>
+      <div class="dimp"><div class="im-in"><div class="im-cols"><div class="im-col l"><b>Zonder Lowtide</b><ul><li class="bad">2 uur social media</li><li class="bad">28 advertenties</li><li class="bad">52 aanbevolen posts</li><li class="mid">20 vrienden gezien</li></ul></div><div class="im-col c"><b>Met Lowtide</b><ul><li class="good">1 uur social media</li><li class="good">30 vrienden gezien</li></ul></div></div></div></div>
     </div>
     <div class="hero-card" hidden style="display:none">
       <div class="gift-stage" id="giftStage">
@@ -1326,7 +1326,7 @@
       const w = duo.parentElement.clientWidth || duo.clientWidth;
       const gap = innerWidth <= 520 ? 12 : 22;
       let z = Math.min(.8, (w - gap - 8) / 600);
-      if (innerWidth > 900) z = Math.min(z, (Math.max(520, innerHeight * .8) - 150) / 600);
+      if (innerWidth > 900) z = Math.min(z, (Math.max(520, innerHeight * .8) - 250) / 600);
       duo.style.setProperty('--z', Math.max(.4, z).toFixed(3));
       const screen = feed.parentElement;
       feed.style.setProperty('--dist', Math.max(0, feed.offsetTop + feed.scrollHeight - screen.clientHeight + 8) + 'px');
