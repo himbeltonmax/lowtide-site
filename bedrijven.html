@@ -1057,7 +1057,7 @@
   // Mollie payment link where the customer enters the amount (made by max in Mollie > Betaallinks). Fill in to show "Betaal nu".
   const MOLLIE_LINK = "https://payment-links.mollie.com/payment/sMFDsu8mgxrKym3gKekVG";
   // Checkout function URL (Supabase Edge Function company-pay or similar). Fill in after a Mollie test payment worked.
-  const PAY_LIVE = false; // true after the Mollie test payment worked; until then only with ?betaaltest
+  const PAY_LIVE = true; // true after the Mollie test payment worked; until then only with ?betaaltest
   const PAY_API = (PAY_LIVE || new URLSearchParams(location.search).has("betaaltest"))
     ? "https://ldhlguogzvajrakgsqga.supabase.co/functions/v1/company-pay" : "";
   $("form").addEventListener("submit", async (e) => {
@@ -1076,6 +1076,8 @@
         if (d.url) { location.href = d.url; return; }
       } catch {}
       btn.disabled = false;
+      // Function unreachable: fall back to the open-amount Mollie link with the exact amount shown.
+      if (MOLLIE_LINK) { $("payAmt").textContent = $("incl").textContent; $("payLink").href = MOLLIE_LINK; $("payBox").hidden = false; return; }
       return fail("Betalen lukt nu even niet. Probeer het zo opnieuw of mail max@lowtide.eu.");
     }
     // No order server yet (12-15): the order goes to max as a prefilled mail; he sends the invoice from SnelStart.
