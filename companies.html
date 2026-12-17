@@ -1033,7 +1033,7 @@
     // Monthly plan: one month per invoice. Yearly plan (companies): the whole year on one invoice, paid at once.
     const months = { month: 1, year: 12 }[plan];
     const excl = Math.round(n * rate(plan, n) * months * 100) / 100;
-    $("sumLabel").textContent = plan === "year" ? "Per year, in one payment" : "Per month";
+    $("sumLabel").textContent = plan === "year" ? "1 year" : "Per month";
     const vat = Math.round(excl * VAT * 100) / 100;
     const other = Math.round(n * PRICE.month * 100) / 100;
     $("big").innerHTML = `${eur(excl)} <small>excl. VAT</small>`;
