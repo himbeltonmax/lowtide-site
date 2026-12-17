@@ -33,7 +33,7 @@
   .nav a { text-decoration: none; opacity: .85; }
   .nav a:hover { opacity: 1; }
 
-  .hero { background: linear-gradient(var(--top), var(--bottom)); padding: 0 0 72px; }
+  .hero { background: linear-gradient(var(--top), var(--bottom)); padding: 70px 0 72px; }
   .hero-in { max-width: 860px; margin: 0 auto; padding: 56px 16px 0; text-align: center; }
   .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--soft); }
   h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 7vw, 76px); line-height: 1.04; margin-top: 14px; }
@@ -212,16 +212,25 @@
     .nav a.hide-s { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .fp { transition: none; } }
+  /* Site nav, same as the homepage (max 12-17: "op hele site gelijk") */
+  .snav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 10px max(16px, calc((100vw - 1120px) / 2 + 16px)); background: rgba(90,150,118,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 14px rgba(20,50,40,.15); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; text-align: left; }
+  .snav a { color: #f7faf5; text-decoration: none; }
+  .snav-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; line-height: 1; }
+  .snav-brand img { width: 34px; height: 34px; flex: none; border-radius: 8px; box-shadow: 0 2px 8px rgba(20,50,40,.25); }
+  .snav-r { display: flex; align-items: center; gap: 8px; }
+  .snav-biz { font: 600 14px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; letter-spacing: 0; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(247,250,245,.45); background: rgba(20,50,40,.18); }
+  .snav-biz:hover { background: rgba(20,50,40,.3); }
+  .snav a.snav-biz[aria-current="page"] { background: #f7faf5; color: #24443a; border-color: #f7faf5; }
+  .snav-flag { display: block; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(247,250,245,.85); box-shadow: 0 2px 8px rgba(20,50,40,.25); }
+  .snav-flag svg { display: block; width: 100%; height: 100%; }
+  @media (max-width: 440px) { .snav-brand span { display: none; } }
 </style>
 <script src="/s.js" defer></script>
 </head>
 <body>
 
 <header class="hero">
-  <div class="bar">
-    <a class="brand" href="./"><img class="brand-ic" src="icon.png" alt="" width="34" height="34">Lowtide</a>
-    <nav class="nav"><a href="./" class="hide-s">Home</a><a href="https://testflight.apple.com/join/Edq4h1nu">Try it</a></nav>
-  </div>
+<nav class="snav" aria-label="Lowtide"><a class="snav-brand" href="/"><img src="/icon.png" alt="" width="34" height="34"><span>Lowtide</span></a><div class="snav-r"><a class="snav-biz" href="/companies">Companies</a><a class="snav-flag" href="/nl/" hreflang="nl" aria-label="Nederlands" title="Nederlands"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill="#ae1c28" d="M0 0h30v10H0z"/><path fill="#fff" d="M0 10h30v10H0z"/><path fill="#21468b" d="M0 20h30v10H0z"/></svg></a></div></nav>
   <div class="hero-in">
     <p class="eyebrow">The Lowtide private filter</p>
     <h1>Choose who &amp; what you see.</h1>
