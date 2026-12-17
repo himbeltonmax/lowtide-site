@@ -695,14 +695,29 @@
   .im-col li.mid { color: #ffd08a; font-weight: 600; }
   .im-col li.good { color: #c9f7d4; font-weight: 600; }
   .hero h1 .h1-sm { display: block; margin-top: 14px; font-size: .5em; line-height: 1.15; opacity: .92; }
+  /* Site nav, same as the homepage (max 12-17: "op hele site gelijk") */
+  .snav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 10px max(16px, calc((100vw - 1120px) / 2 + 16px)); background: rgba(90,150,118,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 14px rgba(20,50,40,.15); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; text-align: left; }
+  .snav a { color: #f7faf5; text-decoration: none; }
+  .snav-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; line-height: 1; }
+  .snav-brand img { width: 34px; height: 34px; flex: none; border-radius: 8px; box-shadow: 0 2px 8px rgba(20,50,40,.25); }
+  .snav-r { display: flex; align-items: center; gap: 8px; }
+  .snav-biz { font: 600 14px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; letter-spacing: 0; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(247,250,245,.45); background: rgba(20,50,40,.18); }
+  .snav-biz:hover { background: rgba(20,50,40,.3); }
+  .snav a.snav-biz[aria-current="page"] { background: #f7faf5; color: #24443a; border-color: #f7faf5; }
+  .snav-flag { display: block; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(247,250,245,.85); box-shadow: 0 2px 8px rgba(20,50,40,.25); }
+  .snav-flag svg { display: block; width: 100%; height: 100%; }
+  @media (max-width: 440px) { .snav-brand span { display: none; } }
+  .hero { padding-top: 78px; }
+  @media (min-width: 901px) { .hero { padding-top: 70px; } }
 </style>
 <script src="/s.js" defer></script>
 </head>
 <body>
+<nav class="snav" aria-label="Lowtide"><a class="snav-brand" href="/nl/"><img src="/icon.png" alt="" width="34" height="34"><span>Lowtide</span></a><div class="snav-r"><a class="snav-biz" href="/bedrijven" aria-current="page">Bedrijven</a><a class="snav-flag" href="/companies" hreflang="en" aria-label="English" title="English"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#012169" d="M0 0h60v60H0z"/><path stroke="#fff" stroke-width="12" d="M0 0l60 60M60 0L0 60"/><path stroke="#c8102e" stroke-width="5" d="M0 0l60 60M60 0L0 60"/><path stroke="#fff" stroke-width="18" d="M30 0v60M0 30h60"/><path stroke="#c8102e" stroke-width="10" d="M30 0v60M0 30h60"/></svg></a></div></nav>
+
 
 <header class="hero">
   <canvas id="sea" aria-hidden="true"></canvas>
-  <nav class="langs" aria-label="Language"><a href="/bedrijven" hreflang="nl" aria-current="true">NL</a><a href="/companies" hreflang="en" aria-current="false">EN</a></nav>
   <div class="hero-in">
     <div class="hero-text">
       <p class="name"><svg class="bean-s" viewBox="-70 -70 140 140" aria-hidden="true"><g transform="rotate(35.5)"><ellipse rx="46" ry="64" fill="#f7faf5"/><line y1="-42" y2="42" stroke="#61a680" stroke-width="5.5"/></g></svg>Lowtide voor bedrijven</p>
