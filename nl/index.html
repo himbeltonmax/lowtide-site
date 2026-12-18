@@ -558,8 +558,11 @@
     .hero-in { width: 100%; }
   }
   .duo-box { min-width: 0; width: 100%; }
-  .dev-lbl { display: flex; align-items: center; justify-content: center; gap: 8px; width: max-content; margin: 0 auto 14px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid rgba(247,250,245,.6); color: #f7faf5; font: 600 15px var(--sans); }
-  .dev-lbl svg { width: 18px; height: 18px; flex: none; }
+  /* max 12-18: pill "iPhone met Lowtide" in place of the "Met Lowtide" label */
+  .d-lbl { min-height: 36px; display: flex; align-items: center; justify-content: center; }
+  .d-lbl.c.dev-pill { gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1.5px solid rgba(247,250,245,.6); font: 600 14px var(--sans); letter-spacing: 0; text-transform: none; color: #f7faf5; opacity: 1; width: max-content; margin-left: auto; margin-right: auto; }
+  .d-lbl.c.dev-pill svg { width: 16px; height: 16px; flex: none; }
+  @media (max-width: 520px) { .d-lbl.c.dev-pill { font-size: 12.5px; padding: 6px 10px; gap: 5px; } .d-lbl.c.dev-pill svg { width: 14px; height: 14px; } }
   .dimp { margin: 18px auto 0; color: var(--foam); font-family: var(--sans); }
   .dimp .im-cols { display: flex; justify-content: center; gap: 22px; }
   .dimp .im-col { width: calc(300px * var(--z, .74)); text-align: center; }
@@ -634,7 +637,6 @@
 
     <!-- Side by side (max 12-16): both phones at once. Old single switching phone kept below, hidden (restore: remove hidden from .phone-wrap, hide .duo). -->
     <div class="duo-box">
-    <p class="dev-lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span lang="nl">Lowtide voor iPhone</span><span lang="en">Lowtide for iPhone</span></p>
     <div class="duo" id="duo">
       <div class="d-col"><span class="d-lbl l" aria-hidden="true">&nbsp;</span><div class="d-fit"><div class="phone" aria-hidden="true">
         <div class="screen loud">
@@ -649,7 +651,7 @@
           </div>
         </div>
       </div></div></div>
-      <div class="d-col"><span class="d-lbl c"><span lang="nl">Met Lowtide</span><span lang="en">With Lowtide</span></span><div class="d-fit"><div class="phone is-calm" aria-hidden="true">
+      <div class="d-col"><span class="d-lbl c dev-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span lang="nl">iPhone met Lowtide</span><span lang="en">iPhone with Lowtide</span></span><div class="d-fit"><div class="phone is-calm" aria-hidden="true">
         <img class="phone-logo" src="../icon.png" alt="" width="56" height="56">
         <div class="screen loud">
           <div class="s-head"><span></span><span class="thief" title=""><svg viewBox="0 0 24 24"><path d="M2.5 22c0-3.2 1.6-5.6 3.6-6.8C5.5 8.5 8 2.5 12 2.5s6.5 6 5.9 12.7c2 1.2 3.6 3.6 3.6 6.8z" fill="currentColor" stroke="none"/><ellipse cx="12" cy="11.6" rx="4.2" ry="5" fill="#fff5f3" stroke="none"/><rect x="7.4" y="9.6" width="9.2" height="3.4" rx="1.7" fill="currentColor" stroke="none"/><circle cx="10.2" cy="11.3" r=".95" fill="#fff" stroke="none"/><circle cx="13.8" cy="11.3" r=".95" fill="#fff" stroke="none"/></svg></span></div><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div>

@@ -49,9 +49,10 @@ def build(lang):
     pat = re.compile(r'<a class="st-btn" href="https://testflight[^"]*"[^>]*>.*?</a><a class="st-btn st-sec" lang="nl" href="/nl/android">.*?</a><a class="st-btn st-sec" lang="en" href="/en/android">.*?</a>', re.S)
     s, n = pat.subn(lambda m: f'<a class="st-btn" href="{PLAY}" target="_blank" rel="noopener">{andr}{main_t}</a><a class="st-btn st-sec" href="{home}">{apple}{sec_t}</a>', s)
     if n != 2: sys.exit(f'build-android: buttons replaced {n}x')
-    # label above the phones
-    s, n = re.subn(r'<p class="dev-lbl">.*?</p>', lambda m: f'<p class="dev-lbl">{andr}' + ('Lowtide voor Android' if lang == 'nl' else 'Lowtide for Android') + '</p>', s, count=1, flags=re.S)
-    if n != 1: sys.exit('build-android: dev-lbl not found')
+    # pill above the Lowtide phone
+    s, n = re.subn(r'<span class="d-lbl c dev-pill"><svg.*?</svg><span lang="nl">iPhone met Lowtide</span><span lang="en">iPhone with Lowtide</span></span>',
+                   lambda m: f'<span class="d-lbl c dev-pill">{andr}' + ('Android met Lowtide' if lang == 'nl' else 'Android with Lowtide') + '</span>', s, count=1, flags=re.S)
+    if n != 1: sys.exit('build-android: dev-pill not found')
     # impact lines: on Android only hours and friends (no ads / suggested posts)
     s = re.sub(r'<li class="(?:bad|good)"><span lang="nl">\d+ (?:advertenties|aanbevolen posts)</span><span lang="en">[^<]*</span></li>', '', s)
     # how it works: only the Android panel, no tab bar
