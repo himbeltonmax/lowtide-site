@@ -24,11 +24,16 @@ def build(lang):
     other = 'en' if lang == 'nl' else 'nl'
     # head
     s = must(s, '<html lang="en" data-lang="en">', f'<html lang="{lang}" data-lang="{lang}">')
-    s = re.sub(r'<title>[^<]*</title>', '<title>' + ('Lowtide voor Android' if lang == 'nl' else 'Lowtide for Android') + '</title>', s, count=1)
-    s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + ('Lowtide voor Android: je opent Instagram, YouTube en Facebook zoals altijd, Lowtide zet Reels en Shorts dicht.' if lang == 'nl' else 'Lowtide for Android: open Instagram, YouTube and Facebook as usual, Lowtide keeps Reels and Shorts closed.') + '">', s, count=1)
-    s = must(s, '<link rel="canonical" href="https://lowtide.eu/">', f'<link rel="canonical" href="https://lowtide.eu/{lang}/android">')
-    s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="https://lowtide.eu/{lang}/android">', s, count=1)
+    title = 'Lowtide voor Android · Klaar met social media' if lang == 'nl' else 'Lowtide for Android · Done with social media'
+    s = re.sub(r'<title>[^<]*</title>', '<title>' + title + '</title>', s, count=1)
+    s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{title}">', s, count=1)
+    desc = ('Lowtide voor Android: je opent Instagram, YouTube en Facebook zoals altijd, Lowtide zet Reels en Shorts dicht. Zie meer vrienden in minder tijd.' if lang == 'nl'
+            else 'Lowtide for Android: open Instagram, YouTube and Facebook as usual, Lowtide keeps Reels and Shorts closed. See more friends in less time.')
+    s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', s, count=1)
+    s = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', s, count=1)
     s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', '', s)
+    s = must(s, '<link rel="canonical" href="https://lowtide.eu/">', f'<link rel="canonical" href="https://lowtide.eu/{lang}/android">\n<link rel="alternate" hreflang="nl" href="https://lowtide.eu/nl/android">\n<link rel="alternate" hreflang="en" href="https://lowtide.eu/en/android">')
+    s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="https://lowtide.eu/{lang}/android">', s, count=1)
     # language links point to the other Android page
     s = must(s, '<a class="lc-btn" href="/nl/" data-l="nl">', '<a class="lc-btn" href="/nl/android" data-l="nl">')
     s = must(s, '<a class="lc-btn" href="/" data-l="en">', '<a class="lc-btn" href="/en/android" data-l="en">')
