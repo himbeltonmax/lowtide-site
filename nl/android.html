@@ -569,19 +569,6 @@
   .h-list ul { display: block; text-align: left; margin: 6px 0 0; padding-left: 1.2em; }
   .h-list li { margin: 2px 0; }
   .h-get { margin: 18px 0 0; font: 500 clamp(19px, 2.4vw, 24px)/1.35 var(--sans); color: var(--foam); }
-  /* max 12-18: "Zet alles onder op desktop, zodat het op een scroll lijkt": hero stacked like on a phone */
-  @media (min-width: 901px) {
-    .hero { height: auto; min-height: 0; display: block; padding-top: 110px; padding-bottom: 80px; }
-    .hero-in { grid-template-columns: 1fr; max-width: 640px; gap: 0; }
-    .hero-txt { display: contents; }
-    .hero-in .h1-row, .hero-in .h-get { order: 1; }
-    .hero-in .duo-box { order: 2; margin-top: 40px; }
-    .hero-in .duo { margin-top: 0; padding-top: 0; border-top: 0; }
-    .hero-in .sub, .hero-in .cta-row { order: 3; }
-    .hero-in .cta-row { margin-top: 32px; justify-content: center; }
-    .maker .mk-card { grid-template-columns: 1fr; max-width: 640px; }
-    .maker .mk-side { order: 2; }
-  }
 </style>
 <script src="/s.js" defer></script>
 </head>
