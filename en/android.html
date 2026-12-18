@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lowtide on Android</title>
+<meta name="description" content="How Lowtide works on Android: open Instagram, YouTube and Facebook as usual, and Lowtide keeps the endless scroll closed.">
+<link rel="canonical" href="https://lowtide.eu/en/android">
+<link rel="alternate" hreflang="nl" href="https://lowtide.eu/nl/android">
+<link rel="alternate" hreflang="en" href="https://lowtide.eu/en/android">
+<meta name="theme-color" content="#45806b">
+<link rel="icon" href="/icon.png">
+<style>
+  :root { --bottom: #45806b; --deep: #3a6d5b; --foam: #f7faf5; --soft: rgba(247, 250, 245, 0.8); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+         color: var(--foam); background: var(--bottom); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 16px 72px; }
+  a { color: inherit; }
+  .home { font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--soft); text-decoration: none; }
+  h1 { font-family: ui-serif, "New York", Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1; margin: 18px 0 6px; }
+  h2 { font-size: 18px; margin: 34px 0 8px; }
+  p, li { color: var(--soft); }
+  p + p { margin-top: 10px; }
+  ul { padding-left: 20px; }
+  li + li { margin-top: 6px; }
+  .date { font-size: 14px; }
+  footer p + p { margin-top: 8px; }
+  footer { text-align: center; font-size: 13px; color: rgba(247,250,245,.6); background: var(--deep); padding: 36px 16px; }
+  /* Site nav, same as the homepage (max 12-17: "op hele site gelijk") */
+  .snav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 10px max(16px, calc((100vw - 1120px) / 2 + 16px)); background: rgba(90,150,118,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 14px rgba(20,50,40,.15); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; text-align: left; }
+  .snav a { color: #f7faf5; text-decoration: none; }
+  .snav-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; line-height: 1; }
+  .snav-brand img { width: 34px; height: 34px; flex: none; border-radius: 8px; box-shadow: 0 2px 8px rgba(20,50,40,.25); }
+  .snav-r { display: flex; align-items: center; gap: 8px; }
+  .snav-biz { font: 600 14px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; letter-spacing: 0; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(247,250,245,.45); background: rgba(20,50,40,.18); }
+  .snav-biz:hover { background: rgba(20,50,40,.3); }
+  .snav a.snav-biz[aria-current="page"] { background: #f7faf5; color: #24443a; border-color: #f7faf5; }
+  .snav-flag { display: block; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(247,250,245,.85); box-shadow: 0 2px 8px rgba(20,50,40,.25); }
+  .snav-flag svg { display: block; width: 100%; height: 100%; }
+  main { padding-top: 96px; }
+  .lead { font-size: 19px; color: var(--foam); margin-top: 6px; }
+  ol.steps { list-style: none; padding: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding-left: 44px; min-height: 32px; margin-top: 14px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--foam); color: var(--bottom); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  ol.steps b, .apps b { color: var(--foam); }
+  .apps { list-style: none; padding: 0; }
+  .apps li { background: rgba(20,50,40,.18); border-radius: 16px; padding: 14px 16px; margin-top: 10px; }
+  .cta { text-align: center; margin: 40px 0 8px; }
+  .st-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 220px; background: #f7faf5; color: #2f5f4f; font-weight: 700; font-size: 19px; text-decoration: none; padding: 17px 30px; border-radius: 999px; box-shadow: 0 10px 28px rgba(20,50,40,.28); }
+  .st-btn svg { width: 22px; height: 22px; flex: none; }
+  .note { font-size: 15px; }
+</style>
+<script src="/s.js" defer></script>
+</head>
+<body>
+<nav class="snav" aria-label="Lowtide"><a class="snav-brand" href="/"><img src="/icon.png" alt="" width="34" height="34"><span>Lowtide</span></a><div class="snav-r"><a class="snav-flag" href="/nl/android" hreflang="nl" aria-label="Nederlands" title="Nederlands"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#012169" d="M0 0h60v60H0z"/><path stroke="#fff" stroke-width="12" d="M0 0l60 60M60 0L0 60"/><path stroke="#c8102e" stroke-width="5" d="M0 0l60 60M60 0L0 60"/><path stroke="#fff" stroke-width="18" d="M30 0v60M0 30h60"/><path stroke="#c8102e" stroke-width="10" d="M30 0v60M0 30h60"/></svg></a></div></nav>
+<main>
+  <h1>Lowtide on Android</h1>
+  <p class="lead">On Android, Lowtide works inside your own apps. You open Instagram, YouTube and Facebook just like always. Lowtide keeps the endless scroll closed.</p>
+
+  <h2>How to turn it on</h2>
+  <ol class="steps"><li><b>Install Lowtide</b> from Google Play.</li><li><b>Turn Lowtide on</b> under Accessibility. The app shows you where, step by step.</li><li><b>Open your apps</b> as usual. Lowtide does the rest in the background.</li></ol>
+
+  <h2>What Lowtide keeps closed</h2>
+  <ul class="apps"><li><b>Instagram</b><br>Reels and Explore are closed. A reel in your feed still plays, but it does not pull you on to the next one. Search by name still works.</li><li><b>YouTube</b><br>Shorts are closed. Regular videos work as always.</li><li><b>Facebook</b><br>The Reels and video button is closed. If you open a video anyway, it does not move on to the next one.</li></ul>
+
+  <h2>Everything stays on your phone</h2>
+  <ul><li>You do not log in to Lowtide and you do not make an account.</li><li>Lowtide does not read passwords and never types or posts for you. In other apps it does nothing.</li><li>Lowtide counts how many minutes these apps are open, so you can see the time you get back. That stays on your phone. Nothing is shared or sold.</li></ul>
+
+  <div class="cta"><a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app&referrer=utm_source%3Dsite%26utm_medium%3Dandroid-page" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Get it on Google Play</a></div>
+  <p class="note" style="text-align:center">Got an iPhone? Lowtide works differently there: you open your social apps inside the Lowtide app. <a href="https://testflight.apple.com/join/Edq4h1nu">Try the iPhone beta</a>.</p>
+</main>
+<footer><p>Not made by or affiliated with Instagram, YouTube, Facebook or Meta.</p><p><a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a></p></footer>
+</body>
+</html>
