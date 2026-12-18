@@ -39,7 +39,7 @@ def build(lang):
     if a < 0: sys.exit('build-android: h-list not found')
     s = s[:a] + ('<div class="h-get h-list"><span lang="nl">Lowtide zet dit dicht:</span><span lang="en">Lowtide keeps this closed:</span>\n'
                  '        <ul><li><span lang="nl">Eindeloos doomscrollen</span><span lang="en">Endless doomscrolling</span></li>'
-                 '<li><span lang="nl">Instagram Reels en Ontdekken</span><span lang="en">Instagram Reels and Explore</span></li>'
+                 '<li>Instagram Reels</li>'
                  '<li>YouTube Shorts</li><li>Facebook Reels</li></ul></div>') + s[b:]
     # buttons: same places as the homepage: main (left) = Google Play, second = back to the iPhone page
     apple = re.search(r'<a class="st-btn" href="https://testflight[^>]*>(<svg.*?</svg>)', s, re.S).group(1)
