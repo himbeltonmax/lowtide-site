@@ -50,8 +50,8 @@ def build(lang):
     s, n = pat.subn(lambda m: f'<a class="st-btn" href="{PLAY}" target="_blank" rel="noopener">{andr}{main_t}</a><a class="st-btn st-sec" href="{home}">{apple}{sec_t}</a>', s)
     if n != 2: sys.exit(f'build-android: buttons replaced {n}x')
     # pill above the Lowtide phone
-    s, n = re.subn(r'<span class="d-lbl c dev-pill"><svg.*?</svg><span lang="nl">iPhone met Lowtide</span><span lang="en">iPhone with Lowtide</span></span>',
-                   lambda m: f'<span class="d-lbl c dev-pill">{andr}' + ('Android met Lowtide' if lang == 'nl' else 'Android with Lowtide') + '</span>', s, count=1, flags=re.S)
+    s, n = re.subn(r'<span class="d-lbl c dev-pill"><svg.*?</svg><span lang="nl">Met Lowtide</span><span lang="en">With Lowtide</span></span>',
+                   lambda m: f'<span class="d-lbl c dev-pill">{andr}' + ('Met Lowtide' if lang == 'nl' else 'With Lowtide') + '</span>', s, count=1, flags=re.S)
     if n != 1: sys.exit('build-android: dev-pill not found')
     # impact lines: on Android only hours and friends (no ads / suggested posts)
     s = re.sub(r'<li class="(?:bad|good)"><span lang="nl">\d+ (?:advertenties|aanbevolen posts)</span><span lang="en">[^<]*</span></li>', '', s)
