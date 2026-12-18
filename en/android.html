@@ -1,76 +1,884 @@
 <!doctype html>
-<html lang="en">
+<!-- GENERATED from index.html by tools/build-android.py. Do not edit. -->
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lowtide on Android</title>
-<meta name="description" content="How Lowtide works on Android: open Instagram, YouTube and Facebook as usual, and Lowtide keeps the endless scroll closed.">
+<title>Lowtide for Android</title>
+<meta name="description" content="Lowtide for Android: open Instagram, YouTube and Facebook as usual, Lowtide keeps Reels and Shorts closed.">
+<meta property="og:title" content="Lowtide app · Your social apps, calm &amp; simple">
+<meta property="og:description" content="Your own Instagram, calm. Just the people you follow, and the feed ends when you're caught up.">
+<meta property="og:image" content="https://lowtide.eu/icon.png">
+<meta property="og:url" content="https://lowtide.eu/en/android">
+<meta name="google-site-verification" content="Tc-o3xLUnXPqgLGCwezjVtRhQyi8lmfdNsr-lGYkAzU">
 <link rel="canonical" href="https://lowtide.eu/en/android">
-<link rel="alternate" hreflang="nl" href="https://lowtide.eu/nl/android">
-<link rel="alternate" hreflang="en" href="https://lowtide.eu/en/android">
-<meta name="theme-color" content="#45806b">
-<link rel="icon" href="/icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Lowtide","url":"https://lowtide.eu/"}</script>
+<meta name="theme-color" content="#7aba94">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
 <style>
-  :root { --bottom: #45806b; --deep: #3a6d5b; --foam: #f7faf5; --soft: rgba(247, 250, 245, 0.8); }
+  :root {
+    --top: #7aba94; --bottom: #45806b; --deep: #3a6d5b; --foam: #f7faf5; --line: #61a680;
+    --soft: rgba(247, 250, 245, 0.78); --faint: rgba(247, 250, 245, 0.12); --edge: rgba(247, 250, 245, 0.22);
+    --ink: #24443a; --ink2: #4a6b60;
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-         color: var(--foam); background: var(--bottom); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  main { max-width: 680px; margin: 0 auto; padding: 56px 16px 72px; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--foam); background: var(--bottom); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; }
-  .home { font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--soft); text-decoration: none; }
-  h1 { font-family: ui-serif, "New York", Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1; margin: 18px 0 6px; }
-  h2 { font-size: 18px; margin: 34px 0 8px; }
-  p, li { color: var(--soft); }
-  p + p { margin-top: 10px; }
-  ul { padding-left: 20px; }
-  li + li { margin-top: 6px; }
-  .date { font-size: 14px; }
+  /* Two languages on one page: only the active one shows. */
+  :root[data-lang="nl"] body [lang="en"], :root[data-lang="en"] body [lang="nl"] { display: none !important; }
+
+  /* ---------- Top bar ---------- */
+  .bar { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: 0 auto; padding: 18px 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; text-decoration: none; }
+  .bean-s { width: 26px; height: 26px; flex: none; }
+  .brand-ic { width: 34px; height: 34px; flex: none; border-radius: 8px; box-shadow: 0 2px 8px rgba(20,50,40,.25); }
+  .flag { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(247,250,245,.7); overflow: hidden; cursor: pointer; padding: 0; background: none; box-shadow: 0 2px 8px rgba(20,50,40,.2); }
+  .flag svg { width: 100%; height: 100%; display: block; }
+  /* Language chooser: NL | EN, links to lowtide.eu/nl/ and lowtide.eu/ */
+  .bar-r { display: flex; align-items: center; gap: 10px; }
+  .nav-biz { text-decoration: none; color: var(--foam); font: 600 14px/1 var(--sans); padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(247,250,245,.45); background: rgba(20,50,40,.18); }
+  .nav-biz:hover { background: rgba(20,50,40,.3); }
+  .flag { display: block; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(247,250,245,.85); box-shadow: 0 2px 8px rgba(20,50,40,.25); }
+  .flag svg { display: block; width: 100%; height: 100%; }
+  .langs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(20,50,40,.22); border: 1px solid rgba(247,250,245,.35); font: 600 13px/1 var(--sans); letter-spacing: .04em; }
+  .langs a { text-decoration: none; padding: 7px 11px; border-radius: 999px; color: rgba(247,250,245,.8); }
+  .langs a[aria-current="true"] { background: var(--foam); color: var(--ink); }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; padding: 96px 16px 64px; background: linear-gradient(var(--top), var(--bottom)); overflow: hidden; }
+  /* Waves at the bottom of the hero; they scroll away with it (max 11-25). */
+  #sea { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 90px; z-index: 1; pointer-events: none; }
+  .hero-in, .hero-nums, section > *, footer > * { position: relative; z-index: 2; }
+  @media (max-width: 640px) { #sea { height: 64px; } }
+  .hero-in { position: relative; max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 7.5vw, 84px); line-height: 1.02; letter-spacing: -0.01em; }
+  .sub { margin-top: 22px; max-width: 30em; font-size: clamp(17px, 2.1vw, 20px); color: var(--soft); }
+  .sub b { color: var(--foam); font-weight: 600; }
+  .facts { list-style: none; margin: 8px 0 0; display: grid; gap: 6px; }
+  .facts li { position: relative; padding-left: 18px; }
+  .facts .fk { color: var(--foam); font-weight: 600; }
+  .facts li::before { content: "•"; position: absolute; left: 2px; color: var(--foam); }
+  .fact-world { margin-top: 12px; }
+  div.sub { max-width: 36em; }
+  .stats { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 18px 6cqi; }
+  .stats li { display: flex; flex-direction: column; gap: 4px; padding-left: 14px; border-left: 2px solid rgba(247,250,245,.35); }
+  .stats li:first-child { border-left: 0; padding-left: 0; }
+  .stats .st-n { font: 400 clamp(40px, 5vw, 54px)/1 var(--serif); color: var(--foam); white-space: nowrap; }
+  .sub:has(.stats) { container-type: inline-size; }
+  /* Maatschappelijk probleem / Problems in society (max 11-25) */
+  .soc { text-align: center; }
+  .soc h2 { font: 400 clamp(32px, 5vw, 46px)/1.1 var(--serif); margin-bottom: 32px; }
+  .soc-list { list-style: none; padding: 0; margin: 0 auto; max-width: 960px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; text-align: left; }
+  .soc-list li { grid-column: span 2; }
+  .soc-list li { background: rgba(247,250,245,.08); border: 1px solid rgba(247,250,245,.18); border-radius: 20px; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .soc-list .so-n { font: 400 48px/1 var(--serif); color: var(--foam); white-space: nowrap; }
+  .soc-list .so-n small { font-size: .42em; }
+  .soc-list a.st-t { font-size: 15px; line-height: 1.45; color: var(--foam); opacity: .92; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(247,250,245,.4); cursor: pointer; }
+  @media (max-width: 760px) { .soc-list { grid-template-columns: 1fr; } .soc-list li, .soc-list li:nth-child(-n+2) { grid-column: auto; } .soc-list .so-n { font-size: 42px; } }
+  /* Secondary fact under the blockers (moved from hero, max 11-25) */
+  .side-fact { margin: 16px auto 0; max-width: 400px; display: flex; align-items: baseline; justify-content: center; gap: 10px; flex-wrap: wrap; color: var(--foam); }
+  .side-fact .sf-n { font: 400 30px/1 var(--serif); white-space: nowrap; }
+  .side-fact .sf-n small { font-size: .5em; }
+  .side-fact a.st-t { font-size: 14px; color: var(--foam); opacity: .9; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(247,250,245,.45); cursor: pointer; }
+  .stats .st-n small { font-size: .36em; letter-spacing: .01em; }
+  .stats .st-t { font-size: 13.5px; line-height: 1.35; white-space: nowrap; color: var(--foam); opacity: .9; }
+  .stats .src { font-size: 11px; opacity: .75; margin-top: auto; padding-top: 2px; align-self: flex-start; }
+  .stats a.st-t { cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(247,250,245,.35); }
+  .stats a.st-t:hover { text-decoration-color: currentColor; }
+  @container (min-width: 1px) { .stats .st-t { font-size: min(13.5px, 2.3cqi); } .stats .st-n { font-size: min(clamp(40px, 5vw, 54px), 7.6cqi); } }
+  /* Fact popups: label opens a card with explanation + official source */
+  #fact-pop { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(20,40,34,.45); }
+  #fact-pop.open { display: flex; }
+  #fact-pop .card { position: relative; max-width: 420px; width: 100%; background: var(--foam); color: var(--ink); border-radius: 18px; padding: 22px 22px 20px; box-shadow: 0 18px 50px rgba(0,0,0,.25); font-size: 15px; line-height: 1.5; text-align: left; }
+  #fact-pop .sp-h { display: block; font: 400 26px/1.15 var(--serif); margin: 0 34px 10px 0; color: var(--ink); }
+  #fact-pop p { margin: 0 0 14px; color: var(--ink2); }
+  #fact-pop .sp-l { display: flex; flex-direction: column; gap: 6px; }
+  #fact-pop .sp-l a { color: var(--ink); font-weight: 600; font-size: 14px; text-underline-offset: 3px; }
+  #fact-pop .x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(36,68,58,.08); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+  @media (max-width: 520px) { #fact-pop { align-items: flex-end; padding: 12px; } #fact-pop .card { border-radius: 18px; } }
+  .st-q { margin-top: 22px; color: var(--foam); }
+  .h-tag { margin: 0; color: var(--foam); font-size: clamp(18px, 2.3vw, 22px); }
+  @media (max-width: 520px) { .stats { grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 16px; align-items: baseline; } .stats li { display: contents; } .stats { column-gap: 4.4cqi; } .stats .st-n { font-size: min(40px, 10.6cqi); } .stats .st-t { font-size: min(13.5px, 3.75cqi); } }
+  @media (min-width: 700px) { .facts { font-size: .94em; } }
+  @media (max-width: 520px) { .facts { font-size: 15px; } .facts .src { font-size: 11px; } }
+  .fact-q { margin-top: 18px; }
+  .src { font-size: 12px; color: var(--soft); opacity: .8; white-space: nowrap; text-underline-offset: 3px; }
+  .cta-row { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--foam); color: var(--bottom); font: 600 17px var(--sans); text-decoration: none; padding: 15px 26px; border-radius: 999px; border: 0; cursor: pointer; box-shadow: 0 8px 24px rgba(20,50,40,.18); transition: transform .2s ease, box-shadow .2s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(20,50,40,.24); }
+  .btn svg { width: 20px; height: 20px; }
+  .link { font-size: 15px; font-weight: 600; text-underline-offset: 4px; }
+  .note { margin-top: 14px; font-size: 14px; color: var(--soft); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(247,250,245,.35); font-size: 14px; color: var(--foam); }
+  .chip svg { width: 15px; height: 15px; }
+  .chip em { font-style: normal; color: var(--soft); }
+
+  /* Phone: Instagram vs Lowtide, flips by itself */
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .switch { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(20,50,40,.22); }
+  .switch button { border: 0; background: none; color: var(--foam); font: 600 14px var(--sans); padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: background .3s, color .3s; }
+  .switch .nudge { animation: nudge 1.8s ease-in-out infinite; }
+  @keyframes nudge { 0%,100% { box-shadow: 0 0 0 0 rgba(247,250,245,.0); } 50% { box-shadow: 0 0 0 4px rgba(247,250,245,.45); } }
+  @media (prefers-reduced-motion: reduce) { .switch .nudge { animation: none; } }
+  .switch button[aria-pressed="true"] { background: var(--foam); color: var(--bottom); }
+  .phone { width: min(300px, 82vw); height: 560px; border-radius: 46px; background: #121414; padding: 12px; box-shadow: 0 0 0 2px #2b2f2e, 0 24px 60px rgba(10,25,20,.45); position: relative; overflow: visible; }
+  .phone::before { content: ""; position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 86px; height: 24px; border-radius: 999px; background: #121414; z-index: 5; }
+  .phone::after { content: ""; position: absolute; right: -4px; top: 120px; width: 4px; height: 64px; border-radius: 0 3px 3px 0; background: #2b2f2e }
+  .screen { position: absolute; inset: 12px; border-radius: 36px; overflow: hidden; background: #fff; transition: opacity .6s ease; }
+  .screen.calm { opacity: 0; }
+  .phone.is-calm .screen.calm { opacity: 1; }
+  .phone.is-calm .screen.loud { opacity: 0; }
+  .s-head { height: 50px; padding: 4px 14px 0 18px; display: flex; align-items: center; justify-content: space-between; font: 700 14px var(--sans); letter-spacing: -.01em; color: var(--ink); border-bottom: 1px solid #eef1ee; }
+  .stories { display: flex; gap: 10px; padding: 10px 12px 4px; overflow: hidden; }
+  .stories i { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2.5px solid var(--line); box-shadow: inset 0 0 0 2px #fff; background: #cfe0d5; }
+  .loud .stories i { border-color: #e0746a; background: #eea69d; }
+  .feed { padding: 10px 12px; display: grid; gap: 10px; }
+  .post { border-radius: 14px; background: #f2f5f2; padding: 10px; }
+  .p-top { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--ink2); }
+  .av { width: 22px; height: 22px; border-radius: 50%; background: #cfe0d5; flex: none; }
+  .img { margin-top: 8px; height: 82px; border-radius: 10px; background: #dfe9e2; }
+  .loud { background: #fff5f4; }
+  .loud .s-head { color: #9a3b33; border-bottom-color: #f6dcd8; }
+  .loud .post { background: #fbe4e1; }
+  .loud .p-top { color: #8a3d36; }
+  .loud .av { background: #eea69d; }
+  .loud .img { background: linear-gradient(135deg, #f2a59b, #e0746a); height: 96px; }
+  .loud .tag { background: #f3c4be; color: #8a2f27; }
+  .reel { padding: 0; background: none; }
+  .reel .img { margin-top: 0; border-radius: 16px; position: relative; overflow: hidden; height: 386px; background: #222; }
+  .r-track i { position: relative; }
+  .r-pill { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 11px var(--sans); font-style: normal; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.92); color: #8a2f27; box-shadow: 0 2px 8px rgba(80,20,15,.18); }
+  .r-track { position: absolute; inset: 0; display: flex; flex-direction: column; animation: reel 6s cubic-bezier(.6,0,.3,1) infinite; }
+  .r-track i { flex: none; height: 100%; display: grid; place-items: center; }
+  .r-track b { width: 0; height: 0; border-left: 16px solid rgba(255,255,255,.85); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+  @keyframes reel { 0%,13% { transform: translateY(0); } 20%,33% { transform: translateY(-100%); } 40%,53% { transform: translateY(-200%); } 60%,73% { transform: translateY(-300%); } 80%,93% { transform: translateY(-400%); } 100% { transform: translateY(-500%); } }
+  .r-swipe { position: absolute; right: 10px; bottom: 12px; width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,.28); display: grid; place-items: center; animation: swipe 1.2s ease-in-out infinite; }
+  .r-swipe svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  @keyframes swipe { 0%,100% { transform: translateY(6px); opacity: .5; } 50% { transform: translateY(-10px); opacity: 1; } }
+  .r-more { position: absolute; left: 10px; bottom: 10px; font: 700 15px var(--sans); color: rgba(255,255,255,.9); }
+  @media (prefers-reduced-motion: reduce) { .r-track, .r-swipe { animation: none; } }
+  .tag { margin-left: auto; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e8d7d7; color: #8a4b4b; }
+  .calm .feed { will-change: transform; }
+  .calm .s-head { position: relative; z-index: 2; background: #fff; }
+  .s-head .tag { display: inline-flex; align-items: center; gap: 5px; font: 600 11px var(--sans); color: #2f6b4a; background: #e7f2ea; border-radius: 999px; padding: 4px 10px; }
+  @media (max-width: 350px) { .s-head { height: 66px; padding-top: 30px; } }
+  .s-head .tag b { font-weight: 800; font-size: 12px; line-height: 1; }
+  .loud .s-head .tag { color: #b3362b; background: #fbe1dd; }
+  .s-head .thief { display: grid; place-items: center; color: #b3362b; }
+  .s-head .thief svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .c-scroll .stories { padding: 0 0 2px; }
+  .c-scroll .img { height: 120px; }
+  .c-scroll .vid { position: relative; }
+  .c-scroll .img.tall { height: auto; aspect-ratio: 9 / 16; }
+  .c-scroll .vid::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(36,86,63,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='white'/%3E%3C/svg%3E") center/24px no-repeat; }
+  .f-pill { font: 700 11px var(--sans); font-style: normal; padding: 4px 10px; border-radius: 999px; background: #dcefe3; color: #2f6b4f; }
+  .phone.is-calm .c-scroll { animation: cscroll 7s cubic-bezier(.45,0,.25,1) 1.6s both; }
+  @keyframes cscroll { from { transform: translateY(0); } to { transform: translateY(calc(-1 * var(--dist, 0px))); } }
+  @media (prefers-reduced-motion: reduce) { .phone.is-calm .c-scroll { animation: none; transform: translateY(calc(-1 * var(--dist, 0px))); } }
+  .done { margin-top: 6px; text-align: center; padding: 18px 8px; color: var(--ink); }
+  .done .ck { width: 40px; height: 40px; margin: 0 auto 8px; border-radius: 50%; background: var(--bottom); display: grid; place-items: center; }
+  .done .ck svg { width: 20px; height: 20px; stroke: #fff; stroke-width: 2.5; fill: none; }
+  .done b { display: block; font: 17px var(--serif); }
+  .done span { font-size: 12px; color: var(--ink2); }
+
+  /* USP row */
+  .facts-row { position: relative; max-width: 1120px; margin: 48px auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 24px; border-top: 1px solid var(--edge); padding-top: 24px; list-style: none; }
+  .facts-row li { display: flex; align-items: center; gap: 12px; }
+  .facts-row svg { flex: none; width: 40px; height: 40px; padding: 8px; border-radius: 12px; background: rgba(247,250,245,.14); fill: none; stroke: var(--foam); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .facts-row b { font: 18px/1.2 var(--serif); font-weight: 400; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 96px 16px; }
+  .deep { background: var(--deep); }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--soft); }
+  /* Maker block (photo placeholder until max sends his photo) */
+  .maker { padding: 72px 16px; }
+  .maker + .soc { padding-top: 16px; }
+  .end-q { text-align: center; margin: 72px auto 0; }
+  .end-q h2 { margin: 0 0 6px; }
+  .end-q p { margin: 0; font-size: clamp(18px, 2.3vw, 22px); color: var(--foam); }
+  .mk-card { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: 180px 1fr; gap: 32px; align-items: start; background: rgba(247,250,245,.08); border: 1px solid rgba(247,250,245,.18); border-radius: 24px; padding: 32px; }
+  .mk-photo { width: 180px; height: 220px; border-radius: 18px; background: linear-gradient(160deg, rgba(247,250,245,.22), rgba(247,250,245,.08)); border: 1px solid rgba(247,250,245,.25); display: grid; place-items: center; overflow: hidden; }
+  .mk-photo svg { width: 46%; height: auto; opacity: .9; }
+  .mk-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mk-body p { margin: 0 0 14px; line-height: 1.6; font-size: 17px; }
+  .mk-body .eyebrow { margin-bottom: 12px; }
+  .mk-q { font: italic 400 24px/1.3 var(--serif) !important; margin-top: 22px !important; }
+  .mk-by { display: block; margin-top: 6px; font: 400 15px var(--sans); font-style: normal; opacity: .75; }
+  .mk-sign { opacity: .85; font-size: 15px !important; margin-bottom: 0 !important; }
+  @media (max-width: 640px) { .mk-card { grid-template-columns: 1fr; padding: 24px; gap: 20px; } .mk-photo { width: 120px; height: 140px; } .mk-q { font-size: 21px !important; } }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 5vw, 46px); line-height: 1.15; margin: 12px 0 14px; }
+  .center { text-align: center; }
+  .intro { max-width: 34em; margin: 0 auto; color: var(--soft); font-size: 17px; }
+
+  .punch.solo { margin-bottom: 0; }
+  .algo-line { text-align: center; margin: 18px auto 0; max-width: 26em; font-size: 18px; line-height: 1.5; color: var(--foam); opacity: .92; }
+  .algo-line b { font-weight: 700; opacity: 1; }
+  .quote-cta { justify-content: center; margin-top: 32px; }
+  .punch { font: italic 400 clamp(30px, 5vw, 48px)/1.15 var(--serif); text-align: center; max-width: 18em; margin: 0 auto 64px; }
+  .why-grid { max-width: 820px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px 48px; }
+  .why-grid.bz { max-width: 820px; gap: 32px 48px; align-items: start; }
+  .why-grid.bz .eyebrow { letter-spacing: .14em; margin-bottom: 10px; }
+  .why-grid.bz .wi { width: 20px; height: 20px; }
+  .why-grid.bz .w-txt { margin-top: 0; font-size: 19px; line-height: 1.4; }
+  .why-grid.three { max-width: 980px; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
+  .why-grid.three .eyebrow { justify-content: center; }
+  .why-grid .full { grid-column: 1 / -1; }
+  .why-grid .eyebrow { color: var(--foam); font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+  .wi { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .w-txt { margin-top: 12px; font: 22px/1.45 var(--serif); }
+  .w-txt small { display: block; margin-top: 10px; font: 16px/1.6 var(--sans); color: var(--soft); }
+
+  .cmp { max-width: 460px; margin: 56px auto 0; background: var(--foam); color: var(--ink); border-radius: 28px; padding: 22px; box-shadow: 0 14px 40px rgba(20,50,40,.2); }
+  .cmp-t { font: 400 clamp(24px, 3.4vw, 32px)/1.2 var(--serif); text-align: center; margin-bottom: 26px; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .vs > div { padding: 8px 16px; font-size: 15px; line-height: 1.35; display: flex; align-items: center; gap: 10px; }
+  .vs .was { background: #fbeeed; color: #8a4440; }
+  .vs .now { background: #e5f2e8; color: #24563f; font-weight: 600; }
+  .vs .h { padding-top: 22px; padding-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; border-radius: 20px 20px 0 0; }
+  .vs .last { padding-bottom: 22px; border-radius: 0 0 20px 20px; }
+  .vs .was::before { content: "✕"; font-weight: 700; color: #c0605a; flex: none; }
+  .vs .now::before { content: "✓"; font-weight: 700; color: #3f8f63; flex: none; }
+  .vs .h::before { content: none; }
+  .vs .was s { text-decoration-thickness: 2px; text-decoration-color: rgba(192,96,90,.7); }
+  .vs.one { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
+  .vs.one > div { font-size: 17px; padding: 10px 22px; }
+  .cmp-end { margin-top: 24px; text-align: center; font: italic 20px/1.4 var(--serif); color: var(--ink2); }
+  @media (max-width: 640px) {
+    .cmp { padding: 26px 12px 22px; border-radius: 22px; }
+    .vs { column-gap: 6px; }
+    .vs > div { padding: 9px 10px; font-size: 14px; gap: 6px; }
+    .vs .h { font-size: 10px; letter-spacing: .14em; padding-top: 16px; }
+  }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 52px; text-align: center; }
+  .num { width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%; border: 1.5px solid rgba(247,250,245,.6); display: grid; place-items: center; font: 20px var(--serif); }
+  .steps.two { grid-template-columns: repeat(2, 1fr); max-width: 560px; margin-left: auto; margin-right: auto; }
+  .k-goal.on { margin-top: 44px; font-size: clamp(22px, 3vw, 28px); font-style: normal; }
+  .step h3 { font: 400 22px var(--serif); margin-bottom: 6px; }
+  .step p { color: var(--soft); font-size: 15px; max-width: 18em; margin: 0 auto; }
+
+  .hero-nums { position: relative; max-width: 1120px; margin: 48px auto 0; border-top: 1px solid var(--edge); padding-top: 32px; }
+  .hero-nums .k-row { margin-top: 0; }
+  .nums { background: var(--bottom); padding: 56px 16px; }
+  .nums .k-row { margin-top: 0; }
+  .k-row { margin-top: 26px; display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .k-row div { text-align: center; min-width: 120px; }
+  .k-row b { display: block; font: 400 clamp(34px, 5vw, 48px)/1.1 var(--serif); }
+  .k-row span { font-size: 14px; color: var(--soft); }
+  .k-eq { font: 30px var(--serif); color: var(--soft); font-style: normal; }
+  /* Screentime question above, average below the 2.5 h = 38 d = 7 y row (max 11-25) */
+  .k-q { text-align: center; margin: 0 auto 22px; max-width: 640px; }
+  .k-q p { font-size: clamp(18px, 2.4vw, 22px); font-weight: 600; color: var(--foam); }
+  .k-avg { text-align: center; margin-top: 18px; font-size: 15px; color: var(--soft); }
+  .yn { padding: 56px 16px; background: var(--bottom); }
+  .yn-grid { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .yn ul { list-style: none; margin: 0; padding: 22px 24px; border-radius: 22px; background: rgba(247,250,245,.10); display: grid; gap: 12px; align-content: start; }
+  .yn li { display: flex; gap: 10px; align-items: baseline; font-size: 17px; line-height: 1.35; }
+  .yn li::before { flex: none; font-weight: 700; width: 18px; }
+  .yn .yes li::before { content: "✓"; color: #bfe6cc; }
+  .yn .no li::before { content: "✕"; color: #f2b3ab; }
+  @media (max-width: 620px) { .yn-grid { grid-template-columns: 1fr; } }
+
+  /* Plug & play (from filter.html) */
+  /* Blockers hidden for now (max 11-25): remove the hidden attributes in .pp to bring them back. */
+  .pp [hidden] { display: none !important; }
+  .pp:has(.flts[hidden]) + .how-steps { margin-top: 10px; }
+  .pp { margin: 0 auto; max-width: 400px; }
+  .how-steps { margin-top: 72px; }
+  .pp h2 { margin-top: 10px; }
+  .pp .grid { display: grid; gap: 16px; margin-top: 40px; }
+  .pp .g4 { grid-template-columns: repeat(4, 1fr); }
+  .pp .card { background: var(--foam); color: var(--ink); border-radius: 22px; padding: 24px 22px; box-shadow: 0 14px 40px rgba(20,50,40,.16); text-align: left; }
+  .pp .card .ic { width: 44px; height: 44px; border-radius: 12px; background: rgba(69,128,107,.16); display: grid; place-items: center; margin-bottom: 14px; }
+  .pp .card .ic svg { width: 22px; height: 22px; fill: none; stroke: #2f7a55; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .pp .card h3 { font: 600 18px/1.3 var(--sans); }
+  .pp .card p { margin-top: 6px; font-size: 15px; color: var(--ink2); }
+  .pp .grid.flts { gap: 10px; margin-top: 32px; align-items: start; }
+  .pp .flt { padding: 12px 14px; border-radius: 16px; }
+  .pp .flt .ftop { display: flex; align-items: center; gap: 12px; }
+  .pp .flt .ftop .ic { margin: 0; width: 36px; height: 36px; border-radius: 10px; flex: none; }
+  .pp .flt .ftop .ic svg { width: 20px; height: 20px; }
+  .pp .flt .fh { flex: 1; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+  .pp .flt h3 { font-size: 15px; }
+  .pp .flt .badge { font-size: 9px; padding: 3px 7px; }
+  .pp .flt .badge.soon { background: rgba(69,128,107,.12); color: var(--ink2); border: 0; }
+  .pp .flt .badge.now { background: #2f7a55; color: #fff; }
+  .pp .flt p { margin: 4px 0 0 48px; font-size: 13.5px; }
+  .pp .tg { width: 46px; height: 28px; border-radius: 999px; border: 0; background: #2f7a55; position: relative; cursor: pointer; flex: none; transition: background .25s; }
+  .pp .tg i { position: absolute; top: 3px; left: 21px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .25s; }
+  .pp .tg[aria-checked="false"] { background: #c4d3cb; }
+  .pp .tg[aria-checked="false"] i { left: 3px; }
+  .pp .tg i::after { content: "i"; position: absolute; inset: 0; display: grid; place-items: center; font: italic 700 13px/1 Georgia, serif; color: #2f7a55; }
+  .pp .tg[aria-checked="false"] i::after { color: #9bb0a6; }
+  .pp .flt p { display: none; }
+  .pp .flt.off p { display: block; color: var(--ink); animation: ppfin .3s ease; }
+  @keyframes ppfin { from { opacity: 0; transform: translateY(-4px); } }
+  .pp .wb { margin-top: 10px; padding: 14px; border-radius: 16px; }
+  .pp .wb .ftop { display: flex; align-items: center; gap: 12px; }
+  .pp .wb .ic { margin: 0; width: 36px; height: 36px; border-radius: 10px; }
+  .pp .wb .ic svg { width: 18px; height: 18px; }
+  .pp .wb h3 { font-size: 15px; }
+  .pp .wform { display: flex; gap: 8px; margin-top: 12px; }
+  .pp .wform input { flex: 1; min-width: 0; font: 16px var(--sans); padding: 11px 14px; border-radius: 12px; border: 1.5px solid #cfe0d5; color: var(--ink); background: #fff; }
+  .pp .wform input:focus { outline: none; border-color: var(--line); }
+  .pp .wform button { font: 600 15px var(--sans); padding: 0 18px; border-radius: 12px; border: 0; background: #2f7a55; color: #fff; cursor: pointer; }
+  .pp .wres { display: grid; gap: 8px; margin-top: 12px; animation: pppop .35s ease; }
+  .pp .wres[hidden] { display: none; }
+  @keyframes pppop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+  .pp .mp { position: relative; display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(69,128,107,.10); }
+  .pp .mp .av { width: 30px; height: 30px; border-radius: 50%; background: #cfe0d5; flex: none; }
+  .pp .mp b { display: block; font-size: 12px; color: var(--ink2); font-weight: 600; }
+  .pp .mp span, .pp .mp em { font-size: 14px; font-style: normal; }
+  .pp .mp.gone > div { opacity: .35; text-decoration: line-through; text-decoration-color: rgba(184,72,62,.7); }
+  .pp .mp > div { min-width: 0; overflow-wrap: anywhere; }
+  .pp .mp .rm { margin-left: auto; flex: none; font: 700 11px var(--sans); color: #fff; background: #b8483e; padding: 4px 9px; border-radius: 999px; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pp .mp .rm span { font-size: 11px; }
+  .pp .g4 { grid-template-columns: 1fr; }
+  .phone-logo { position: absolute; top: -20px; right: -20px; z-index: 4; width: 56px; height: 56px; border-radius: 12.5px; box-shadow: 0 6px 16px rgba(20,50,40,.35); transform: rotate(6deg); opacity: 0; transition: opacity .4s; }
+  .phone.is-calm .phone-logo { opacity: 1; }
+  .h1-row { display: flex; align-items: center; gap: 22px; }
+  .h1-logo { width: 72px; height: 72px; flex: none; border-radius: 16px; box-shadow: 0 6px 16px rgba(20,50,40,.3); transform: rotate(6deg); }
+  @media (max-width: 520px) { .h1-logo { width: 56px; height: 56px; border-radius: 12.5px; } .phone-logo { right: -10px; width: 48px; height: 48px; border-radius: 11px; } }
+  /* Animated blocker icons */
+  .pp .ic svg * { transform-box: fill-box; }
+  .pp .ic .sl { stroke-dasharray: 1 1.4; animation: icDraw 3.2s ease-in-out infinite; }
+  .pp .ic .s2 { animation-delay: .25s; }
+  .pp .a-ai .pl { animation: icFade 3.2s ease-in-out infinite; }
+  .pp .a-com circle { animation: icDot 1.8s ease-in-out infinite; }
+  .pp .a-com .d2 { animation-delay: .2s; } .pp .a-com .d3 { animation-delay: .4s; }
+  .pp .a-req .px { transform-origin: center; animation: icTurn 3.2s ease-in-out infinite; }
+  .pp .a-msg .mn { transform-origin: center; animation: icRock 3.4s ease-in-out infinite; }
+  .pp .flt.off .ic * { animation-play-state: paused; }
+  /* v2 icons: doomscroll, suggested, scamlink */
+  .pp .a-doom .bg { opacity: .3; }
+  .pp .a-doom .run { stroke-dasharray: .22 .78; animation: icRun 3.6s linear infinite; }
+  .pp .a-doom .sl { animation: icDrawLate 3.6s ease-in-out infinite; }
+  .pp .a-sug .in { animation: icGhost 3.2s ease-in-out infinite; }
+  @keyframes icGhost { 0%, 20% { opacity: .6; transform: translateX(0); } 55%, 80% { opacity: 0; transform: translateX(3px); } 100% { opacity: .6; transform: translateX(0); } }
+  .pp .a-scam .la { animation: icBreakA 3s ease-in-out infinite; }
+  .pp .a-scam .lb { animation: icBreakB 3s ease-in-out infinite; }
+  .pp .a-scam .sp { opacity: 0; animation: icSpark 3s ease-in-out infinite; }
+  @keyframes icRun { from { stroke-dashoffset: 1; } to { stroke-dashoffset: -1; } }
+  @keyframes icDrawLate { 0%, 45% { stroke-dashoffset: 1; } 65%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  @keyframes icSlide { 0% { transform: translateX(6px); opacity: 0; } 20%, 45% { transform: translateX(0); opacity: 1; } 70%, 100% { transform: translateX(6px); opacity: 0; } }
+  @keyframes icBreakA { 0%, 25%, 100% { transform: translate(0, 0); } 45%, 80% { transform: translate(1.6px, -1.6px); } }
+  @keyframes icBreakB { 0%, 25%, 100% { transform: translate(0, 0); } 45%, 80% { transform: translate(-1.6px, 1.6px); } }
+  @keyframes icSpark { 0%, 35%, 90%, 100% { opacity: 0; } 50%, 75% { opacity: 1; } }
+  /* One icon style (11-15): object + line through it */
+  .pp .ic .gap { stroke: #dbe7df; stroke-width: 3.4; stroke-dasharray: 1 1.4; animation: icDraw 3.2s ease-in-out infinite; }
+  .pp .ic .gap, .pp .ic .sl { animation-delay: var(--d, 0s); }
+  .pp .i1 .reels { animation: icReel 6s infinite; animation-timing-function: cubic-bezier(.55,0,.25,1); }
+  @keyframes icReel { 0%, 20% { transform: translateY(0); } 25%, 45% { transform: translateY(-17px); } 50%, 70% { transform: translateY(-34px); } 75%, 95% { transform: translateY(-51px); } 100% { transform: translateY(-68px); } }
+  @keyframes icDraw { 0%, 15% { stroke-dashoffset: 1.2; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1.2; } }
+  @keyframes icDrop { 0% { transform: translateY(-3px); opacity: 0; } 25% { opacity: 1; } 60%, 85% { transform: translateY(1px); opacity: 1; } 100% { transform: translateY(1px); opacity: 0; } }
+  @keyframes icFade { 0%, 15% { opacity: 1; } 45%, 85% { opacity: .35; } 100% { opacity: 1; } }
+  @keyframes icSwing { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+  @keyframes icDot { 0%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  @keyframes icTurn { 0%, 20% { transform: rotate(0); } 45%, 80% { transform: rotate(45deg); } 100% { transform: rotate(0); } }
+  @keyframes icRock { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(10deg); } }
+  @media (prefers-reduced-motion: reduce) { .pp .ic * { animation: none !important; } .pp .ic .sl, .pp .ic .gap { stroke-dashoffset: 0; } }
+  .hc-quote { font: italic 400 clamp(24px, 4vw, 30px)/1.2 var(--serif); text-align: center; color: #24443a; padding: 6px 4px; }
+  .quote .how-card { background: none; box-shadow: none; padding: 0 10px; max-width: none; }
+  .quote .how-card .hc-logo { display: none; }
+  .hc-stars { text-align: center; color: #f5c542; font-size: 26px; letter-spacing: 4px; margin: 0 0 10px; text-shadow: 0 1px 6px rgba(20,50,40,.25); }
+  .quote .hc-quote { color: #f3f7f4; font-size: min(38px, 4.5vw); white-space: nowrap; padding: 6px 0; }
+  .quote .hc-quote span[lang="en"] { font-size: min(38px, 6.2vw); }
+  .how-card { position: relative; max-width: 360px; margin: 36px auto 0; text-align: left; background: var(--foam); color: #24443a; border-radius: 22px; padding: 26px 26px 24px; box-shadow: 0 14px 40px rgba(20,50,40,.2); }
+  .hc-logo { position: absolute; top: -22px; right: -18px; width: 56px; height: 56px; border-radius: 12.5px; box-shadow: 0 6px 16px rgba(20,50,40,.3); transform: rotate(6deg); }
+  .hc-list { list-style: none; margin: 0; display: grid; gap: 12px; font: 16px/1.3 var(--sans); border-radius: 18px; padding: 20px 18px; background: rgba(69,128,107,.16); }
+  .hc-list li { color: #24443a; font-weight: 600; }
+  .hc-list li::before { content: "✓ "; color: #45806b; }
+  .hc-list li.off { color: #7d958c; font-weight: 400; text-decoration: line-through; text-decoration-color: rgba(125,149,140,.7); }
+  .hc-list li.off::before { content: none; }
+  @media (max-width: 520px) { .hc-logo { right: -6px; } .hc-list { padding: 16px 13px; font-size: 14px; gap: 10px; } }
+  .how { padding: 56px 16px; background: var(--deep); }
+  .how .cmp { margin: 8px auto 36px; text-align: left; }
+  .flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .fl { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 9px; border-radius: 999px; background: rgba(247,250,245,.1); border: 1px solid rgba(247,250,245,.22); font: 500 15px var(--sans); }
+  .fl i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 13px var(--sans); font-style: normal; background: rgba(247,250,245,.16); }
+  .fl.ok { background: #f7faf5; color: #1f4a3a; border-color: #f7faf5; font-weight: 600; }
+  .fl.ok i { background: #2f7a55; color: #fff; }
+  .fa { font: 400 18px var(--sans); opacity: .6; }
+  .flow { flex-direction: column; align-items: stretch; gap: 10px; max-width: 320px; margin-left: auto; margin-right: auto; } .flow .fa { display: none; } .flow .fl { display: flex; }
+  .how { padding: 96px 16px 104px; }
+  .k-goal { margin-top: 28px; font: italic 20px/1.4 var(--serif); }
+
+  .who { margin: 32px auto 0; max-width: 560px; text-align: left; border-top: 1px solid var(--edge); }
+  .who div { display: flex; align-items: baseline; gap: 16px; padding: 13px 4px; border-bottom: 1px solid var(--edge); }
+  .who b { flex: 0 0 180px; font: 600 15px var(--sans); }
+  .who span { font-size: 15px; color: var(--soft); }
+
+  .faq { max-width: 680px; margin: 40px auto 0; display: grid; gap: 10px; }
+  details { border-radius: 16px; background: var(--faint); border: 1px solid var(--edge); padding: 16px 20px; }
+  summary { cursor: pointer; font: 19px var(--serif); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--sans); color: var(--soft); }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: 10px; color: var(--soft); font-size: 16px; }
+
+  .final { text-align: center; background: linear-gradient(var(--bottom), var(--top)); }
+  .final .cta-row { justify-content: center; }
+
+  footer { padding: 48px 16px 56px; text-align: center; font-size: 13px; color: rgba(247,250,245,.62); background: var(--bottom); }
   footer p + p { margin-top: 8px; }
-  footer { text-align: center; font-size: 13px; color: rgba(247,250,245,.6); background: var(--deep); padding: 36px 16px; }
-  /* Site nav, same as the homepage (max 12-17: "op hele site gelijk") */
-  .snav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 10px max(16px, calc((100vw - 1120px) / 2 + 16px)); background: rgba(90,150,118,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 14px rgba(20,50,40,.15); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; text-align: left; }
-  .snav a { color: #f7faf5; text-decoration: none; }
-  .snav-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; line-height: 1; }
-  .snav-brand img { width: 34px; height: 34px; flex: none; border-radius: 8px; box-shadow: 0 2px 8px rgba(20,50,40,.25); }
-  .snav-r { display: flex; align-items: center; gap: 8px; }
-  .snav-biz { font: 600 14px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; letter-spacing: 0; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(247,250,245,.45); background: rgba(20,50,40,.18); }
-  .snav-biz:hover { background: rgba(20,50,40,.3); }
-  .snav a.snav-biz[aria-current="page"] { background: #f7faf5; color: #24443a; border-color: #f7faf5; }
-  .snav-flag { display: block; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(247,250,245,.85); box-shadow: 0 2px 8px rgba(20,50,40,.25); }
-  .snav-flag svg { display: block; width: 100%; height: 100%; }
-  main { padding-top: 96px; }
-  .lead { font-size: 19px; color: var(--foam); margin-top: 6px; }
-  ol.steps { list-style: none; padding: 0; counter-reset: s; }
-  ol.steps li { counter-increment: s; position: relative; padding-left: 44px; min-height: 32px; margin-top: 14px; }
-  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--foam); color: var(--bottom); font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  ol.steps b, .apps b { color: var(--foam); }
-  .apps { list-style: none; padding: 0; }
-  .apps li { background: rgba(20,50,40,.18); border-radius: 16px; padding: 14px 16px; margin-top: 10px; }
-  .cta { text-align: center; margin: 40px 0 8px; }
-  .st-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 220px; background: #f7faf5; color: #2f5f4f; font-weight: 700; font-size: 19px; text-decoration: none; padding: 17px 30px; border-radius: 999px; box-shadow: 0 10px 28px rgba(20,50,40,.28); }
-  .st-btn svg { width: 22px; height: 22px; flex: none; }
-  .note { font-size: 15px; }
+  footer .src { max-width: 46em; margin: 0 auto 18px; font-size: 12px; }
+
+  @media (max-width: 900px) {
+    .hero-in { grid-template-columns: 1fr; }
+    .facts-row { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 72px 16px; }
+    .hero { padding-top: 84px; }
+    .phone { height: auto; aspect-ratio: 9 / 17.5; }
+    .reel .img { height: 318px; }
+    .why-grid, .steps { grid-template-columns: 1fr; }
+    .who div { flex-direction: column; gap: 2px; } .who b { flex: none; }
+    .why-grid { gap: 38px; }
+    .facts-row b { font-size: 16px; }
+    .k-row { gap: 8px; flex-wrap: nowrap; } .k-row div { min-width: 0; } .k-row b { font-size: 25px; white-space: nowrap; } .k-row span { font-size: 12px; } .k-eq { font-size: 20px; padding-bottom: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .screen { transition: none; } }
+  .mk-h { margin: 0 0 14px; text-align: left; }
+  .maker .mk-card { max-width: 920px; }
+  .nw { white-space: nowrap; }
+  .h1-row h1 { font-size: min(84px, 10.2vw); }
+  .btn.btn-wa { background: transparent; color: var(--foam); box-shadow: none; border: 1.5px solid rgba(247,250,245,.55); padding: 13.5px 24px; }
+  .btn.btn-wa:hover { background: rgba(247,250,245,.1); box-shadow: none; }
+  .mk-yes { font: italic 400 30px/1.2 var(--serif) !important; margin: 0 0 18px !important; }
+  /* 11-30 calmer page: one background, fewer blocks */
+  [hidden] { display: none !important; }
+  .how { background: none; }
+  .maker { padding: 72px 16px 24px; }
+  .maker .mk-card { max-width: 760px; background: none; border: 0; padding: 0; }
+  .how { padding: 48px 16px; }
+  .soc { padding: 24px 16px 88px; }
+  .soc .end-q { margin-top: 0; }
+  .rh-q { text-align: center; margin: 64px auto 0; max-width: 640px; }
+  .rh-1 { font: italic 400 clamp(26px, 3.6vw, 34px)/1.2 var(--serif); margin: 0 0 8px; }
+  .rh-2 { margin: 0; opacity: .8; font-size: 16px; }
+  .maker .mk-card { grid-template-columns: 1fr 180px; }
+  .maker .mk-side { order: 2; display: grid; gap: 12px; }
+  .mk-collage { display: grid; gap: 12px; }
+  .mk-collage img { display: block; width: 180px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; border: 1px solid rgba(247,250,245,.25); }
+  @media (max-width: 640px) { .maker .mk-card { grid-template-columns: 1fr; } .maker .mk-photo { width: 160px; height: 196px; } .maker .mk-side { display: flex; flex-wrap: wrap; align-items: flex-end; } .mk-collage { display: flex; flex-wrap: wrap; } .mk-collage img { width: 160px; } }
+  /* Store row: two matching buttons, Android (Google Play) + iPhone (TestFlight beta). Point iPhone to the App Store once 1.0 is approved. */
+  .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .cta-row .stores { flex-basis: 100%; }
+  .quote-cta .stores { justify-content: center; }
+  .st-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 170px; box-sizing: border-box; background: #f7faf5; color: #45806b; font: 600 17px var(--sans); text-decoration: none; padding: 14px 24px; border-radius: 999px; box-shadow: 0 8px 24px rgba(20,50,40,.18); transition: transform .2s ease; }
+  .st-btn:hover { transform: translateY(-2px); }
+  /* Clearer store buttons (max 12-15): label above, bigger buttons */
+  .try-lbl { flex-basis: 100%; margin: 0 0 4px; font: 700 20px var(--sans); color: var(--foam); }
+  .quote-cta .try-lbl { text-align: center; }
+  .st-btn { min-width: 200px; padding: 17px 30px; font-size: 19px; font-weight: 700; color: #2f5f4f; box-shadow: 0 10px 28px rgba(20,50,40,.28); }
+  .st-btn svg { width: 22px; height: 22px; }
+  @media (max-width: 420px) { .st-btn { min-width: 0; flex: 1; padding: 15px 16px; font-size: 17px; } }
+  .st-btn svg { width: 20px; height: 20px; flex: none; }
+  .st-btn.st-sec { background: transparent; color: #f7faf5; border: 2px solid rgba(247,250,245,.75); box-shadow: none; }
+  .st-btn.st-sec:hover { background: rgba(247,250,245,.12); }
+  .st-btn small { font-weight: 500; opacity: .7; }
+  .how-line { margin-top: 12px; font: 400 clamp(20px, 2.6vw, 26px)/1.3 var(--serif); color: var(--foam); }
+  .how-line span[aria-hidden] { opacity: .6; margin: 0 6px; }
+  /* Story in hero size (max 12-08) */
+  .maker .mk-card { max-width: 1040px; }
+  .maker .mk-h { font-size: clamp(38px, 5.6vw, 68px); line-height: 1.04; letter-spacing: -0.01em; margin-bottom: 22px; }
+  .maker .mk-body p { font-size: clamp(18px, 2.3vw, 22px); line-height: 1.5; margin-bottom: 18px; }
+  .maker .mk-body p.mk-sign { font-size: 16px !important; }
+  /* ---------- How it works / Safety tabs ---------- */
+  .tabs-s { padding: 56px 16px 8px; }
+  .tabs-in { max-width: 460px; margin: 0 auto; }
+  .tab-bar { cursor: pointer; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20,50,40,.22); border: 1px solid var(--edge); margin-bottom: 30px; }
+  .tab-bar button { flex: 1; border: 0; background: none; color: var(--foam); font: 600 15px var(--sans); padding: 11px 12px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s; }
+  .tab-bar button[aria-selected="true"] { background: var(--foam); color: var(--bottom); }
+  .tab-p { background: var(--foam); color: var(--ink); border-radius: 20px; padding: 16px 20px; box-shadow: 0 10px 30px rgba(20,50,40,.18); }
+  .tab-p ul { list-style: none; display: grid; gap: 8px; }
+  .tab-p li { display: flex; gap: 12px; align-items: flex-start; font: 500 15.5px/1.35 var(--sans); }
+  .tab-p li i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 800 13px/1 var(--sans); font-style: normal; margin-top: 1px; }
+  .tab-p li i.y { background: #dcefe3; color: #2f6b4f; }
+  .tab-p li i.n { background: #f6e1de; color: #b3362b; }
+  .tab-p.ex h2 { font: 700 20px/1.3 var(--sans); margin-bottom: 10px; color: var(--ink); }
+  .tab-p.ex p { font: 400 16px/1.55 var(--sans); color: var(--ink2); }
+  .tab-p.ex p + p { margin-top: 10px; }
+  .tab-bar button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab-bar button svg { width: 18px; height: 18px; flex: none; }
+  /* sticky header with iPhone | Android choice */
+  .bar { position: fixed; top: 0; left: 0; right: 0; max-width: none; z-index: 20; padding: 10px max(16px, calc((100vw - 1120px) / 2 + 16px)); background: rgba(90,150,118,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 14px rgba(20,50,40,.15); }
+  .bar-r { display: flex; align-items: center; gap: 8px; }
+  .tab-bar.plat { margin: 0; padding: 3px; gap: 2px; }
+  .tab-bar.plat button { flex: none; padding: 7px 11px; font-size: 13px; gap: 5px; }
+  .tab-bar.plat button svg { width: 15px; height: 15px; }
+  .tab-bar.plat .nudge { animation: nudge 1.8s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .tab-bar.plat .nudge { animation: none; } }
+  @media (max-width: 440px) { .tab-bar.plat button { padding: 7px 9px; } .langs a { padding: 7px 9px; } }
+  .tab-p.ex { position: relative; }
+  .tab-p.ex h2 { padding-right: 40px; }
+  .ex-lock { position: absolute; top: -22px; right: -10px; width: 60px; height: 60px; padding: 9px; background: var(--foam); border-radius: 50%; box-shadow: 0 6px 18px rgba(20,50,40,.22); color: var(--bottom); }
+  .h-sites { margin: 6px 0 14px; font: 600 17px/1.5 var(--sans); letter-spacing: .01em; opacity: .9; }
+
+  /* Side by side phones (max 12-16): Instagram and Lowtide at the same time, loops every 12 s. */
+  .duo { --z: .74; display: flex; justify-content: center; gap: 22px; }
+  .d-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .d-lbl { font: 600 15px var(--sans); padding: 8px 16px; border-radius: 999px; white-space: nowrap; }
+  .d-lbl.l { background: rgba(20,50,40,.22); color: var(--foam); }
+  .d-lbl.c { background: var(--foam); color: var(--bottom); }
+  .d-fit { width: calc(300px * var(--z)); height: calc(560px * var(--z)); }
+  .duo .phone { width: 300px; height: 560px; aspect-ratio: auto; zoom: var(--z); }
+  .duo .reel .img { height: 386px; }
+  .duo .phone.is-calm .c-scroll { animation: duoscroll 12s linear infinite; }
+  @keyframes duoscroll { 0% { transform: translateY(0); opacity: 0; } 4% { opacity: 1; } 10% { transform: translateY(0); animation-timing-function: cubic-bezier(.45,0,.25,1); } 68% { transform: translateY(calc(-1 * var(--dist, 0px))); } 95% { transform: translateY(calc(-1 * var(--dist, 0px))); opacity: 1; } 100% { transform: translateY(calc(-1 * var(--dist, 0px))); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .duo .phone.is-calm .c-scroll { animation: none; } }
+  @media (max-width: 520px) { .duo { gap: 12px; } .d-lbl { font-size: 13px; padding: 7px 12px; } .duo .phone-logo { right: -14px; top: -14px; } }
+  /* max 12-16: comparison labels as plain captions, not button-like pills; more space from the store buttons */
+  .d-lbl, .d-lbl.l, .d-lbl.c { background: none; padding: 0; border-radius: 0; font: 600 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--foam); opacity: .8; }
+  .d-lbl.c { opacity: 1; }
+  @media (max-width: 900px) { .duo { margin-top: 72px; padding-top: 40px; border-top: 1px solid rgba(247,250,245,.22); } }
+  /* max 12-17: on mobile the buttons sit underneath the animation */
+  @media (max-width: 900px) {
+    .hero-txt { display: contents; }
+    .hero-in { gap: 0; }
+    .hero-in .sub { margin-top: 28px; }
+    .hero-in .h1-row, .hero-in .h-get { order: 1; }
+    .hero-in .duo-box { order: 2; margin-top: 24px; }
+    .hero-in .duo { margin-top: 0; padding-top: 0; border-top: 0; }
+    .hero-in .sub, .hero-in .cta-row { order: 3; }
+  }
+  /* max 12-17: hero like bedrijven: 80% screen height on laptop, impact lines under each phone */
+  @media (min-width: 901px) {
+    .hero { height: 80vh; min-height: 520px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding-top: 56px; padding-bottom: 40px; }
+    .hero-in { width: 100%; }
+  }
+  .duo-box { min-width: 0; width: 100%; }
+  .dimp { margin: 18px auto 0; color: var(--foam); font-family: var(--sans); }
+  .dimp .im-cols { display: flex; justify-content: center; gap: 22px; }
+  .dimp .im-col { width: calc(300px * var(--z, .74)); text-align: center; }
+  .dimp ul { display: inline-block; text-align: left; list-style: none; padding: 0; margin: 0; font-size: 15px; line-height: 1.7; }
+  .dimp li.bad { color: #ff9f91; font-weight: 600; }
+  .dimp li.mid { color: #ffd08a; font-weight: 600; }
+  .dimp li.good { color: #c9f7d4; font-weight: 600; }
+  @media (max-width: 520px) { .dimp .im-cols { gap: 12px; } .dimp ul { font-size: 14px; } }
+  .h-list { margin-top: 12px !important; font-size: clamp(17px, 2vw, 20px) !important; }
+  .h-list ul { display: block; text-align: left; margin: 6px 0 0; padding-left: 1.2em; }
+  .h-list li { margin: 2px 0; }
+  .h-get { margin: 18px 0 0; font: 500 clamp(19px, 2.4vw, 24px)/1.35 var(--sans); color: var(--foam); }
 </style>
 <script src="/s.js" defer></script>
 </head>
 <body>
-<nav class="snav" aria-label="Lowtide"><a class="snav-brand" href="/"><img src="/icon.png" alt="" width="34" height="34"><span>Lowtide</span></a><div class="snav-r"><a class="snav-flag" href="/nl/android" hreflang="nl" aria-label="Nederlands" title="Nederlands"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#012169" d="M0 0h60v60H0z"/><path stroke="#fff" stroke-width="12" d="M0 0l60 60M60 0L0 60"/><path stroke="#c8102e" stroke-width="5" d="M0 0l60 60M60 0L0 60"/><path stroke="#fff" stroke-width="18" d="M30 0v60M0 30h60"/><path stroke="#c8102e" stroke-width="10" d="M30 0v60M0 30h60"/></svg></a></div></nav>
-<main>
-  <h1>Lowtide on Android</h1>
-  <p class="lead">On Android, Lowtide works inside your own apps. You open Instagram, YouTube and Facebook just like always. Lowtide keeps the endless scroll closed.</p>
+<!-- First-visit language chooser (max 12-18): shown once, choice kept in localStorage "lt-lang" -->
+<style>
+  .lc { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(15,40,32,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .lc.on { display: flex; }
+  .lc-card { background: #f7faf5; color: #14322a; border-radius: 22px; padding: 14px 20px 24px; width: 100%; max-width: 340px; text-align: center; box-shadow: 0 18px 50px rgba(10,30,24,.35); font-family: inherit; }
+  .lc-card img { width: 52px; height: 52px; border-radius: 12px; }
+  .lc-card h2 { margin: 12px 0 18px; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+  .lc-btn { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; padding: 13px 16px; border-radius: 14px; border: 1.5px solid rgba(20,50,40,.15); background: #fff; color: #14322a; font: inherit; font-size: 1.05rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .lc-btn:hover { border-color: #2f7d63; }
+  .lc-btn span.f { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; flex: none; border: 1px solid rgba(20,50,40,.15); }
+  .lc-btn span.f svg { width: 100%; height: 100%; display: block; }
+</style>
+<div class="lc" id="lc" role="dialog" aria-modal="true" aria-label="Kies je taal / Choose your language">
+  <div class="lc-card">
+    <a class="lc-btn" href="/nl/android" data-l="nl"><span class="f"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill="#ae1c28" d="M0 0h30v10H0z"/><path fill="#fff" d="M0 10h30v10H0z"/><path fill="#21468b" d="M0 20h30v10H0z"/></svg></span>Nederlands</a>
+    <a class="lc-btn" href="/en/android" data-l="en"><span class="f"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#012169" d="M0 0h60v60H0z"/><path stroke="#fff" stroke-width="12" d="M0 0l60 60M60 0L0 60"/><path stroke="#c8102e" stroke-width="5" d="M0 0l60 60M60 0L0 60"/><path stroke="#fff" stroke-width="18" d="M30 0v60M0 30h60"/><path stroke="#c8102e" stroke-width="10" d="M30 0v60M0 30h60"/></svg></span>English</a>
+  </div>
+</div>
+<script>
+(function () {
+  var K = 'lt-lang', cur = document.documentElement.getAttribute('data-lang'), lc = document.getElementById('lc');
+  function get() { try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(K, v); } catch (e) {} }
+  if (!get() && !/[?&]lang=/.test(location.search)) lc.classList.add('on');
+  lc.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-l]'); if (!a) return;
+    set(a.getAttribute('data-l'));
+    if (a.getAttribute('data-l') === cur) { e.preventDefault(); lc.classList.remove('on'); }
+  });
+  document.addEventListener('click', function (e) {
+    var f = e.target.closest('a.flag[hreflang]'); if (f) set(f.getAttribute('hreflang'));
+  });
+})();
+</script>
 
-  <h2>How to turn it on</h2>
-  <ol class="steps"><li><b>Install Lowtide</b> from Google Play.</li><li><b>Turn Lowtide on</b> under Accessibility. The app shows you where, step by step.</li><li><b>Open your apps</b> as usual. Lowtide does the rest in the background.</li></ol>
+<header class="hero">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div class="bar">
+    <a class="brand" href="/"><img class="brand-ic" src="../icon.png" alt="" width="34" height="34"><span class="brand-t">Lowtide</span></a>
+    <div class="bar-r"><!-- iPhone/Android switcher removed from nav (max 12-16) --><a class="flag" lang="en" href="/nl/android" hreflang="nl" aria-label="Nederlands" title="Nederlands"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#012169" d="M0 0h60v60H0z"/><path stroke="#fff" stroke-width="12" d="M0 0l60 60M60 0L0 60"/><path stroke="#c8102e" stroke-width="5" d="M0 0l60 60M60 0L0 60"/><path stroke="#fff" stroke-width="18" d="M30 0v60M0 30h60"/><path stroke="#c8102e" stroke-width="10" d="M30 0v60M0 30h60"/></svg></a><a class="flag" lang="nl" href="/en/android" hreflang="en" aria-label="English" title="English"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill="#ae1c28" d="M0 0h30v10H0z"/><path fill="#fff" d="M0 10h30v10H0z"/><path fill="#21468b" d="M0 20h30v10H0z"/></svg></a></div>
+  </div>
 
-  <h2>What Lowtide keeps closed</h2>
-  <ul class="apps"><li><b>Instagram</b><br>Reels and Explore are closed. A reel in your feed still plays, but it does not pull you on to the next one. Search by name still works.</li><li><b>YouTube</b><br>Shorts are closed. Regular videos work as always.</li><li><b>Facebook</b><br>The Reels and video button is closed. If you open a video anyway, it does not move on to the next one.</li></ul>
+  <div class="hero-in">
+    <div class="hero-txt">
+      <div class="h1-row"><!-- previous hero titles: Jouw Feed. / Schoon. (Your Feed. / Clean.); 12-15 Jouw Social Apps / Gefilterd --><h1><span lang="nl"><span class="nw">Klaar met</span><br><span class="nw">social media</span></span><span lang="en"><span class="nw">Done with</span><br><span class="nw">social media</span></span></h1></div>
+      <p class="h-get"><b><span lang="nl">Zie meer vrienden in minder tijd!</span><span lang="en">See more friends in less time!</span></b></p>
+      <div class="h-get h-list"><span lang="nl">Lowtide zet dit dicht:</span><span lang="en">Lowtide keeps this closed:</span>
+        <ul><li><span lang="nl">Eindeloos doomscrollen</span><span lang="en">Endless doomscrolling</span></li><li><span lang="nl">Instagram Reels en Ontdekken</span><span lang="en">Instagram Reels and Explore</span></li><li>YouTube Shorts</li><li>Facebook Reels</li></ul></div>
+      <!-- hero lines removed 12-18 (max), two new sentences pending: Elke dag sneller klaar. Krijg rust en focus. / Done faster every day. Get calm and focus. | Wie van je vrienden wil je helpen? / Which of your friends do you want to help? -->
+      <!-- old hero lines (restore): <div class="sub" lang="nl"><p class="h-tag">Zonder de ruis en het eindeloze scrollen.<br>Krijg terug: tijd, focus &amp; rust.</p><p class="st-q"><b>Geen voorgestelde posts.<br>Geen eindeloos scrollen.<br>Geen AI-posts.</b></p></div>
+      <div class="sub" lang="en"><p class="h-tag">Without the noise and the endless scroll.<br>Get back your time, focus &amp; peace.</p><p class="st-q"><b>No suggested posts.<br>No endless scroll.<br>No AI posts.</b></p></div> -->
+      <div class="cta-row">
+        <!-- TestFlight button (restore): <a class="btn" href="https://testflight.apple.com/join/Edq4h1nu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span lang="nl">Probeer het Lowtide privé-filter</span><span lang="en">Try the Lowtide private filter</span></a> --><!-- Waitlist button (restore): <a class="btn" href="https://chat.whatsapp.com/GrE4CihD5c2COl5VjTkFNd" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span lang="nl">Join de wachtlijst</span><span lang="en">Join the waitlist</span></a> --><div class="stores"><a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dandroid-page" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</a><a class="st-btn st-sec" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>iPhone <small>beta</small></a></div>
+      </div>
+    </div>
 
-  <h2>Everything stays on your phone</h2>
-  <ul><li>You do not log in to Lowtide and you do not make an account.</li><li>Lowtide does not read passwords and never types or posts for you. In other apps it does nothing.</li><li>Lowtide counts how many minutes these apps are open, so you can see the time you get back. That stays on your phone. Nothing is shared or sold.</li></ul>
+    <!-- Side by side (max 12-16): both phones at once. Old single switching phone kept below, hidden (restore: remove hidden from .phone-wrap, hide .duo). -->
+    <div class="duo-box">
+    <div class="duo" id="duo">
+      <div class="d-col"><span class="d-lbl l" aria-hidden="true">&nbsp;</span><div class="d-fit"><div class="phone" aria-hidden="true">
+        <div class="screen loud">
+          <div class="s-head"><span></span><span class="thief" title=""><svg viewBox="0 0 24 24"><path d="M2.5 22c0-3.2 1.6-5.6 3.6-6.8C5.5 8.5 8 2.5 12 2.5s6.5 6 5.9 12.7c2 1.2 3.6 3.6 3.6 6.8z" fill="currentColor" stroke="none"/><ellipse cx="12" cy="11.6" rx="4.2" ry="5" fill="#fff5f3" stroke="none"/><rect x="7.4" y="9.6" width="9.2" height="3.4" rx="1.7" fill="currentColor" stroke="none"/><circle cx="10.2" cy="11.3" r=".95" fill="#fff" stroke="none"/><circle cx="13.8" cy="11.3" r=".95" fill="#fff" stroke="none"/></svg></span></div><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="feed">
+            <div class="post reel"><div class="img"><div class="r-track"><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill"><span lang="nl">AI-aanbevolen post</span><span lang="en">AI-recommended post</span></em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#e5867a)"><em class="r-pill"><span lang="nl">AI-gegenereerde foto</span><span lang="en">AI-generated photo</span></em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#d9665b)"><em class="r-pill"><span lang="nl">Advertentie</span><span lang="en">Advertisement</span></em><b></b></i><i style="background:linear-gradient(160deg,#eb9a90,#d35f55)"><em class="r-pill"><span lang="nl">Aanbevolen reel</span><span lang="en">Suggested reel</span></em><b></b></i><i style="background:linear-gradient(160deg,#f4c0b4,#e27b6f)"><em class="r-pill"><span lang="nl">Onbekend account</span><span lang="en">Unknown account</span></em><b></b></i><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill"><span lang="nl">AI-aanbevolen post</span><span lang="en">AI-recommended post</span></em><b></b></i></div><span class="r-swipe"><svg viewBox="0 0 24 24"><path d="M12 20V5M6.5 10.5L12 5l5.5 5.5"/></svg></span><span class="r-more">∞</span></div></div>
+          </div>
+        </div>
+        <div class="screen calm">
+          <div class="s-head"><span></span><span class="tag">Filter <b>✓</b></span></div>
+          <div class="feed c-scroll" id="cScroll"><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Je vriendin</span><span lang="en">Your friend</span></em></div><div class="img vid" style="background:linear-gradient(160deg,#cfe3d6,#a9ccb6)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Je broer</span><span lang="en">Your brother</span></em></div><div class="img" style="background:linear-gradient(160deg,#dcebe0,#c0dccb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img vid tall" style="background:linear-gradient(160deg,#d3e6d9,#aed0bb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img vid" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b lang="nl">Je bent helemaal bij</b><b lang="en">You're all caught up</b><span lang="nl">Tijd voor iets anders.</span><span lang="en">Time for something else.</span></div>
+          </div>
+        </div>
+      </div></div></div>
+      <div class="d-col"><span class="d-lbl c"><span lang="nl">Met Lowtide</span><span lang="en">With Lowtide</span></span><div class="d-fit"><div class="phone is-calm" aria-hidden="true">
+        <img class="phone-logo" src="../icon.png" alt="" width="56" height="56">
+        <div class="screen loud">
+          <div class="s-head"><span></span><span class="thief" title=""><svg viewBox="0 0 24 24"><path d="M2.5 22c0-3.2 1.6-5.6 3.6-6.8C5.5 8.5 8 2.5 12 2.5s6.5 6 5.9 12.7c2 1.2 3.6 3.6 3.6 6.8z" fill="currentColor" stroke="none"/><ellipse cx="12" cy="11.6" rx="4.2" ry="5" fill="#fff5f3" stroke="none"/><rect x="7.4" y="9.6" width="9.2" height="3.4" rx="1.7" fill="currentColor" stroke="none"/><circle cx="10.2" cy="11.3" r=".95" fill="#fff" stroke="none"/><circle cx="13.8" cy="11.3" r=".95" fill="#fff" stroke="none"/></svg></span></div><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="feed">
+            <div class="post reel"><div class="img"><div class="r-track"><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill"><span lang="nl">AI-aanbevolen post</span><span lang="en">AI-recommended post</span></em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#e5867a)"><em class="r-pill"><span lang="nl">AI-gegenereerde foto</span><span lang="en">AI-generated photo</span></em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#d9665b)"><em class="r-pill"><span lang="nl">Advertentie</span><span lang="en">Advertisement</span></em><b></b></i><i style="background:linear-gradient(160deg,#eb9a90,#d35f55)"><em class="r-pill"><span lang="nl">Aanbevolen reel</span><span lang="en">Suggested reel</span></em><b></b></i><i style="background:linear-gradient(160deg,#f4c0b4,#e27b6f)"><em class="r-pill"><span lang="nl">Onbekend account</span><span lang="en">Unknown account</span></em><b></b></i><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill"><span lang="nl">AI-aanbevolen post</span><span lang="en">AI-recommended post</span></em><b></b></i></div><span class="r-swipe"><svg viewBox="0 0 24 24"><path d="M12 20V5M6.5 10.5L12 5l5.5 5.5"/></svg></span><span class="r-more">∞</span></div></div>
+          </div>
+        </div>
+        <div class="screen calm">
+          <div class="s-head"><span></span><span class="tag">Filter <b>✓</b></span></div>
+          <div class="feed c-scroll" id="duoScroll"><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Je vriendin</span><span lang="en">Your friend</span></em></div><div class="img vid" style="background:linear-gradient(160deg,#cfe3d6,#a9ccb6)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Je broer</span><span lang="en">Your brother</span></em></div><div class="img" style="background:linear-gradient(160deg,#dcebe0,#c0dccb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img vid tall" style="background:linear-gradient(160deg,#d3e6d9,#aed0bb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img vid" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b lang="nl">Je bent helemaal bij</b><b lang="en">You're all caught up</b><span lang="nl">Tijd voor iets anders.</span><span lang="en">Time for something else.</span></div>
+          </div>
+        </div>
+      </div></div></div>
+    </div>
+    <!-- max 12-17: impact lines under the phones, same as bedrijven (example numbers, max's own) -->
+    <div class="dimp"><div class="im-cols"><div class="im-col l"><ul><li class="bad"><span lang="nl">2 uur social media</span><span lang="en">2 hours of social media</span></li><li class="mid"><span lang="nl">20 vrienden gezien</span><span lang="en">20 friends seen</span></li></ul></div><div class="im-col c"><ul><li class="good"><span lang="nl">1 uur social media</span><span lang="en">1 hour of social media</span></li><li class="good"><span lang="nl">30 vrienden gezien</span><span lang="en">30 friends seen</span></li></ul></div></div></div>
+    </div>
+    <div class="phone-wrap" hidden style="display:none">
+      <div class="switch" role="group" aria-label="Instagram / Lowtide">
+        <button type="button" data-view="loud" aria-pressed="false" class="nudge"><span lang="nl">Zonder Lowtide</span><span lang="en">Without Lowtide</span></button>
+        <button type="button" data-view="calm" aria-pressed="true"><span lang="nl">Met Lowtide</span><span lang="en">With Lowtide</span></button>
+      </div>
+      <div class="phone is-calm" id="phone" aria-hidden="true">
+        <img class="phone-logo" src="../icon.png" alt="" width="56" height="56">
+        <div class="screen loud">
+          <div class="s-head"><span></span><span class="thief" title=""><svg viewBox="0 0 24 24"><path d="M2.5 22c0-3.2 1.6-5.6 3.6-6.8C5.5 8.5 8 2.5 12 2.5s6.5 6 5.9 12.7c2 1.2 3.6 3.6 3.6 6.8z" fill="currentColor" stroke="none"/><ellipse cx="12" cy="11.6" rx="4.2" ry="5" fill="#fff5f3" stroke="none"/><rect x="7.4" y="9.6" width="9.2" height="3.4" rx="1.7" fill="currentColor" stroke="none"/><circle cx="10.2" cy="11.3" r=".95" fill="#fff" stroke="none"/><circle cx="13.8" cy="11.3" r=".95" fill="#fff" stroke="none"/></svg></span></div><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="feed">
+            <div class="post reel"><div class="img"><div class="r-track"><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill"><span lang="nl">AI-aanbevolen post</span><span lang="en">AI-recommended post</span></em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#e5867a)"><em class="r-pill"><span lang="nl">AI-gegenereerde foto</span><span lang="en">AI-generated photo</span></em><b></b></i><i style="background:linear-gradient(160deg,#f6b9a6,#d9665b)"><em class="r-pill"><span lang="nl">Advertentie</span><span lang="en">Advertisement</span></em><b></b></i><i style="background:linear-gradient(160deg,#eb9a90,#d35f55)"><em class="r-pill"><span lang="nl">Aanbevolen reel</span><span lang="en">Suggested reel</span></em><b></b></i><i style="background:linear-gradient(160deg,#f4c0b4,#e27b6f)"><em class="r-pill"><span lang="nl">Onbekend account</span><span lang="en">Unknown account</span></em><b></b></i><i style="background:linear-gradient(160deg,#f2a59b,#e0746a)"><em class="r-pill"><span lang="nl">AI-aanbevolen post</span><span lang="en">AI-recommended post</span></em><b></b></i></div><span class="r-swipe"><svg viewBox="0 0 24 24"><path d="M12 20V5M6.5 10.5L12 5l5.5 5.5"/></svg></span><span class="r-more">∞</span></div></div>
+          </div>
+        </div>
+        <div class="screen calm">
+          <div class="s-head"><span></span><span class="tag">Filter <b>✓</b></span></div>
+          <div class="feed c-scroll" id="cScroll"><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Je vriendin</span><span lang="en">Your friend</span></em></div><div class="img vid" style="background:linear-gradient(160deg,#cfe3d6,#a9ccb6)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Je broer</span><span lang="en">Your brother</span></em></div><div class="img" style="background:linear-gradient(160deg,#dcebe0,#c0dccb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img vid tall" style="background:linear-gradient(160deg,#d3e6d9,#aed0bb)"></div></div><div class="post"><div class="p-top"><span class="av"></span><em class="f-pill"><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></em></div><div class="img vid" style="background:linear-gradient(160deg,#d9e9de,#b9d6c4)"></div></div><div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b lang="nl">Je bent helemaal bij</b><b lang="en">You're all caught up</b><span lang="nl">Tijd voor iets anders.</span><span lang="en">Time for something else.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <div class="cta"><a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app&referrer=utm_source%3Dsite%26utm_medium%3Dandroid-page" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Get it on Google Play</a></div>
-  <p class="note" style="text-align:center">Got an iPhone? Lowtide works differently there: you open your social apps inside the Lowtide app. <a href="https://testflight.apple.com/join/Edq4h1nu">Try the iPhone beta</a>.</p>
-</main>
-<footer><p>Not made by or affiliated with Instagram, YouTube, Facebook or Meta.</p><p><a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a></p></footer>
+  <div class="hero-nums" hidden>
+  <div class="k-q"><p><span lang="nl">Zoveel tijd zitten mensen gemiddeld op social media</span><span lang="en">The average time people spend on social media</span></p></div>
+  <div class="k-row">
+    <div><b lang="nl" data-k="h">2,5 uur</b><b lang="en" data-k="H">2.5 hours</b><span lang="nl">per dag</span><span lang="en">a day</span></div>
+    <i class="k-eq">=</i>
+    <div><b lang="nl" data-k="d">38 dagen</b><b lang="en" data-k="D">38 days</b><span lang="nl">per jaar</span><span lang="en">a year</span></div>
+    <i class="k-eq">=</i>
+    <div><b lang="nl" data-k="y">7 jaar</b><b lang="en" data-k="Y">7 years</b><span lang="nl">van je leven</span><span lang="en">of your life</span></div>
+  </div>
+  </div>
+</header>
+
+<section class="tabs-s" id="uitleg">
+  <div class="tabs-in">
+    <!-- iPhone/Android toggle hidden on homepage (max 12-18): Android how-it-works lives on /nl/android --><div class="tab-bar" hidden style="display:none" role="tablist" aria-label="Phone">
+      <button role="tab" data-p="ios" aria-controls="p-ios" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>iPhone</button>
+      <button role="tab" data-p="and" aria-controls="p-and" aria-selected="false" class="nudge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</button>
+    </div>
+    
+    <div class="tab-p ex" role="tabpanel" id="p-ios" hidden><svg class="ex-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2><span lang="nl">Hoe werkt het is simpel</span><span lang="en">How it works is simple</span></h2><p><span lang="nl"><b>Lowtide verzamelt geen gegevens, heeft geen database, heeft geen toegang tot apps.</b></span><span lang="en"><b>Lowtide collects no data, has no database, has no access to apps.</b></span></p><p><span lang="nl">Je opent in Lowtide Instagram.com en YouTube.com.</span><span lang="en">In Lowtide you open Instagram.com and YouTube.com.</span></p><p><span lang="nl">Je eigen mobiel filtert deze pagina’s.<br><b>Zo heb jij een schone &amp; veilige experience.</b></span><span lang="en">Your own phone filters these pages.<br><b>So you get a clean &amp; safe experience.</b></span></p>
+    </div>
+    <div class="tab-p ex" role="tabpanel" id="p-and" ><svg class="ex-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2><span lang="nl">Hoe werkt het is simpel</span><span lang="en">How it works is simple</span></h2><p><span lang="nl"><b>Lowtide verzamelt geen gegevens en heeft geen database. De app heeft zelfs geen toegang tot internet.</b></span><span lang="en"><b>Lowtide collects no data and has no database. The app doesn’t even have internet access.</b></span></p><p><span lang="nl">Hoe het werkt is simpel: je opent Instagram, YouTube en Facebook zoals altijd.<br>Je eigen mobiel stopt het eindeloze scrollen in Reels en Shorts.</span><span lang="en">It’s simple: you open Instagram, YouTube and Facebook as always.<br>Your own phone stops the endless scrolling in Reels and Shorts.</span></p><p><span lang="nl"><b>Zo heb jij een schone &amp; veilige experience.</b></span><span lang="en"><b>So you get a clean &amp; safe experience.</b></span></p>
+    </div>
+  </div>
+  <script>
+  (function(){var cur='ios';var bars=document.querySelectorAll('.tab-bar');function set(v){cur=v;document.querySelectorAll('.tab-bar button').forEach(function(o){var on=o.dataset.p===v;o.setAttribute('aria-selected',on);o.classList.remove('nudge');});document.getElementById('p-ios').hidden=v!=='ios';document.getElementById('p-and').hidden=v!=='and';}bars.forEach(function(x){x.addEventListener('click',function(){set(cur==='ios'?'and':'ios');});});})();
+  </script>
+</section>
+
+
+<section class="how">
+  <div class="wrap center">
+    <div class="pp">
+      <h2 hidden style="white-space: nowrap"><span lang="nl">Filter met een doel</span><span lang="en">Filter with purpose</span></h2>
+      <div class="grid g4 flts" hidden><div class="card flt"><div class="ftop"><div class="ic"><svg class="i1" viewBox="0 0 24 24" style="--d:0.00s"><defs><clipPath id="dsClip"><rect x="7" y="3.5" width="10" height="17" rx="1.6"/></clipPath></defs><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><g clip-path="url(#dsClip)"><g class="reels" stroke="none" fill="#2f7a55"><rect x="8.2" y="4.7" width="7.6" height="14.6" rx="1.2" opacity="0.6"/><path fill="#f7faf5" d="M10.9 10.4l2.8 1.6-2.8 1.6z"/><rect x="8.2" y="21.7" width="7.6" height="14.6" rx="1.2" opacity="0.3"/><path fill="#f7faf5" d="M10.9 27.4l2.8 1.6-2.8 1.6z"/><rect x="8.2" y="38.7" width="7.6" height="14.6" rx="1.2" opacity="0.8"/><path fill="#f7faf5" d="M10.9 44.4l2.8 1.6-2.8 1.6z"/><rect x="8.2" y="55.7" width="7.6" height="14.6" rx="1.2" opacity="0.42"/><path fill="#f7faf5" d="M10.9 61.4l2.8 1.6-2.8 1.6z"/><rect x="8.2" y="72.7" width="7.6" height="14.6" rx="1.2" opacity="0.6"/><path fill="#f7faf5" d="M10.9 78.4l2.8 1.6-2.8 1.6z"/></g></g><path class="gap" pathLength="1" d="M3 3.5l18 17"/><path class="sl" pathLength="1" d="M3 3.5l18 17"/></svg></div><div class="fh"><h3>Doomscroll Blocker</h3></div><button type="button" class="tg" role="switch" aria-checked="true" aria-label="Doomscroll Blocker"><i></i></button></div><p><span lang="nl">Feed stopt als je bij bent.</span><span lang="en">Feed stops when you're caught up.</span></p></div><div class="card flt"><div class="ftop"><div class="ic"><svg class="i1" viewBox="0 0 24 24" style="--d:0.36s"><path d="M4.5 17l3.5-10 3.5 10M5.8 13.5h4.4"/><path d="M16.5 7v10M14.8 7h3.4M14.8 17h3.4"/><path class="gap" pathLength="1" d="M3 3.5l18 17"/><path class="sl" pathLength="1" d="M3 3.5l18 17"/></svg></div><div class="fh"><h3>Algorithm Blocker</h3></div><button type="button" class="tg" role="switch" aria-checked="true" aria-label="Algorithm Blocker"><i></i></button></div><p><span lang="nl">Alleen mensen die je volgt. AI-posts en AI-profielen eruit.</span><span lang="en">Only people you follow. AI-made posts and profiles out.</span></p></div><div class="card flt"><div class="ftop"><div class="ic"><svg class="i1" viewBox="0 0 24 24" style="--d:0.54s"><path d="M10.5 13.5a4.2 4.2 0 0 0 6.3.4l2.6-2.6a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M13.5 10.5a4.2 4.2 0 0 0-6.3-.4l-2.6 2.6a4.2 4.2 0 0 0 6 6l1.4-1.4"/><path class="gap" pathLength="1" d="M3 3.5l18 17"/><path class="sl" pathLength="1" d="M3 3.5l18 17"/></svg></div><div class="fh"><h3>Scamlink Blocker</h3></div><button type="button" class="tg" role="switch" aria-checked="true" aria-label="Scamlink Blocker"><i></i></button></div><p><span lang="nl">Nep-winacties en phishinglinks eruit.</span><span lang="en">Fake giveaways and phishing links out.</span></p></div></div>
+    <div class="card wb" id="words" hidden>
+      <div class="ftop"><div class="ic"><svg class="i1" viewBox="0 0 24 24" style="--d:1.26s"><path d="M4 6.5h16M4 12h12M4 17.5h8"/><path class="gap" pathLength="1" d="M3 3.5l18 17"/><path class="sl" pathLength="1" d="M3 3.5l18 17"/></svg></div><div class="fh"><h3>Word Blocker</h3></div></div>
+      <form class="wform" id="wform" autocomplete="off"><input id="w" maxlength="24" placeholder="Type any word, e.g. Crypto" data-nl-placeholder="Typ een woord, bijv. Crypto" aria-label="Type a word to block"><button type="submit"><span lang="nl">Blokkeer</span><span lang="en">Block</span></button></form>
+      <div class="wres" id="wres" hidden>
+        <div class="mp"><i class="av"></i><div><b><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></b><span><span lang="nl">Zondag met de kids naar het strand.</span><span lang="en">Sunday at the beach with the kids.</span></span></div></div>
+        <div class="mp gone"><i class="av"></i><div><b><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></b><span><span lang="nl">Een post over</span><span lang="en">A post about</span> “<em id="ww1"></em>”</span></div><strong class="rm"><span lang="nl">Verwijderd</span><span lang="en">Removed</span></strong></div>
+        <div class="mp"><i class="av"></i><div><b><span lang="nl">Iemand die je volgt</span><span lang="en">Someone you follow</span></b><span><span lang="nl">Vanavond uit eten met vrienden.</span><span lang="en">Dinner with friends tonight.</span></span></div></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" hidden>
+  <!-- Waarom/Hoe/Wat: verborgen op verzoek van max (11-11), tekst bewaard -->
+  <div class="wrap why-grid bz" hidden style="display:none">
+    <div><p class="eyebrow"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span lang="nl">Waarom we dit doen</span><span lang="en">Why we do this</span></p><p class="w-txt"><span lang="nl">Social media steelt elke dag uren van je leven.</span><span lang="en">Social media steals hours of your life every day.</span></p></div>
+    <div><p class="eyebrow"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span lang="nl">Hoe we dit oplossen</span><span lang="en">How we solve it</span></p><p class="w-txt"><span lang="nl">Met een privé-filter op je eigen telefoon.</span><span lang="en">With a private filter on your own phone.</span></p></div>
+    <div class="full"><p class="eyebrow"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span lang="nl">Wat het doet</span><span lang="en">What it does</span></p><p class="w-txt"><span lang="nl">Het filtert weg doomscrolling, aanbevolen content en AI-posts. Het algoritme wint altijd. Ik schakel dat algoritme helemaal uit.<br><br>Kies bewuster wie &amp; wat je ziet</span><span lang="en">It filters out doomscrolling, recommended content and AI posts. The algorithm always wins. I switch that algorithm off completely.<br><br>You choose more consciously who &amp; what you see</span></p></div>
+  </div>
+</section>
+
+
+<section class="soc">
+  <div class="wrap" hidden>
+    <h2><span lang="nl">Het grotere plaatje</span><span lang="en">The bigger picture</span></h2>
+    <ul class="soc-list" lang="nl"><li><b class="so-n">2,5<small> uur/dag</small></b><a class="st-t" href="https://www.frankwatching.com/archive/2026/01/23/social-media-onderzoek-2026/" target="_blank" rel="noopener">gem. social media schermtijd</a><div class="st-pop" hidden><b class="sp-h">2,5 uur per dag</b><p>Jongeren van 15 tot 19 jaar zitten gemiddeld 2 uur en 40 minuten per dag op social media (160 minuten). Over alle Nederlanders van 15 jaar en ouder is het gemiddelde ongeveer 2 uur. De 2,5 uur hier is het cijfer voor jongeren, naar beneden afgerond. Zelf opgegeven in een online vragenlijst onder 6.685 Nederlanders, 2026.</p><span class="sp-l"><a href="https://www.newcom.nl/publicaties/nationale-social-media-onderzoek-basis-2026/" target="_blank" rel="noopener">Newcom, Nationale Social Media Onderzoek 2026 ↗</a><a href="https://www.frankwatching.com/archive/2026/01/23/social-media-onderzoek-2026/" target="_blank" rel="noopener">Samenvatting op Frankwatching ↗</a></span></div></li><li><b class="so-n">50%<small> van de content</small></b><a class="st-t" href="https://s21.q4cdn.com/399680738/files/doc_financials/2024/q1/META-Q1-2024-Earnings-Call-Transcript.pdf" target="_blank" rel="noopener">is voorgesteld door AI</a><div class="st-pop" hidden><b class="sp-h">Meer dan 50% voorgesteld door AI</b><p><b>Het is meer dan 50%.</b> Mark Zuckerberg (Meta) zei op 24 april 2024: “voor het eerst ooit wordt meer dan 50% van de content die mensen op Instagram zien door AI aanbevolen.” Dit geldt wereldwijd voor Instagram, niet voor alle social media. Voor de Facebook-feed noemde hij ongeveer 30%.</p><span class="sp-l"><a href="https://s21.q4cdn.com/399680738/files/doc_financials/2024/q1/META-Q1-2024-Earnings-Call-Transcript.pdf" target="_blank" rel="noopener">Meta, Q1 2024 earnings call (transcript, PDF) ↗</a></span></div></li><li><b class="so-n">50%<small> van de oplichting</small></b><a class="st-t" href="https://psr.org.uk/news-and-updates/latest-news/news/new-report-from-psr-shows-how-fraudsters-exploit-major-platforms-to-scam-consumers" target="_blank" rel="noopener">liep via Facebook, Instagram of WhatsApp</a><div class="st-pop" hidden><b class="sp-h">54% via apps van Meta</b><p>De Britse toezichthouder PSR keek naar betaalfraude in 2023 (APP-fraude: je maakt zelf geld over naar een oplichter). Bij 54% van de zaken (119.338) was een app van Meta betrokken: Facebook, Instagram of WhatsApp. Rapport van december 2024.</p><span class="sp-l"><a href="https://psr.org.uk/news-and-updates/latest-news/news/new-report-from-psr-shows-how-fraudsters-exploit-major-platforms-to-scam-consumers" target="_blank" rel="noopener">Payment Systems Regulator (Engels) ↗</a></span></div></li></ul>
+    <ul class="soc-list" lang="en"><li><b class="so-n">2.5<small> hours/day</small></b><a class="st-t" href="https://www.frankwatching.com/archive/2026/01/23/social-media-onderzoek-2026/" target="_blank" rel="noopener">avg. social media screentime</a><div class="st-pop" hidden><b class="sp-h">2.5 hours a day</b><p>Dutch young people aged 15 to 19 spend on average 2 hours 40 minutes a day on social media (160 minutes). Across all Dutch people aged 15 and over, the average is about 2 hours. The 2.5 hours here is the figure for young people, rounded down. Self-reported in an online survey of 6,685 Dutch people, 2026.</p><span class="sp-l"><a href="https://www.newcom.nl/publicaties/nationale-social-media-onderzoek-basis-2026/" target="_blank" rel="noopener">Newcom, Dutch National Social Media Research 2026 ↗</a><a href="https://www.frankwatching.com/archive/2026/01/23/social-media-onderzoek-2026/" target="_blank" rel="noopener">Summary on Frankwatching (Dutch) ↗</a></span></div></li><li><b class="so-n">50%<small> of content</small></b><a class="st-t" href="https://s21.q4cdn.com/399680738/files/doc_financials/2024/q1/META-Q1-2024-Earnings-Call-Transcript.pdf" target="_blank" rel="noopener">is suggested by AI</a><div class="st-pop" hidden><b class="sp-h">More than 50% suggested by AI</b><p><b>It is more than 50%.</b> Mark Zuckerberg (Meta) said on 24 April 2024: “for the first time ever, more than 50% of the content people see on Instagram is now AI recommended.” This is a worldwide figure for Instagram, not for all social media. For the Facebook feed he said about 30%.</p><span class="sp-l"><a href="https://s21.q4cdn.com/399680738/files/doc_financials/2024/q1/META-Q1-2024-Earnings-Call-Transcript.pdf" target="_blank" rel="noopener">Meta, Q1 2024 earnings call (transcript, PDF) ↗</a></span></div></li><li><b class="so-n">50%<small> of scams</small></b><a class="st-t" href="https://psr.org.uk/news-and-updates/latest-news/news/new-report-from-psr-shows-how-fraudsters-exploit-major-platforms-to-scam-consumers" target="_blank" rel="noopener">involved Facebook, Instagram or WhatsApp</a><div class="st-pop" hidden><b class="sp-h">54% via Meta apps</b><p>The UK Payment Systems Regulator looked at payment scams in 2023 (APP fraud: you send money to a scammer yourself). In 54% of cases (119,338), a Meta app was involved: Facebook, Instagram or WhatsApp. Report from December 2024.</p><span class="sp-l"><a href="https://psr.org.uk/news-and-updates/latest-news/news/new-report-from-psr-shows-how-fraudsters-exploit-major-platforms-to-scam-consumers" target="_blank" rel="noopener">Payment Systems Regulator ↗</a></span></div></li></ul>
+  </div>
+  <div class="end-q"><h2><span lang="nl">Wat is jouw tijd waard?</span><span lang="en">What is your time worth?</span></h2><p><b><span lang="nl">2,5 uur per dag = 38 dagen per jaar</span><span lang="en">2.5 hours a day = 38 days a year</span></b></p></div>
+  <div class="cta-row quote-cta"><!-- TestFlight button (restore): <a class="btn" href="https://testflight.apple.com/join/Edq4h1nu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span lang="nl">Probeer het Lowtide privé-filter</span><span lang="en">Try the Lowtide private filter</span></a> --><div class="stores"><a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dandroid-page" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</a><a class="st-btn st-sec" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>iPhone <small>beta</small></a></div></div>
+  <div class="rh-q"><p class="rh-1">Lowtide | Robin Hood for time</p></div>
+</section>
+
+<footer>
+  <p>Lowtide · <span lang="nl">Scroll minder. Zie meer.</span><span lang="en">Scroll less. See more.</span></p>
+  <p lang="nl">Lowtide is een onafhankelijke app. Niet gemaakt door of verbonden aan Instagram of Meta.</p>
+  <p lang="en">Lowtide is an independent app. It is not made by or affiliated with Instagram or Meta.</p>
+  <p>Himbelton · <span lang="nl">Nederland · KvK 78374316 · btw NL003329279B56</span><span lang="en">the Netherlands · Chamber of Commerce (KvK) 78374316 · VAT NL003329279B56</span> · <a href="https://himbelton.nl">himbelton.nl</a></p>
+  <p><a href="../bedrijven.html" lang="nl">Voor bedrijven</a><a href="../companies.html" lang="en">For companies</a> · <a href="../filter.html"><span lang="nl">Het filter</span><span lang="en">The filter</span></a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html"><span lang="nl">Voorwaarden</span><span lang="en">Terms</span></a> · <a href="../support.html">Support</a></p>
+</footer>
+
+<script>
+  // Language: lowtide.eu/ is English, lowtide.eu/nl/ is Dutch (built from this file at deploy, see tools/build-nl.py).
+  (function () {
+    const lang = document.documentElement.dataset.lang === 'nl' ? 'nl' : 'en';
+    document.querySelectorAll('.langs a').forEach(a => a.setAttribute('aria-current', String(a.dataset.l === lang)));
+    if (lang === 'nl') document.querySelectorAll('[data-nl-placeholder]').forEach(el => { el.placeholder = el.dataset.nlPlaceholder; });
+  })();
+
+
+  // Side by side phones: scale to fit the column, and set the Lowtide feed's scroll distance.
+  (function () {
+    const duo = document.getElementById('duo'), feed = document.getElementById('duoScroll');
+    if (!duo || !feed) return;
+    function fit() {
+      const w = duo.parentElement.clientWidth || duo.clientWidth;
+      const gap = innerWidth <= 520 ? 12 : 22;
+      let z = Math.min(.8, (w - gap - 8) / 600);
+      if (innerWidth > 900) z = Math.min(z, (Math.max(520, innerHeight * .8) - 250) / 600);
+      duo.style.setProperty('--z', Math.max(.4, z).toFixed(3));
+      duo.parentElement.style.setProperty('--z', Math.max(.4, z).toFixed(3));
+      const screen = feed.parentElement;
+      feed.style.setProperty('--dist', Math.max(0, feed.offsetTop + feed.scrollHeight - screen.clientHeight + 8) + 'px');
+    }
+    fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+  })();
+
+  // Phone: starts on Lowtide (max 11-12); the visitor taps the switch to see Instagram without it.
+  (function () {
+    const phone = document.getElementById('phone');
+    const btns = document.querySelectorAll('.switch button');
+    const feed = document.getElementById('cScroll');
+    function show(v) {
+      // Scroll distance: from the top of the feed down to "Je bent helemaal bij" at the bottom of the screen.
+      const screen = feed.parentElement;
+      feed.style.setProperty('--dist', Math.max(0, feed.offsetTop + feed.scrollHeight - screen.clientHeight + 8) + 'px');
+      phone.classList.remove('is-calm'); void feed.offsetWidth;
+      phone.classList.toggle('is-calm', v === 'calm');
+      btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+    }
+    btns.forEach(b => b.addEventListener('click', () => { document.querySelector('.nudge')?.classList.remove('nudge'); show(b.dataset.view); }));
+    show('calm');
+  })();
+
+  // Gently drifting sea, same three layers as the app's Tide.water, plus thin white wave lines.
+  (function () {
+    const canvas = document.getElementById('sea');
+    const ctx = canvas.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const layers = [
+      { level: 0.30, amp: 5, len: 46, speed: 0.55, phase: 0.0, alpha: 0.08 },
+      { level: 0.52, amp: 4, len: 38, speed: -0.45, phase: 1.7, alpha: 0.10 },
+      { level: 0.74, amp: 3, len: 30, speed: 0.38, phase: 3.1, alpha: 0.12 },
+    ];
+    let w, h, unit, dpr;
+    function size() {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      unit = Math.max(Math.min(w, 700) / 300, 1);
+    }
+    function y(l, x, t) {
+      const u = x / unit;
+      return l.level * h
+        + Math.sin(u / l.len + t * l.speed + l.phase) * l.amp * unit
+        + Math.sin(u / (l.len * 0.47) + t * l.speed * 0.6 + l.phase * 2) * l.amp * 0.35 * unit;
+    }
+    function draw(ms) {
+      const t = ms / 1000;
+      ctx.clearRect(0, 0, w, h);
+      for (const l of layers) {
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w + 6; x += 6) ctx.lineTo(x, y(l, x, t));
+        ctx.lineTo(w, h); ctx.closePath();
+        ctx.fillStyle = `rgba(255,255,255,${l.alpha})`;
+        ctx.fill();
+      }
+      if (!still) requestAnimationFrame(draw);
+    }
+    size();
+    addEventListener('resize', () => { size(); if (still) draw(0); });
+    still ? draw(0) : requestAnimationFrame(draw);
+  })();
+</script>
+<script>
+  // Word Blocker demo: works for any word, the middle example post carries it and shows as removed.
+  (function () {
+    const input = document.getElementById('w'), res = document.getElementById('wres');
+    function show() {
+      const w = input.value.trim();
+      if (!w) { res.hidden = true; return; }
+      document.getElementById('ww1').textContent = w;
+      if (res.hidden) { res.hidden = false; }
+    }
+    input.addEventListener('input', show);
+    document.getElementById('wform').addEventListener('submit', e => { e.preventDefault(); show(); input.blur(); });
+  })();
+  // Filter switches: just a demo of how they turn on and off.
+  document.querySelectorAll('.pp .tg').forEach(t => t.addEventListener('click', () => {
+    const on = t.getAttribute('aria-checked') !== 'true';
+    t.setAttribute('aria-checked', String(on));
+    t.closest('.flt').classList.toggle('off', !on);
+  }));
+</script>
+<div id="fact-pop" role="dialog" aria-modal="true"><div class="card"><button type="button" class="x" aria-label="Close">×</button><div class="in"></div></div></div>
+<script>
+  (() => {
+    const box = document.getElementById('fact-pop'), inner = box.querySelector('.in');
+    document.querySelectorAll('.stats a.st-t, .side-fact a.st-t, .soc-list a.st-t').forEach(a => a.addEventListener('click', e => {
+      const p = a.parentElement.querySelector('.st-pop'); if (!p) return;
+      e.preventDefault(); inner.innerHTML = p.innerHTML; box.classList.add('open'); box.querySelector('.x').focus();
+    }));
+    const close = () => box.classList.remove('open');
+    box.addEventListener('click', e => { if (e.target === box || e.target.closest('.x')) close(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  })();
+</script>
 </body>
 </html>

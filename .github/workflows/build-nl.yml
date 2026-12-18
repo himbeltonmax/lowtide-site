@@ -3,7 +3,7 @@ name: Build Dutch homepage
 on:
   push:
     branches: [main]
-    paths: [index.html, tools/build-nl.py]
+    paths: [index.html, tools/build-nl.py, tools/build-android.py]
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,11 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/build-nl.py .
+      - run: python3 tools/build-nl.py . && python3 tools/build-android.py .
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add nl/index.html
+          git add nl/index.html nl/android.html en/android.html
           git diff --cached --quiet && exit 0
           git commit -m "Rebuild nl/index.html from index.html"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
