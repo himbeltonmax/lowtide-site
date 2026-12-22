@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Lowtide partner</title>
+<meta name="theme-color" content="#7aba94">
+<link rel="icon" href="/icon.png">
+<style>
+  :root { --top:#7aba94; --bottom:#45806b; --foam:#f7faf5; --soft:rgba(247,250,245,.8); --edge:rgba(247,250,245,.22); --ink:#24443a;
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:var(--sans); color:var(--foam); background:linear-gradient(var(--top), var(--bottom) 70%); min-height:100vh; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:28px 18px 64px; }
+  .name { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; text-decoration:none; color:inherit; }
+  .name img { width:30px; height:30px; border-radius:8px; }
+  h1 { font-family:var(--serif); font-size:clamp(36px,7vw,58px); line-height:1.05; margin:36px 0 12px; }
+  .sub { font-size:clamp(17px,2.2vw,20px); color:var(--soft); max-width:32em; }
+  .video { margin:28px 0 0; aspect-ratio:9/16; max-height:78vh; width:100%; max-width:440px; border-radius:20px; overflow:hidden; background:rgba(20,50,40,.25); border:1px solid var(--edge); display:flex; align-items:center; justify-content:center; text-align:center; }
+  .video iframe, .video video { width:100%; height:100%; border:0; display:block; }
+  .video p { padding:24px; color:var(--soft); }
+  .btn { margin-top:28px; display:inline-flex; align-items:center; gap:10px; height:58px; padding:0 26px 0 14px; border-radius:16px; background:var(--foam); color:var(--ink); font-weight:700; font-size:17px; text-decoration:none; }
+  .btn img { width:30px; height:30px; border-radius:8px; }
+  .steps { list-style:none; margin-top:30px; border-top:1px solid var(--edge); padding-top:18px; display:grid; gap:10px; font-size:17px; }
+  .steps b { display:inline-block; min-width:26px; }
+  footer { margin-top:48px; font-size:14px; color:var(--soft); }
+</style>
+<script src="/s.js" defer></script>
+</head>
+<body>
+<main>
+  <a class="name" href="/"><img src="/icon.png" alt="">Lowtide</a>
+  <h1>Welkom, partner.</h1>
+  <p class="sub">Bekijk de video van 1 minuut. Daarin hoort u uw partnercode.</p>
+
+  <div class="video" id="video"><p>De video komt hier binnenkort.</p></div>
+
+  <ol class="steps">
+    <li><b>1.</b> Bekijk de video en onthoud de code.</li>
+    <li><b>2.</b> Vul de code in bij uw bestelling.</li>
+    <li><b>3.</b> Uw team krijgt Lowtide.</li>
+  </ol>
+
+  <a class="btn" href="/bedrijven#bestellen"><img src="/icon.png" alt=""><span>Bestel met uw partnercode</span></a>
+
+  <footer>Lowtide | Robin Hood for Time</footer>
+</main>
+<script>
+  // Partner video (max 12-22: he records it himself; in it he says the code). Fill in ONE of these when it exists:
+  // a YouTube link (https://youtube.com/shorts/… or watch?v=…) or a video file in the site repo (e.g. "/partner.mp4").
+  const VIDEO = "";
+  (() => {
+    const v = document.getElementById("video");
+    const yt = VIDEO.match(/(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/);
+    if (yt) v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Lowtide partnervideo"></iframe>`;
+    else if (VIDEO) v.innerHTML = `<video src="${VIDEO}" controls playsinline preload="metadata"></video>`;
+  })();
+  // Who is watching: lowtide.eu/partner/<bedrijf> lands here as /partner?<bedrijf> (via 404.html). Each visit counts
+  // in the QR dashboard lowtide.eu/qr as "partner-<bedrijf>" (made automatically on the first visit).
+  (() => {
+    const q = location.search.slice(1).split("&")[0];
+    const n = decodeURIComponent(q.includes("=") ? "" : q).toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
+    if (n) history.replaceState(null, "", "/partner/" + n);
+    const ua = navigator.userAgent, os = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) ? "ios" : "other";
+    if (/^(localhost|127\.)/.test(location.hostname)) return;
+    fetch("https://ldhlguogzvajrakgsqga.supabase.co/rest/v1/rpc/partner_hit", { method: "POST", keepalive: true,
+      headers: { apikey: "sb_publishable_IRhRSxIL23BigSGPsKMJ1Q_Lpb7UILi", "Content-Type": "application/json" },
+      body: JSON.stringify({ n, os }) }).catch(() => {});
+  })();
+</script>
+</body>
+</html>

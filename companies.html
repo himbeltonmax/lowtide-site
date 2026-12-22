@@ -919,6 +919,9 @@
 
         <label for="email">Email</label>
         <input id="email" type="email" autocomplete="email" placeholder="name@company.com">
+        <label for="code">Discount code (optional)</label>
+        <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="E.g. from the partner video" maxlength="24">
+        <p class="hint" id="codeHint" hidden></p>
 
       </div>
 
@@ -1058,6 +1061,31 @@
   { const t = new Date(), m = new Date(), d = new Date(); m.setDate(m.getDate() + 21); d.setDate(d.getDate() + 7);
     $("start").min = iso(t); $("start").max = iso(m); $("start").value = iso(t); }
 
+  // Partner codes (max 12-22: code told in the partner video on lowtide.eu/partner). Same list in Supabase company-pay.
+  // PARTNER27 = 50 accounts + 50 Android accounts for €100 excl. btw, until 31 Jan 2027.
+  const CODES = { PARTNER27: { net: 100, seats: 50, android: 50, until: "2027-01-31" } };
+  const codeNow = () => { const c = $("code").value.trim().toUpperCase(), p = CODES[c];
+    return p && new Date() <= new Date(p.until + "T23:59:59") ? c : ""; };
+  { const c = new URLSearchParams(location.search).get("code"); if (c) $("code").value = c.toUpperCase(); }
+  function renderCode() {
+    const raw = $("code").value.trim(), c = codeNow(), p = CODES[c];
+    document.querySelectorAll(".plans, .seats, label[for=seats], #tierHint").forEach((x) => (x.hidden = !!c, x.style.display = c ? "none" : ""));
+    $("codeHint").hidden = !raw; $("codeHint").textContent = !raw ? "" : c ? "✓ Partner code active" : "I don't know this code.";
+    $("codeHint").classList.toggle("err", !!raw && !c);
+    if (!c) return false;
+    const vat = Math.round(p.net * VAT * 100) / 100;
+    $("sumLabel").textContent = "Partner package";
+    $("big").innerHTML = `${eur(p.net)} <small>excl. VAT</small>`;
+    $("lineLabel").textContent = "50 accounts + 50 Android accounts";
+    $("lineAmount").textContent = eur(p.net);
+    $("vat").textContent = eur(vat);
+    $("incl").textContent = eur(p.net + vat);
+    $("agenda").innerHTML = "<b>50 accounts + 50 Android accounts</b>, active right away until 31 January 2027. One-off, ends by itself.";
+    $("seatHint").hidden = true;
+    const yearH = (p.seats + p.android) * HOURS_PER_DAY * 365;
+    $("impactBig").innerHTML = $("impactBig").innerHTML.replace(/<b>[^<]*<\/b>/, `<b>${Math.round(yearH).toLocaleString("en-GB")} hours</b>`);
+    return true;
+  }
   function render() {
     const n = Math.max(seats(), MIN);
     // Monthly plan: one month per invoice. Yearly plan (companies): the whole year on one invoice, paid at once.
@@ -1088,6 +1116,7 @@
     $("seatHint").hidden = !low;
     $("seatHint").classList.toggle("err", low);
     agenda(n, excl + vat, months);
+    renderCode();
   }
 
   // What happens when, with real dates (max, 2026-11-11): start date all accounts + invoice, 14 days to pay, next invoice.
@@ -1112,6 +1141,7 @@
   $("minus").onclick = () => { $("seats").value = Math.max(MIN, seats() - 1); render(); };
   $("plus").onclick = () => { $("seats").value = Math.max(MIN, seats() + 1); render(); };
   $("seats").addEventListener("input", render);
+  $("code").addEventListener("input", render);
   $("start").addEventListener("input", render);
   $("seats").addEventListener("blur", () => { if (seats() < MIN) { $("seats").value = MIN; render(); } });
 
@@ -1132,6 +1162,7 @@
     if (!company) return fail("Enter the company name.");
     if (!person) return fail("Enter your name.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Enter a valid contact email.");
+    if ($("code").value.trim() && !codeNow()) return fail("I don't know this code.");
     // Website fills in the amount (max 12-17): our checkout function computes it and returns Mollie Checkout.
     // Empty PAY_API = order mail (+ open Mollie link box) below.
     if (PAY_API) {
@@ -1141,7 +1172,7 @@
       if (tab) tab.document.write('<title>Mollie</title><p style="font:16px system-ui;padding:40px;color:#333">Opening Mollie…</p>');
       try {
         const r = await fetch(PAY_API, { method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify({ plan, seats: Math.max(seats(), MIN), company, name: person, email, invoice, lang: "en" }) });
+          body: JSON.stringify({ plan, seats: Math.max(seats(), MIN), code: codeNow(), company, name: person, email, invoice, lang: "en" }) });
         const d = await r.json();
         if (d.url) { if (tab) tab.location.href = d.url; else location.href = d.url; btn.disabled = false; return; }
       } catch {}
