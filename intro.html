@@ -240,6 +240,8 @@
 
   var qs = document.querySelectorAll('.q'), timers = [], ended = false;
   function rate(r) { anims.forEach(function (a) { a.playbackRate = r; }); }
+  // first question 3 s, every next one 4 s
+  function qStart(k) { return k === 0 ? 600 : 600 + 3000 + (k - 1) * 4000; }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
 
   function run() {
@@ -250,7 +252,7 @@
     anims.forEach(function (a) { a.play(); });
     // feed starts slow and speeds up smoothly to extremely fast at the last question
     rate(0.2);
-    var t0 = performance.now(), span = 600 + (qs.length - 1) * 3000;
+    var t0 = performance.now(), span = qStart(qs.length - 1);
     (function ramp(now) {
       if (ended) return;
       var p = Math.min(1, (now - t0) / span);
@@ -259,7 +261,8 @@
     })(t0);
     qs.forEach(function (q) { q.classList.remove('on'); void q.offsetWidth; });
     qs.forEach(function (q, k) {
-      later(function () { q.classList.add('on'); if (q.classList.contains('last')) document.getElementById('skip').classList.add('call'); }, 600 + k * 3000);
+      later(function () { q.classList.add('on'); if (q.classList.contains('last')) document.getElementById('skip').classList.add('call'); }, qStart(k));
+      if (k > 0) q.style.animationDuration = '4s';
     });
   }
 
