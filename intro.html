@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lowtide · Wat als je feed een einde had?</title>
+<title>Lowtide · Wat als social media weer een einde had?</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0c1411">
 <link rel="icon" href="icon.png">
@@ -70,10 +70,10 @@
     opacity: 0; transition: opacity .6s ease, transform .2s ease; }
   #skip.show { opacity: 1; }
   #skip.call { animation: pulse 1.6s ease-in-out infinite; }
-  #skip .dot { width: 40px; height: 24px; border-radius: 12px; background: #34c759; position: relative; flex: none; transition: background .3s ease; }
-  #skip .dot::after { content: ""; position: absolute; left: 19px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .3s ease; }
-  /* tapped: the algorithm switch goes off */
-  #skip.on .dot { background: #c9d6cf; } #skip.on .dot::after { left: 3px; }
+  #skip .dot { width: 40px; height: 24px; border-radius: 12px; background: #c9d6cf; position: relative; flex: none; transition: background .3s ease; }
+  #skip .dot::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .3s ease; }
+  /* switch starts inactive; tapping makes it active ("algoritme uit") */
+  #skip.on .dot { background: #34c759; } #skip.on .dot::after { left: 19px; }
   @keyframes pulse { 0%,100% { box-shadow: 0 10px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(247,250,245,.55); } 50% { box-shadow: 0 10px 34px rgba(0,0,0,.45), 0 0 0 14px rgba(247,250,245,0); } }
 
   /* ---------- Calm end screen ---------- */
@@ -147,7 +147,7 @@
 <div id="shade" aria-hidden="true"></div>
 
 <div id="qs" aria-live="polite">
-  <p class="q">Wat als je feed een einde had?</p>
+  <p class="q">Wat als social media weer een einde had?</p>
   <p class="q">Wat als je klaar was in tien minuten?</p>
   <p class="q">Wat als je alleen vrienden zag?</p>
   <p class="q">Wat als je kon kiezen wat je ziet?</p>
@@ -228,10 +228,18 @@
     document.getElementById('shade').style.opacity = 1;
     var sk = document.getElementById('skip'); sk.style.opacity = ''; sk.className = ''; later(function () { sk.classList.add('show'); }, 1200);
     anims.forEach(function (a) { a.play(); });
-    rate(1);
+    // feed starts slow and speeds up smoothly to extremely fast at the last question
+    rate(0.2);
+    var t0 = performance.now(), span = 600 + (qs.length - 1) * 3000;
+    (function ramp(now) {
+      if (ended) return;
+      var p = Math.min(1, (now - t0) / span);
+      rate(0.2 * Math.pow(40, p));
+      if (p < 1) requestAnimationFrame(ramp);
+    })(t0);
     qs.forEach(function (q) { q.classList.remove('on'); void q.offsetWidth; });
     qs.forEach(function (q, k) {
-      later(function () { q.classList.add('on'); rate(1 + k * 0.18); if (q.classList.contains('last')) document.getElementById('skip').classList.add('call'); }, 600 + k * 3000);
+      later(function () { q.classList.add('on'); if (q.classList.contains('last')) document.getElementById('skip').classList.add('call'); }, 600 + k * 3000);
     });
   }
 
