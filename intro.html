@@ -63,10 +63,17 @@
     14% { opacity: 1; transform: none; }
     100% { opacity: 1; transform: none; }
   }
-  #skip { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 6;
-    font: 600 14px var(--sans); color: rgba(247,250,245,.75); background: rgba(12,20,17,.55); border: 1px solid rgba(247,250,245,.25);
-    border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: opacity .6s ease; }
-  #skip:hover { color: #fff; }
+  #skip { position: fixed; left: 50%; bottom: max(34px, calc(env(safe-area-inset-bottom) + 20px)); z-index: 6; transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+    font: 700 19px var(--sans); color: #2f5f4f; background: #f7faf5; border: 0;
+    border-radius: 999px; padding: 17px 30px 17px 22px; cursor: pointer; box-shadow: 0 10px 34px rgba(0,0,0,.45);
+    opacity: 0; transition: opacity .6s ease, transform .2s ease; }
+  #skip.show { opacity: 1; }
+  #skip.call { animation: pulse 1.6s ease-in-out infinite; }
+  #skip .dot { width: 34px; height: 20px; border-radius: 10px; background: #c9d6cf; position: relative; flex: none; }
+  #skip .dot::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .3s ease; }
+  #skip.on .dot { background: #61a680; } #skip.on .dot::after { left: 17px; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 10px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(247,250,245,.55); } 50% { box-shadow: 0 10px 34px rgba(0,0,0,.45), 0 0 0 14px rgba(247,250,245,0); } }
 
   /* ---------- Calm end screen ---------- */
   #calm { position: fixed; inset: 0; z-index: 4; overflow-y: auto; -webkit-overflow-scrolling: touch;
@@ -139,12 +146,13 @@
 <div id="shade" aria-hidden="true"></div>
 
 <div id="qs" aria-live="polite">
-  <p class="q">Wat is je schermtijd?</p>
-  <p class="q">Bepaal jij wat je ziet?</p>
-  <p class="q">Of bepaalt het algoritme?</p>
+  <p class="q">Algoritmes worden elke dag beter.</p>
+  <p class="q">Om jou vast te houden.</p>
+  <p class="q">Zie jij je vrienden nog?</p>
+  <p class="q">Wie kiest wat jij ziet?</p>
   <p class="q last">Wil je het uitzetten?</p>
 </div>
-<button id="skip" type="button">Overslaan</button>
+<button id="skip" type="button"><span class="dot"></span>Zet Lowtide aan</button>
 
 <main id="calm">
   <div class="wrap">
@@ -216,14 +224,13 @@
     ended = false; body.classList.remove('done');
     document.getElementById('noise').style.opacity = 1;
     document.getElementById('shade').style.opacity = 1;
-    document.getElementById('skip').style.opacity = 1;
+    var sk = document.getElementById('skip'); sk.style.opacity = ''; sk.className = ''; later(function () { sk.classList.add('show'); }, 1200);
     anims.forEach(function (a) { a.play(); });
     rate(1);
     qs.forEach(function (q) { q.classList.remove('on'); void q.offsetWidth; });
     qs.forEach(function (q, k) {
-      later(function () { q.classList.add('on'); rate(1 + k * 0.35); }, 600 + k * 3000);
+      later(function () { q.classList.add('on'); rate(1 + k * 0.3); if (q.classList.contains('last')) document.getElementById('skip').classList.add('call'); }, 600 + k * 3000);
     });
-    later(slowStop, 600 + 3 * 3000 + 1600);
   }
 
   // Slow the feed down to a full stop, then let the calm app come up.
@@ -254,7 +261,7 @@
     qs.forEach(function (q) { q.classList.remove('on'); });
     body.classList.add('done');
   }
-  document.getElementById('skip').addEventListener('click', skip);
+  document.getElementById('skip').addEventListener('click', function () { this.classList.add('on'); this.classList.remove('call'); timers.forEach(clearTimeout); timers = []; later(slowStop, 350); });
   document.getElementById('again').addEventListener('click', function () {
     timers.forEach(clearTimeout); timers = [];
     // restart the calm animations next time too
