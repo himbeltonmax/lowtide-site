@@ -25,7 +25,7 @@
   #plane { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax;
     display: flex; gap: 2.2vmax; justify-content: center;
     transform: rotateX(32deg) rotateZ(38deg); transform-style: preserve-3d; }
-  .col { flex: none; width: 15vmax; display: flex; flex-direction: column; gap: 2.2vmax; will-change: transform; }
+  .col { flex: none; width: 15vmax; display: flex; flex-direction: column; gap: 2.2vmax; padding-bottom: 2.2vmax; will-change: transform; backface-visibility: hidden; }
   .tile { flex: none; width: 100%; aspect-ratio: 9 / 16; border-radius: 1.6vmax; position: relative; overflow: hidden; box-shadow: 0 1.2vmax 3vmax rgba(0,0,0,.45); }
   .tile.sq { aspect-ratio: 4 / 5; }
   .tile::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), transparent 55%); }
@@ -93,11 +93,15 @@
   .brand.rise { transform: scale(.86); }
   /* calm feed builds up post by post inside the phone */
   .feed > * { opacity: 0; transform: translateY(16px); }
-  body.done .feed > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
-  body.done .feed > :nth-child(1) { animation-delay: 3.7s; }
-  body.done .feed > :nth-child(2) { animation-delay: 4.3s; }
-  body.done .feed > :nth-child(3) { animation-delay: 4.9s; }
-  body.done .feed > :nth-child(4) { animation-delay: 5.5s; }
+  body.more .feed > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  body.more .feed > :nth-child(1) { animation-delay: .9s; }
+  body.more .feed > :nth-child(2) { animation-delay: 1.5s; }
+  body.more .feed > :nth-child(3) { animation-delay: 2.1s; }
+  body.more .feed > :nth-child(4) { animation-delay: 2.7s; }
+  /* the part under the header waits until logo, title and subtitle stood alone in the middle */
+  .later { display: none !important; }
+  .rise2 { opacity: 0; transform: translateY(18px); }
+  body.more .rise2 { animation: rise 1.4s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, .2s); }
   @keyframes rise { to { opacity: 1; transform: none; } }
 
   /* calm phone */
@@ -105,7 +109,7 @@
   .phone::before { content: ""; position: absolute; left: 50%; top: 15px; width: 70px; height: 20px; margin-left: -35px; border-radius: 12px; background: #121a17; z-index: 2; }
   .screen { width: 100%; height: 100%; border-radius: 32px; background: #f7faf5; color: #24443a; overflow: hidden; position: relative; }
   .feed { position: absolute; left: 0; right: 0; top: 0; padding: 46px 14px 20px; display: flex; flex-direction: column; gap: 12px; }
-  body.done .feed { animation: calmscroll 7s cubic-bezier(.45,.05,.25,1) 6.2s forwards; }
+  body.more .feed { animation: calmscroll 7s cubic-bezier(.45,.05,.25,1) 3.4s forwards; }
   @keyframes calmscroll { to { transform: translateY(var(--end, -262px)); } }
   .post { text-align: left; }
   .post .who { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; color: #4a6b60; margin-bottom: 6px; }
@@ -145,7 +149,8 @@
     #noise, #shade, #qs, #skip { display: none !important; }
     #calm { transition: none !important; }
     .rise { opacity: 1 !important; transform: none !important; animation: none !important; }
-    body.done .feed { animation: none !important; }
+    body.more .feed { animation: none !important; }
+    .rise2 { opacity: 1 !important; transform: none !important; animation: none !important; }
     .feed > * { opacity: 1 !important; transform: none !important; animation: none !important; }
   }
 </style>
@@ -166,10 +171,10 @@
 
 <main id="calm">
   <div class="wrap">
-    <div class="brand rise" style="--d:.5s"><img src="icon.png" alt=""><span>Lowtide</span></div>
-    <h1 class="calm-h rise" style="--d:1.4s">Jouw social apps.<br>Rustig &amp; simpel.</h1>
-    <p class="calm-p rise" style="--d:2.2s">Zonder de ruis en het eindeloze scrollen.</p>
-    <div class="phone rise" style="--d:3s" aria-hidden="true">
+    <div class="brand rise" style="--d:.6s"><img src="icon.png" alt=""><span>Lowtide</span></div>
+    <h1 class="calm-h rise" style="--d:1.9s">Jouw social apps.<br>Rustig &amp; simpel.</h1>
+    <p class="calm-p rise" style="--d:3.1s">Verberg de ruis en het eindeloze scrollen.</p>
+    <div class="phone rise2 later" style="--d:.2s" aria-hidden="true">
       <div class="screen">
         <div class="feed">
           <div class="post"><div class="who"><i></i>Iemand die je volgt</div><div class="img"></div></div>
@@ -179,12 +184,12 @@
         </div>
       </div>
     </div>
-    <div class="stores rise" style="--d:5.2s">
+    <div class="stores rise2 later" style="--d:3.6s">
       <a class="st-btn" href="https://testflight.apple.com/join/Edq4h1nu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Download iPhone</a>
       <a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Download Android</a>
     </div>
-    <button class="again rise" style="--d:5.8s" type="button" id="again">Intro opnieuw bekijken</button>
-    <p class="rh rise" style="--d:6s">Lowtide | Robin Hood for time</p>
+    <button class="again rise2 later" style="--d:4.1s" type="button" id="again">Intro opnieuw bekijken</button>
+    <p class="rh rise2 later" style="--d:4.3s">Lowtide | Robin Hood for time</p>
   </div>
 </main>
 
@@ -194,7 +199,15 @@
   function fit() { var f = document.querySelector('.feed'), sc = document.querySelector('.screen'); if (f && sc) f.style.setProperty('--end', Math.min(0, sc.clientHeight - f.scrollHeight) + 'px'); }
   window.addEventListener('resize', fit); fit();
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { body.classList.add('done'); return; }
+  function showMore() {
+    // FLIP: the header slides calmly from the middle to its place while the rest fades in below
+    var head = [].slice.call(document.querySelectorAll('.brand, .calm-h, .calm-p')), before = head.map(function (n) { return n.getBoundingClientRect(); });
+    document.querySelectorAll('.later').forEach(function (n) { n.classList.remove('later'); });
+    fit(); body.classList.add('more');
+    head.forEach(function (n, i) { var a = n.getBoundingClientRect(), dx = before[i].left - a.left, dy = before[i].top - a.top;
+      if (n.animate && (dx || dy)) n.animate([{ translate: dx + 'px ' + dy + 'px' }, { translate: '0 0' }], { duration: 1400, easing: 'cubic-bezier(.45,.05,.25,1)' }); });
+  }
+  if (reduce) { document.querySelectorAll('.later').forEach(function (n) { n.classList.remove('later'); }); body.classList.add('done', 'more'); return; }
 
   // Loud, neutral colour pairs for the fake "videos" (no brands, no photos).
   var C = [['#ff3d6e','#ffb03b'],['#7b3dff','#ff4fd8'],['#00c2ff','#3d5bff'],['#ff6a3d','#ff2d55'],['#19e68c','#00a3ff'],
@@ -207,9 +220,8 @@
     t.className = 'tile' + (r < .3 ? ' sq' : '');
     t.style.background = 'linear-gradient(' + Math.floor(Math.random() * 360) + 'deg,' + c[0] + ',' + c[1] + ')';
     t.style.setProperty('--p', (1 + Math.random() * 1.6).toFixed(2) + 's');
-    var h = '<span class="ava"></span><span class="ln"></span><span class="ln b"></span>';
-    if (r < .3) h += '<span class="pill"></span>';
-    else h += '<span class="play"></span><span class="side"><i></i><i></i><i></i></span><span class="bar"></span>';
+    var h = '<span class="ava"></span>';
+    if (r >= .3) h += '<span class="play"></span><span class="side"><i></i><i></i><i></i></span>';
     t.innerHTML = h;
     return t;
   }
@@ -267,7 +279,7 @@
       document.getElementById('noise').style.opacity = 0;
       document.getElementById('shade').style.opacity = 0;
       qs.forEach(function (q) { q.classList.remove('on'); });
-      fit(); body.classList.add('done');
+      fit(); body.classList.add('done'); later(showMore, 4300);
     }, 500);
   }
   function skip() {
@@ -283,7 +295,9 @@
   document.getElementById('again').addEventListener('click', function () {
     timers.forEach(clearTimeout); timers = [];
     // restart the calm animations next time too
-    document.querySelectorAll('.rise, .feed, .feed > *').forEach(function (n) { n.style.animation = 'none'; void n.offsetWidth; n.style.animation = ''; });
+    body.classList.remove('more');
+    document.querySelectorAll('.rise2').forEach(function (n) { n.classList.add('later'); });
+    document.querySelectorAll('.rise, .rise2, .feed, .feed > *').forEach(function (n) { n.style.animation = 'none'; void n.offsetWidth; n.style.animation = ''; });
     run();
   });
   run();
