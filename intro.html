@@ -254,7 +254,7 @@
     (function ramp(now) {
       if (ended) return;
       var p = Math.min(1, (now - t0) / span);
-      rate(0.2 * Math.pow(40, p));
+      rate(0.2 * Math.pow(25, p));
       if (p < 1) requestAnimationFrame(ramp);
     })(t0);
     qs.forEach(function (q) { q.classList.remove('on'); void q.offsetWidth; });
