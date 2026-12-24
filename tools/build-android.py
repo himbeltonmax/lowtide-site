@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Builds the Android pages lowtide.eu/nl/android and lowtide.eu/en/android from index.html.
 
-Same look as the homepage (max 12-18: "het moet op iphone pagina lijken, maar met teksten
-voor android", "veel te veel text"): hero with Android texts, Android button first (Google
-Play), iPhone second (back to the homepage), only the Android "how it works" panel, no story.
-On Android ads are never mentioned. Run: python3 tools/build-android.py OUTDIR
+Same page as the homepage (max 12-24: "maak de websites weeer gelijk. eigenlijk zo min mogelijk
+verschil android en apple maken"). Only differences: Android button first (Google Play), iPhone
+second (back to the homepage), Android logo on the pill, titles/links, and the Android "how it
+works" panel (same text, plus Facebook.com, which only the Android app has). Run: python3 tools/build-android.py OUTDIR
 """
 import re, sys, os
 
@@ -27,8 +27,8 @@ def build(lang):
     title = 'Lowtide voor Android · Klaar met social media' if lang == 'nl' else 'Lowtide for Android · Done with social media'
     s = re.sub(r'<title>[^<]*</title>', '<title>' + title + '</title>', s, count=1)
     s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{title}">', s, count=1)
-    desc = ('Lowtide voor Android: je opent Instagram, YouTube en Facebook zoals altijd, Lowtide zet Reels en Shorts dicht. Zie meer vrienden in minder tijd.' if lang == 'nl'
-            else 'Lowtide for Android: open Instagram, YouTube and Facebook as usual, Lowtide keeps Reels and Shorts closed. See more friends in less time.')
+    desc = ('Lowtide voor Android filtert eindeloos doomscrollen, aanbevolen content, advertenties en AI-content uit je social apps. Zie meer vrienden in minder tijd.' if lang == 'nl'
+            else 'Lowtide for Android filters endless doomscrolling, suggested content, ads and AI content out of your social apps. See more friends in less time.')
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', s, count=1)
     s = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', s, count=1)
     s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', '', s)
@@ -39,13 +39,6 @@ def build(lang):
     s = must(s, '<a class="lc-btn" href="/" data-l="en">', '<a class="lc-btn" href="/en/android" data-l="en">')
     s = must(s, '<a class="flag" lang="en" href="/nl/"', '<a class="flag" lang="en" href="/nl/android"')
     s = must(s, '<a class="flag" lang="nl" href="/"', '<a class="flag" lang="nl" href="/en/android"')
-    # hero list: what Lowtide keeps closed on Android
-    a = s.find('<div class="h-get h-list">'); b = s.find('</div>', a) + 6
-    if a < 0: sys.exit('build-android: h-list not found')
-    s = s[:a] + ('<div class="h-get h-list"><span lang="nl">Lowtide zet dit dicht:</span><span lang="en">Lowtide keeps this closed:</span>\n'
-                 '        <ul><li><span lang="nl">Eindeloos doomscrollen</span><span lang="en">Endless doomscrolling</span></li>'
-                 '<li>Instagram Reels</li>'
-                 '<li>YouTube Shorts</li><li>Facebook Reels</li></ul></div>') + s[b:]
     # buttons: same places as the homepage: main (left) = Google Play, second = back to the iPhone page
     apple = re.search(r'<a class="st-btn" href="https://testflight[^>]*>(<svg.*?</svg>)', s, re.S).group(1)
     andr = re.search(r'<a class="st-btn st-sec" lang="nl" href="/nl/android">(<svg.*?</svg>)', s, re.S).group(1)
@@ -58,13 +51,9 @@ def build(lang):
     s, n = re.subn(r'<span class="d-lbl c dev-pill"><svg.*?</svg><span lang="nl">Met Lowtide</span><span lang="en">With Lowtide</span></span>',
                    lambda m: f'<span class="d-lbl c dev-pill">{andr}' + ('Met Lowtide' if lang == 'nl' else 'With Lowtide') + '</span>', s, count=1, flags=re.S)
     if n != 1: sys.exit('build-android: dev-pill not found')
-    # impact lines: on Android only hours and friends (no ads / suggested posts)
-    s = re.sub(r'<li class="(?:bad|good)"><span lang="nl">\d+ (?:advertenties|aanbevolen posts)</span><span lang="en">[^<]*</span></li>', '', s)
     # how it works: only the Android panel, no tab bar
     s = must(s, 'id="p-ios" >', 'id="p-ios" hidden>')
     s = must(s, 'id="p-and"  hidden>', 'id="p-and" >')
-    # no story section (too much text)
-    s = re.sub(r'<section class="maker" id="maker">.*?</section>\n', '', s, count=1, flags=re.S)
     # relative links one folder up
     s = re.sub(r'((?:src|href)=")(?!https?:|#|/|\./|mailto:|data:)([^"]+")', r'\1../\2', s)
     s = s.replace('href="./"', f'href="{home}"')
