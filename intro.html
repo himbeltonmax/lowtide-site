@@ -147,9 +147,12 @@
 
 <div id="qs" aria-live="polite">
   <p class="q">Wie kiest wat jij ziet?</p>
+  <p class="q">Wie leert van elke swipe?</p>
+  <p class="q">Wie houdt jou wakker?</p>
+  <p class="q">Wie verdient aan jouw aandacht?</p>
   <p class="q">Wie bepaalt jouw schermtijd?</p>
   <p class="q">Wie vormt jouw mening?</p>
-  <p class="q last">Wie zet het uit?</p>
+  <p class="q last">Wie kan het uitzetten?</p>
 </div>
 <button id="skip" type="button"><span class="dot"></span>Zet Lowtide aan</button>
 
@@ -228,7 +231,7 @@
     rate(1);
     qs.forEach(function (q) { q.classList.remove('on'); void q.offsetWidth; });
     qs.forEach(function (q, k) {
-      later(function () { q.classList.add('on'); rate(1 + k * 0.3); if (q.classList.contains('last')) document.getElementById('skip').classList.add('call'); }, 600 + k * 3000);
+      later(function () { q.classList.add('on'); rate(1 + k * 0.18); if (q.classList.contains('last')) document.getElementById('skip').classList.add('call'); }, 600 + k * 3000);
     });
   }
 
