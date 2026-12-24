@@ -70,9 +70,10 @@
     opacity: 0; transition: opacity .6s ease, transform .2s ease; }
   #skip.show { opacity: 1; }
   #skip.call { animation: pulse 1.6s ease-in-out infinite; }
-  #skip .dot { width: 34px; height: 20px; border-radius: 10px; background: #c9d6cf; position: relative; flex: none; }
-  #skip .dot::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .3s ease; }
-  #skip.on .dot { background: #61a680; } #skip.on .dot::after { left: 17px; }
+  #skip .dot { width: 40px; height: 24px; border-radius: 12px; background: #34c759; position: relative; flex: none; transition: background .3s ease; }
+  #skip .dot::after { content: ""; position: absolute; left: 19px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .3s ease; }
+  /* tapped: the algorithm switch goes off */
+  #skip.on .dot { background: #c9d6cf; } #skip.on .dot::after { left: 3px; }
   @keyframes pulse { 0%,100% { box-shadow: 0 10px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(247,250,245,.55); } 50% { box-shadow: 0 10px 34px rgba(0,0,0,.45), 0 0 0 14px rgba(247,250,245,0); } }
 
   /* ---------- Calm end screen ---------- */
@@ -153,7 +154,7 @@
   <p class="q">Wat als je tijd overhield?</p>
   <p class="q last">Wat als je het uitzet?</p>
 </div>
-<button id="skip" type="button"><span class="dot"></span>Zet Lowtide aan</button>
+<button id="skip" type="button"><span class="dot"></span>Zet het algoritme uit</button>
 
 <main id="calm">
   <div class="wrap">
