@@ -130,6 +130,12 @@
   @media (max-width: 560px) { .st-btn { width: 100%; } }
   .again { background: none; border: 0; color: rgba(247,250,245,.75); font: 500 14px var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .rh { color: rgba(247,250,245,.7); font-size: 13px; }
+  .sites { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; color: var(--soft); font-size: 14px; margin-top: -8px; }
+  .sites a { display: inline-flex; align-items: center; gap: 7px; color: var(--foam); font-weight: 600; text-decoration: none; padding: 7px 13px; border-radius: 999px; background: rgba(247,250,245,.12); border: 1px solid rgba(247,250,245,.22); }
+  .sites a:hover { background: rgba(247,250,245,.2); }
+  .sites svg { width: 18px; height: 18px; flex: none; }
+  @media (max-width: 560px) { .sites > span { flex-basis: 100%; text-align: center; } }
+  .disc { color: rgba(247,250,245,.55); font-size: 11.5px; margin-top: -14px; }
 
   @media (max-width: 700px) {
     .phone { width: 196px; height: 330px; border-radius: 34px; }
@@ -139,8 +145,9 @@
   }
   @media (min-width: 900px) and (min-height: 640px) {
     .wrap { display: grid; grid-template-columns: auto auto; column-gap: 80px; row-gap: 22px; align-content: center; justify-content: center; text-align: left; }
-    .wrap > .phone { grid-column: 2; grid-row: 1 / span 6; align-self: center; }
+    .wrap > .phone { grid-column: 2; grid-row: 1 / span 8; align-self: center; }
     .wrap > *:not(.phone) { grid-column: 1; justify-self: start; }
+    .sites { justify-content: flex-start; }
     .stores { justify-content: flex-start; max-width: 540px; }
     .calm-p { margin-top: -8px; }
   }
@@ -162,7 +169,7 @@
 
 <div id="qs" aria-live="polite">
   <p class="q">Wat als social media weer een einde had?</p>
-  <p class="q">Wat als jij weer kon kiezen<br>wie &amp; wat je ziet?</p>
+  <p class="q">Wat als jij kon kiezen<br>wie &amp; wat je ziet?</p>
   <p class="q">Wat als jij advertenties kon uitzetten?</p>
   <p class="q last">Wat als je algoritmes kon uitschakelen?</p>
 </div>
@@ -173,6 +180,10 @@
     <div class="brand rise" style="--d:.6s"><img src="icon.png" alt=""><span>Lowtide</span></div>
     <h1 class="calm-h rise" style="--d:1.9s">Jouw social apps.<br>Rustig &amp; simpel.</h1>
     <p class="calm-p rise" style="--d:3.1s">Verberg de ruis en het eindeloze scrollen.</p>
+    <div class="sites rise2 later" style="--d:.1s"><span>Werkt met</span>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg>instagram.com</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="5" width="20.4" height="14" rx="4.2" fill="currentColor"/><path d="M10 9.2v5.6l4.9-2.8z" fill="#45806b"/></svg>youtube.com</a>
+    </div>
     <div class="phone rise2 later" style="--d:.2s" aria-hidden="true">
       <div class="screen">
         <div class="feed">
@@ -189,6 +200,7 @@
     </div>
     <button class="again rise2 later" style="--d:4.1s" type="button" id="again">Intro opnieuw bekijken</button>
     <p class="rh rise2 later" style="--d:4.3s">Lowtide | Robin Hood for time</p>
+    <p class="disc rise2 later" style="--d:4.5s">Niet gemaakt door of verbonden aan Instagram, YouTube of Meta.</p>
   </div>
 </main>
 
@@ -232,13 +244,23 @@
     set.forEach(function (n) { col.appendChild(n.cloneNode(true)); }); // duplicate for a seamless loop
     plane.appendChild(col);
     var dur = 5200 + Math.random() * 2600;
-    var a = col.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-50%)' }], { duration: dur, iterations: Infinity });
-    a.currentTime = Math.random() * dur;
-    anims.push(a);
+    anims.push({ el: col, first: set[0], dur: dur, t: Math.random() * dur, loop: 0 });
   }
+  // One frame loop moves every column in pixels; the loop length is measured, so the wrap is exact (no jumps).
+  var cur = 1, playing = true, last = 0;
+  function measure() { anims.forEach(function (c) { var clone = c.el.children[per]; c.loop = clone.offsetTop - c.first.offsetTop; }); }
+  measure(); window.addEventListener('resize', measure);
+  (function frame(now) {
+    var dt = last ? Math.min(50, now - last) : 0; last = now;
+    if (playing) anims.forEach(function (c) {
+      c.t = (c.t + dt * cur) % c.dur;
+      c.el.style.transform = 'translate3d(0,' + (-(c.t / c.dur) * c.loop).toFixed(2) + 'px,0)';
+    });
+    requestAnimationFrame(frame);
+  })(performance.now());
 
   var qs = document.querySelectorAll('.q'), timers = [], ended = false;
-  function rate(r) { anims.forEach(function (a) { a.playbackRate = r; }); }
+  function rate(r) { cur = r; }
   // first question 3 s, every next one 4 s
   function qStart(k) { return k === 0 ? 600 : 600 + 3000 + (k - 1) * 4000; }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
@@ -248,7 +270,7 @@
     document.getElementById('noise').style.opacity = 1;
     document.getElementById('shade').style.opacity = 1;
     var sk = document.getElementById('skip'); sk.style.opacity = ''; sk.className = ''; later(function () { sk.classList.add('show'); }, 1200);
-    anims.forEach(function (a) { a.play(); });
+    playing = true;
     // feed starts slow and speeds up smoothly to extremely fast at the last question
     rate(0.2);
     var t0 = performance.now(), span = qStart(qs.length - 1);
@@ -268,11 +290,11 @@
   // Slow the feed down to a full stop, then let the calm app come up.
   function slowStop() {
     if (ended) return; ended = true;
-    var start = performance.now(), from = anims.length ? anims[0].playbackRate : 1, len = 1500;
+    var start = performance.now(), from = cur, len = 1500;
     (function step(now) {
       var p = Math.min(1, (now - start) / len), e = 1 - Math.pow(1 - p, 3);
       rate(Math.max(0.001, from * (1 - e)));
-      if (p < 1) requestAnimationFrame(step); else { anims.forEach(function (a) { a.pause(); }); finish(); }
+      if (p < 1) requestAnimationFrame(step); else { playing = false; finish(); }
     })(start);
   }
   function finish() {
@@ -286,7 +308,7 @@
   }
   function skip() {
     timers.forEach(clearTimeout); timers = [];
-    ended = true; anims.forEach(function (a) { a.pause(); });
+    ended = true; playing = false;
     document.getElementById('skip').style.opacity = 0;
     document.getElementById('noise').style.opacity = 0;
     document.getElementById('shade').style.opacity = 0;
