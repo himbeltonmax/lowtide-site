@@ -193,6 +193,9 @@
   </div>
 </div>
 <div id="qs" aria-live="polite">
+  <p class="q">Met 16 uur wakker is dat <b class="n-pct">32%</b> op je scherm.</p>
+  <p class="q">Dat betekent: <b class="n-pct">32%</b> leef je online.</p>
+  <p class="q">Als je 80 jaar oud wordt, is dat <b class="n-yr">25 jaar</b> van je leven.</p>
   <p class="q">Wat als social media weer een einde had?</p>
   <p class="q">Wat als jij kon kiezen<br>wie &amp; wat je ziet?</p>
   <p class="q">Wat als jij advertenties kon uitzetten?</p>
@@ -294,7 +297,13 @@
   gs.addEventListener('input', function () {
     var m = +gs.value; gt.textContent = m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + 'u ' + (m % 60) + 'm' : (m / 60) + 'u');
   });
-  document.getElementById('gnext').addEventListener('click', function () { guess.classList.add('off'); later(questions, 500); });
+  // Work the slider value out: share of 16 waking hours, and that share of an 80-year life.
+  function sums() {
+    var h = +gs.value / 60, pct = Math.round(h / 16 * 100), yr = Math.round(h / 16 * 80);
+    document.querySelectorAll('.n-pct').forEach(function (n) { n.textContent = pct + '%'; });
+    document.querySelectorAll('.n-yr').forEach(function (n) { n.textContent = yr + ' jaar'; });
+  }
+  document.getElementById('gnext').addEventListener('click', function () { sums(); guess.classList.add('off'); later(questions, 500); });
 
   function run() {
     ended = false; body.classList.remove('done');
