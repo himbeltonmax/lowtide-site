@@ -62,23 +62,22 @@
   .logos svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 6px rgba(0,0,0,.5)); }
   #gnext { margin-top: 30px; font: 700 18px var(--sans); color: #2f5f4f; background: #f7faf5; border: 0; border-radius: 999px; padding: 15px 44px; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
   /* ---------- Questions ---------- */
-  #qs { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; padding: 0 7vw; }
+  #qs { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; cursor: pointer; padding: 0 7vw; }
   .q { grid-area: 1 / 1; font-family: var(--serif); font-weight: 400; text-align: center; line-height: 1.08;
     font-size: clamp(40px, 8.4vw, 96px); letter-spacing: -0.01em; max-width: 12em;
     text-shadow: 0 4px 30px rgba(0,0,0,.6); opacity: 0; transform: translateY(18px) scale(.97); }
-  .q.on { animation: qin 3s cubic-bezier(.2,.7,.2,1) forwards; }
-  .q.last.on { animation-name: qlast; }
-  @keyframes qin {
-    0% { opacity: 0; transform: translateY(18px) scale(.97); }
-    14% { opacity: 1; transform: none; }
-    84% { opacity: 1; transform: none; }
-    100% { opacity: 0; transform: translateY(-14px) scale(1.01); }
-  }
-  @keyframes qlast {
-    0% { opacity: 0; transform: translateY(18px) scale(.97); }
-    14% { opacity: 1; transform: none; }
-    100% { opacity: 1; transform: none; }
-  }
+  /* one question at a time; swipe up for the next (old one slides up and out) */
+  .q { transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); transform: translateY(70px); }
+  .q.on { opacity: 1; transform: none; }
+  .q.gone { opacity: 0; transform: translateY(-80px); }
+  #hint { position: fixed; left: 0; right: 0; bottom: calc(max(34px, calc(env(safe-area-inset-bottom) + 20px)) + 82px); z-index: 6;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--foam); font: 600 14px var(--sans);
+    text-shadow: 0 2px 12px rgba(0,0,0,.7); background: none; border: 0; cursor: pointer; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+  #hint.show { opacity: .95; pointer-events: auto; }
+  #hint svg { width: 30px; height: 30px; animation: bob 1.4s ease-in-out infinite; filter: drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
+  #hint .finger { width: 22px; height: 22px; border-radius: 50%; background: rgba(247,250,245,.9); box-shadow: 0 0 0 6px rgba(247,250,245,.18); animation: swipe 1.6s ease-in-out infinite; margin-bottom: 4px; }
+  @keyframes bob { 0%,100% { transform: translateY(4px); opacity: .55; } 50% { transform: translateY(-6px); opacity: 1; } }
+  @keyframes swipe { 0% { transform: translateY(16px); opacity: 0; } 25% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
   #skip { position: fixed; left: 50%; bottom: max(34px, calc(env(safe-area-inset-bottom) + 20px)); z-index: 6; transform: translateX(-50%);
     display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
     font: 700 19px var(--sans); color: #2f5f4f; background: #f7faf5; border: 0;
@@ -169,7 +168,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #noise, #shade, #qs, #skip, #guess { display: none !important; }
+    #noise, #shade, #qs, #skip, #guess, #hint { display: none !important; }
     #calm { transition: none !important; }
     .rise { opacity: 1 !important; transform: none !important; animation: none !important; }
     body.more .feed { animation: none !important; }
@@ -201,6 +200,7 @@
   <p class="q">Wat als jij advertenties kon uitzetten?</p>
   <p class="q last">Wat als je algoritmes kon uitschakelen?</p>
 </div>
+<button id="hint" type="button" aria-label="Volgende"><span class="finger"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg><span id="hint-t">Swipe omhoog</span></button>
 <button id="skip" type="button"><span class="dot"></span>Zet het algoritme uit</button>
 
 <main id="calm">
@@ -314,27 +314,46 @@
     gs.value = 395; gt.textContent = "6u 35m"; guess.classList.remove('off');
   }
 
-  function questions() {
-    var sk = document.getElementById('skip'); later(function () { sk.classList.add('show'); }, 1200);
-    // feed starts slow and speeds up smoothly to extremely fast at the last question
-    rate(0.2);
-    var t0 = performance.now(), span = qStart(qs.length - 1);
-    (function ramp(now) {
-      if (ended) return;
-      var p = Math.min(1, (now - t0) / span);
-      rate(0.2 * Math.pow(25, p));
-      if (p < 1) requestAnimationFrame(ramp);
-    })(t0);
-    qs.forEach(function (q) { q.classList.remove('on'); void q.offsetWidth; });
-    qs.forEach(function (q, k) {
-      later(function () { q.classList.add('on'); if (q.classList.contains('last')) document.getElementById('skip').classList.add('call'); }, qStart(k));
-      if (k > 0) q.style.animationDuration = '4s';
-    });
+  // Questions: one at a time, the visitor swipes up (or scrolls, taps the hint, presses a key) for the next.
+  var qi = -1, inQ = false, lastStep = 0, hint = document.getElementById('hint');
+  if (!('ontouchstart' in window)) document.getElementById('hint-t').textContent = 'Scroll of klik';
+  function speedTo(target) {
+    var from = cur, t0 = performance.now();
+    (function go(now) { if (ended || !inQ) return; var p = Math.min(1, (now - t0) / 1200); rate(from + (target - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(go); })(t0);
   }
+  function show(i) {
+    qs.forEach(function (q, k) { q.classList.toggle('on', k === i); q.classList.toggle('gone', k < i); });
+    qi = i;
+    // feed slow at the first question, fast at the last
+    speedTo(0.2 * Math.pow(25, i / (qs.length - 1)));
+    var lastOne = i === qs.length - 1;
+    hint.classList.toggle('show', !lastOne);
+    document.getElementById('skip').classList.toggle('call', lastOne);
+  }
+  function next() {
+    if (!inQ || ended) return;
+    var now = Date.now(); if (now - lastStep < 650) return; lastStep = now;
+    if (qi < qs.length - 1) show(qi + 1);
+  }
+  function questions() {
+    document.getElementById('qs').style.pointerEvents = 'auto';
+    inQ = true; lastStep = 0;
+    qs.forEach(function (q) { q.classList.remove('on', 'gone'); });
+    var sk = document.getElementById('skip'); later(function () { sk.classList.add('show'); }, 800);
+    rate(0.2); show(0);
+  }
+  var ty = null;
+  window.addEventListener('touchstart', function (e) { if (inQ) ty = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchmove', function (e) { if (inQ) e.preventDefault(); }, { passive: false });
+  window.addEventListener('touchend', function (e) { if (inQ && ty !== null) { var dy = e.changedTouches[0].clientY - ty; ty = null; if (dy < -40) next(); } });
+  window.addEventListener('wheel', function (e) { if (inQ && e.deltaY > 20) next(); }, { passive: true });
+  window.addEventListener('keydown', function (e) { if (inQ && /^(ArrowDown|ArrowRight|PageDown| |Enter)$/.test(e.key)) next(); });
+  hint.addEventListener('click', next);
+  document.getElementById('qs').addEventListener('click', next);
 
   // Slow the feed down to a full stop, then let the calm app come up.
   function slowStop() {
-    if (ended) return; ended = true;
+    if (ended) return; ended = true; inQ = false; hint.classList.remove('show'); document.getElementById('qs').style.pointerEvents = 'none';
     var start = performance.now(), from = cur, len = 1500;
     (function step(now) {
       var p = Math.min(1, (now - start) / len), e = 1 - Math.pow(1 - p, 3);
@@ -347,7 +366,7 @@
     later(function () {
       document.getElementById('noise').style.opacity = 0;
       document.getElementById('shade').style.opacity = 0;
-      qs.forEach(function (q) { q.classList.remove('on'); });
+      qs.forEach(function (q) { q.classList.remove('on', 'gone'); });
       fit(); body.classList.add('done'); later(showMore, 4300);
     }, 500);
   }
@@ -357,7 +376,7 @@
     document.getElementById('skip').style.opacity = 0;
     document.getElementById('noise').style.opacity = 0;
     document.getElementById('shade').style.opacity = 0;
-    qs.forEach(function (q) { q.classList.remove('on'); });
+    qs.forEach(function (q) { q.classList.remove('on', 'gone'); });
     body.classList.add('done');
   }
   document.getElementById('skip').addEventListener('click', function () { this.classList.add('on'); this.classList.remove('call'); timers.forEach(clearTimeout); timers = []; later(slowStop, 350); });
