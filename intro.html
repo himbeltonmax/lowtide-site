@@ -70,7 +70,7 @@
   .q { transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); transform: translateY(70px); }
   .q.on { opacity: 1; transform: none; }
   .q.gone { opacity: 0; transform: translateY(-80px); }
-  #hint { position: fixed; left: 0; right: 0; bottom: calc(max(34px, calc(env(safe-area-inset-bottom) + 20px)) + 82px); z-index: 6;
+  #hint { position: fixed; left: 0; right: 0; bottom: max(34px, calc(env(safe-area-inset-bottom) + 20px)); z-index: 6;
     display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--foam); font: 600 14px var(--sans);
     text-shadow: 0 2px 12px rgba(0,0,0,.7); background: none; border: 0; cursor: pointer; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
   #hint.show { opacity: .95; pointer-events: auto; }
@@ -80,15 +80,16 @@
   @keyframes swipe { 0% { transform: translateY(16px); opacity: 0; } 25% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
   #skip { position: fixed; left: 50%; bottom: max(34px, calc(env(safe-area-inset-bottom) + 20px)); z-index: 6; transform: translateX(-50%);
     display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
-    font: 700 19px var(--sans); color: #2f5f4f; background: #f7faf5; border: 0;
-    border-radius: 999px; padding: 17px 30px 17px 22px; cursor: pointer; box-shadow: 0 10px 34px rgba(0,0,0,.45);
+    font: 700 22px var(--sans); color: #2f5f4f; background: #f7faf5; border: 0;
+    border-radius: 999px; padding: 16px 26px 16px 16px; pointer-events: none; cursor: pointer; box-shadow: 0 10px 34px rgba(0,0,0,.45);
     opacity: 0; transition: opacity .6s ease, transform .2s ease; }
-  #skip.show { opacity: 1; }
+  #skip.show { opacity: 1; pointer-events: auto; }
+  #skip .logo { width: 40px; height: 40px; border-radius: 10px; flex: none; }
   #skip.call { animation: pulse 1.6s ease-in-out infinite; }
-  #skip .dot { width: 40px; height: 24px; border-radius: 12px; background: #c9d6cf; position: relative; flex: none; transition: background .3s ease; }
-  #skip .dot::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .3s ease; }
+  #skip .dot { width: 50px; height: 30px; border-radius: 15px; background: #c9d6cf; position: relative; flex: none; transition: background .3s ease; }
+  #skip .dot::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .3s ease; }
   /* switch starts inactive; tapping makes it active ("algoritme uit") */
-  #skip.on .dot { background: #34c759; } #skip.on .dot::after { left: 19px; }
+  #skip.on .dot { background: #34c759; } #skip.on .dot::after { left: 23px; }
   @keyframes pulse { 0%,100% { box-shadow: 0 10px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(247,250,245,.55); } 50% { box-shadow: 0 10px 34px rgba(0,0,0,.45), 0 0 0 14px rgba(247,250,245,0); } }
 
   /* ---------- Calm end screen ---------- */
@@ -167,6 +168,7 @@
     .calm-p { margin-top: -8px; }
   }
 
+  @media (max-width: 420px) { #skip { font-size: 18px; gap: 10px; padding: 13px 20px 13px 13px; } #skip .logo { width: 34px; height: 34px; border-radius: 9px; } }
   @media (prefers-reduced-motion: reduce) {
     #noise, #shade, #qs, #skip, #guess, #hint { display: none !important; }
     #calm { transition: none !important; }
@@ -200,7 +202,7 @@
   <p class="q last">Wat als je algoritmes kon uitzetten?</p>
 </div>
 <button id="hint" type="button" aria-label="Volgende"><span class="finger"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg><span id="hint-t">Swipe omhoog</span></button>
-<button id="skip" type="button"><span class="dot"></span>Zet het algoritme uit</button>
+<button id="skip" type="button"><img class="logo" src="icon.png" alt="">Zet het algoritme uit<span class="dot"></span></button>
 
 <main id="calm">
   <div class="wrap">
@@ -327,7 +329,7 @@
     speedTo(0.2 * Math.pow(25, i / (qs.length - 1)));
     var lastOne = i === qs.length - 1;
     hint.classList.toggle('show', !lastOne);
-    document.getElementById('skip').classList.toggle('call', lastOne);
+    var sk = document.getElementById('skip'); sk.classList.toggle('call', lastOne); sk.classList.toggle('show', lastOne);
   }
   function next() {
     if (!inQ || ended) return;
@@ -338,7 +340,6 @@
     document.getElementById('qs').style.pointerEvents = 'auto';
     inQ = true; lastStep = 0;
     qs.forEach(function (q) { q.classList.remove('on', 'gone'); });
-    var sk = document.getElementById('skip'); later(function () { sk.classList.add('show'); }, 800);
     rate(0.2); show(0);
   }
   var ty = null;
