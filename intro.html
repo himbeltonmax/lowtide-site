@@ -155,6 +155,7 @@
     font: 500 11px var(--sans); color: rgba(247,250,245,.8); letter-spacing: .02em; text-shadow: 0 1px 6px rgba(0,0,0,.7); cursor: pointer; }
   body.done #skipintro { display: none; }
   .cap { font: 600 17px/1.4 var(--sans); color: var(--foam); text-align: center; }
+  .duo-f { display: block; width: min(460px, calc(100vw - 32px)); height: 470px; border: 0; background: transparent; }
   .demo { display: flex; flex-direction: column; align-items: center; gap: 16px; flex: none; }
   .stats { width: 280px; background: rgba(247,250,245,.12); border: 1px solid rgba(247,250,245,.22); border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 7px; text-align: left; }
   .stats small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: rgba(247,250,245,.6); }
@@ -227,16 +228,7 @@
     <p class="calm-p rise" style="--d:3.1s">Verberg ruis, advertenties en het eindeloze scrollen.</p>
     <div class="demo rise2 later" style="--d:.2s">
     <p class="save">Besparing vandaag: <b id="sv">1u 48m</b><br>Breinrot berichten: <b>126</b></p>
-    <div class="phone" aria-hidden="true">
-      <div class="screen">
-        <div class="feed">
-          <div class="post"><div class="who"><i></i>Iemand die je volgt</div><div class="img"></div></div>
-          <div class="post"><div class="who"><i></i>Je vriendin</div><div class="img"></div></div>
-          <div class="post"><div class="who"><i></i>Je broer</div><div class="img"></div></div>
-          <div class="caught"><b>✓</b><p>Je bent helemaal bij</p><small>Tijd voor iets anders</small></div>
-        </div>
-      </div>
-    </div>
+    <iframe class="duo-f" src="duo.html" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
     <p class="cap">Je ziet dus alleen wat je volgt!<br>Zonder Breinrot!</p>
     </div>
     <div class="stores rise2 later" style="--d:3.6s">
@@ -407,6 +399,7 @@
     qs.forEach(function (q) { q.classList.remove('on', 'gone'); });
     body.classList.add('done');
   }
+  addEventListener('message', function (e) { if (e.data && e.data.ltDuoH) document.querySelector('.duo-f').style.height = Math.ceil(e.data.ltDuoH) + 'px'; });
   document.getElementById('skipintro').addEventListener('click', function () {
     if (ended) return;
     timers.forEach(clearTimeout); timers = [];
