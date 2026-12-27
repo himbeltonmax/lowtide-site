@@ -12,9 +12,11 @@ src = open('index.html', encoding='utf-8').read()
 
 swap = [
     ('<html lang="en" data-lang="en">', '<html lang="nl" data-lang="nl">'),
-    ('Lowtide · Done with social media? See more friends in less time', 'Lowtide · Klaar met social media? Zie meer vrienden in minder tijd'),
-    ('Lowtide filters endless doomscrolling, suggested content, ads and AI content out of your social apps. See more friends in less time. Free iPhone beta.',
-     'Lowtide filtert eindeloos doomscrollen, aanbevolen content, advertenties en AI-content uit je social apps. Zie meer vrienden in minder tijd. Gratis iPhone beta.'),
+    ('Turn off algorithms with Lowtide · Less screen time', 'Zet algoritmes uit met Lowtide · Minder schermtijd'),
+    ('Turn off algorithms with Lowtide. See only who you follow on Instagram and YouTube: no endless doomscrolling, suggested content, Reels or Shorts. Less screen time, more friends. For iPhone and Android.',
+     'Zet algoritmes uit met Lowtide. Zie op Instagram en YouTube alleen wie je volgt: geen eindeloos doomscrollen, aanbevolen content, Reels of Shorts. Minder schermtijd, meer vrienden. Voor iPhone en Android.'),
+    ('<meta property="og:locale" content="en_GB">\n<meta property="og:locale:alternate" content="nl_NL">', '<meta property="og:locale" content="nl_NL">\n<meta property="og:locale:alternate" content="en_GB">'),
+    ('alt="Lowtide: social apps without algorithms"', 'alt="Lowtide: social apps zonder algoritmes"'),
     ('<meta property="og:url" content="https://lowtide.eu/">', '<meta property="og:url" content="https://lowtide.eu/nl/">'),
     ('<link rel="canonical" href="https://lowtide.eu/">', '<link rel="canonical" href="https://lowtide.eu/nl/">'),
 ]
