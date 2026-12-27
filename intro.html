@@ -120,6 +120,10 @@
   body.done .pgdots { display: flex; }
   .pgdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(247,250,245,.35); transition: background .3s, transform .3s; }
   #calm .road { border-top: 0; padding-top: 0; }
+  .s2-lock { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 7px 16px 7px 10px; border-radius: 999px; background: #f7faf5; color: #24443a; font: 600 15px/1.2 var(--sans); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  .s2-lock span { text-align: left; }
+  @media (max-width:380px){ .s2-lock { font-size: 13.5px; } }
+  .s2-lock svg { width: 24px; height: 24px; color: #3d7a66; flex: none; }
   .ex { position: relative; width: min(400px, 100%); background: #f7faf5; color: #3d6b5c; border-radius: 26px; padding: 26px 24px 24px; text-align: left; box-shadow: 0 14px 40px rgba(0,0,0,.18); }
   .ex h2 { font: 700 23px/1.2 var(--sans); color: #24443a; margin: 0 0 14px; padding-right: 40px; }
   .ex p { font-size: 17px; line-height: 1.5; margin: 0 0 12px; } .ex p:last-child { margin: 0; }
@@ -285,6 +289,7 @@
     <button class="down rise2 later" style="--d:.4s" type="button" data-to="s2" aria-label="Naar het verschil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="sec s2 wrap" id="s2">
+    <p class="s2-lock rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jouw eigen mobiel filtert instagram.com</span></p>
     <iframe class="duo-f rv" src="duo.html?v=6" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
     <button class="down rv" type="button" data-to="s3" aria-label="Naar downloaden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
