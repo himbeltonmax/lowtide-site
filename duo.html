@@ -621,11 +621,14 @@
   (function () {
     const duo = document.getElementById('duo'), feed = document.getElementById('duoScroll');
     if (!duo || !feed) return;
+    let W0 = -1, H0 = 0;
     function fit() {
+      // Height is read only when the width changes: Safari's toolbar resizing on scroll must not rescale the phone.
+      if (innerWidth !== W0) { W0 = innerWidth; H0 = parent !== window ? parent.innerHeight : innerHeight; }
       const w = duo.parentElement.clientWidth || duo.clientWidth;
       const gap = innerWidth <= 520 ? 12 : 22;
       let z = Math.min(.7, (w - 40) / 300);
-      z = Math.min(z, Math.max(300, (parent !== window ? parent.innerHeight : innerHeight) * .4) / 560);
+      z = Math.min(z, Math.max(300, H0 * .4) / 560);
       duo.style.setProperty('--z', Math.max(.4, z).toFixed(3));
       duo.parentElement.style.setProperty('--z', Math.max(.4, z).toFixed(3));
       const screen = feed.parentElement;
