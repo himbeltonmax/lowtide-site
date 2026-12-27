@@ -175,6 +175,8 @@
   .cap { font: 600 17px/1.4 var(--sans); color: var(--foam); text-align: center; }
   .duo-f { display: block; width: min(420px, calc(100vw - 32px)); height: 470px; border: 0; background: transparent; }
   .duo-f { pointer-events: none; }
+  #calm .sec > * { flex-shrink: 0; }
+  @media (max-height: 620px) { .s2 { gap: 8px; padding-top: 16px; padding-bottom: 16px; } .s2 .down { display: none; } }
   #tg { display: inline-flex; align-items: center; justify-content: center; width: min(340px, 100%); gap: 12px; font: 700 17px var(--sans); color: #2f5f4f; background: #f7faf5; border: 0; border-radius: 999px;
     padding: 13px 22px 13px 14px; cursor: pointer; box-shadow: 0 8px 24px rgba(10,30,24,.3); }
   #tg .dot { width: 46px; height: 28px; border-radius: 14px; background: #34c759; position: relative; flex: none; transition: background .3s ease; }
@@ -255,7 +257,7 @@
     <button class="down rise2 later" style="--d:.1s" type="button" data-to="s2" aria-label="Naar het verschil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="sec s2 wrap" id="s2">
-    <iframe class="duo-f rv" src="duo.html?v=4" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
+    <iframe class="duo-f rv" src="duo.html?v=5" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
     <button id="tg" class="rv" type="button"><span class="dot"></span><span id="tg-t">Zet Lowtide uit, zie verschil</span></button>
     <button class="down rv" type="button" data-to="s3" aria-label="Naar downloaden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
