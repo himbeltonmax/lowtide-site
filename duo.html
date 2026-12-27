@@ -629,8 +629,9 @@
       const gap = innerWidth <= 520 ? 12 : 22;
       let z = Math.min(.7, (w - 40) / 300);
       z = Math.min(z, Math.max(300, H0 * .4) / 560);
-      duo.style.setProperty('--z', Math.max(.4, z).toFixed(3));
-      duo.parentElement.style.setProperty('--z', Math.max(.4, z).toFixed(3));
+      z = Math.min(z, (H0 - 360) / 560); // small screens: phone, numbers and the switch all fit on one screen
+      duo.style.setProperty('--z', Math.max(.34, z).toFixed(3));
+      duo.parentElement.style.setProperty('--z', Math.max(.34, z).toFixed(3));
       const screen = feed.parentElement;
       feed.style.setProperty('--dist', Math.max(0, feed.offsetTop + feed.scrollHeight - screen.clientHeight + 8) + 'px');
     }
@@ -658,7 +659,7 @@
   })();
   (function () {
     function send() { parent.postMessage({ ltDuoH: document.body.scrollHeight + 4 }, '*'); }
-    addEventListener('load', send); addEventListener('resize', send); setTimeout(send, 300);
+    addEventListener('load', send); addEventListener('resize', send); setTimeout(send, 300); if (window.ResizeObserver) new ResizeObserver(send).observe(document.body); document.fonts && document.fonts.ready.then(send);
   })();
 </script>
 </body>
