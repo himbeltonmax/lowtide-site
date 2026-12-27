@@ -134,6 +134,10 @@
   body.more .feed > :nth-child(4) { animation-delay: 2.7s; }
   /* the part under the header waits until logo, title and subtitle stood alone in the middle */
   .later { display: none !important; }
+  .s1-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 420px; }
+  .s1-btns button { flex: 1 1 160px; padding: 16px 20px; border-radius: 999px; font: 700 17px var(--sans); cursor: pointer; }
+  .s1-btns .b1 { background: #f7faf5; color: #2f5f4f; border: 0; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .s1-btns .b2 { background: rgba(247,250,245,.12); color: var(--foam); border: 1px solid rgba(247,250,245,.5); }
   .rise2 { opacity: 0; transform: translateY(18px); }
   body.more .rise2 { animation: rise 1.4s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, .2s); }
   @keyframes rise { to { opacity: 1; transform: none; } }
@@ -173,7 +177,7 @@
     font: 500 11px var(--sans); color: rgba(247,250,245,.8); letter-spacing: .02em; text-shadow: 0 1px 6px rgba(0,0,0,.7); cursor: pointer; }
   body.done #skipintro { display: none; }
   .cap { font: 600 17px/1.4 var(--sans); color: var(--foam); text-align: center; }
-  .duo-f { display: block; width: min(420px, calc(100vw - 32px)); height: 470px; border: 0; background: transparent; }
+  .duo-f { display: block; width: min(560px, calc(100vw - 24px)); height: 470px; border: 0; background: transparent; }
   .duo-f { pointer-events: none; }
   #calm .sec > * { flex-shrink: 0; }
   @media (max-height: 620px) { .s2 { gap: 8px; padding-top: 16px; padding-bottom: 16px; } .s2 .down { display: none; } }
@@ -254,11 +258,11 @@
     <div class="brand rise" style="--d:.6s"><img src="icon.png" alt=""><span>Lowtide</span></div>
     <h1 class="calm-h rise" style="--d:1.9s">Jouw social apps.<br>Rustig &amp; simpel.</h1>
     <p class="calm-p rise" style="--d:3.1s">Verberg ruis, advertenties en het eindeloze scrollen.</p>
-    <button class="down rise2 later" style="--d:.1s" type="button" data-to="s2" aria-label="Naar het verschil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="s1-btns rise2 later" style="--d:.1s"><button type="button" class="b1" data-go="2">Download</button><button type="button" class="b2" data-go="1">Zie verschil</button></div>
+    <button class="down rise2 later" style="--d:.4s" type="button" data-to="s2" aria-label="Naar het verschil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="sec s2 wrap" id="s2">
-    <iframe class="duo-f rv" src="duo.html?v=5" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
-    <button id="tg" class="rv" type="button"><span class="dot"></span><span id="tg-t">Zet Lowtide uit, zie verschil</span></button>
+    <iframe class="duo-f rv" src="duo.html?v=6" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
     <button class="down rv" type="button" data-to="s3" aria-label="Naar downloaden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="sec s3 wrap" id="s3">
@@ -311,6 +315,7 @@
   calm.addEventListener('wheel', function (e) { e.preventDefault(); if (Date.now() - busy < 800 || Math.abs(e.deltaY) < 15) return; go(pg + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
   window.addEventListener('keydown', function (e) { if (!body.classList.contains('done')) return; if (/^(ArrowDown|PageDown| )$/.test(e.key)) go(pg + 1); if (/^(ArrowUp|PageUp)$/.test(e.key)) go(pg - 1); });
   document.querySelectorAll('.down').forEach(function (b) { b.addEventListener('click', function () { go(pg + 1); }); });
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.go); }); });
   if (reduce) { document.querySelectorAll('.later').forEach(function (n) { n.classList.remove('later'); }); body.classList.add('done', 'more'); return; }
 
   // Loud, neutral colour pairs for the fake "videos" (no brands, no photos).
@@ -450,11 +455,6 @@
     body.classList.add('done');
   }
   addEventListener('message', function (e) { if (!(e.data && e.data.ltDuoH)) return; var f = document.querySelector('.duo-f'), h = Math.ceil(e.data.ltDuoH); if (Math.abs((parseInt(f.style.height) || 0) - h) > 3) f.style.height = h + 'px'; });
-  document.getElementById('tg').addEventListener('click', function () {
-    var off = this.classList.toggle('off');
-    document.getElementById('tg-t').textContent = off ? 'Zet Lowtide aan, zie verschil' : 'Zet Lowtide uit, zie verschil';
-    var f = document.querySelector('.duo-f'); if (f.contentWindow) f.contentWindow.postMessage({ ltView: off ? 'loud' : 'calm' }, '*');
-  });
   document.getElementById('skipintro').addEventListener('click', function () {
     if (ended) return;
     timers.forEach(clearTimeout); timers = [];
