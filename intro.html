@@ -149,6 +149,11 @@
   .sites { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; color: var(--soft); font-size: 14px; margin-top: -8px; }
   .sites .site { display: inline-flex; align-items: center; gap: 7px; color: var(--foam); font-weight: 600; text-decoration: none; padding: 7px 13px; border-radius: 999px; background: rgba(247,250,245,.12); border: 1px solid rgba(247,250,245,.22); }
   .sites .soon { opacity: .6; }
+  .save { font-size: 14px; line-height: 1.6; color: rgba(247,250,245,.8); text-align: center; }
+  .save b { color: var(--foam); }
+  #skipintro { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 14px; z-index: 30; background: none; border: 0; padding: 6px 4px;
+    font: 500 11px var(--sans); color: rgba(247,250,245,.8); letter-spacing: .02em; text-shadow: 0 1px 6px rgba(0,0,0,.7); cursor: pointer; }
+  body.done #skipintro { display: none; }
   .demo { display: flex; flex-direction: column; align-items: center; gap: 16px; flex: none; }
   .stats { width: 280px; background: rgba(247,250,245,.12); border: 1px solid rgba(247,250,245,.22); border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 7px; text-align: left; }
   .stats small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: rgba(247,250,245,.6); }
@@ -179,7 +184,7 @@
 
   @media (max-width: 420px) { #skip { font-size: 18px; gap: 10px; padding: 13px 20px 13px 13px; } #skip .logo { width: 34px; height: 34px; border-radius: 9px; } }
   @media (prefers-reduced-motion: reduce) {
-    #noise, #shade, #qs, #skip, #guess, #hint { display: none !important; }
+    #noise, #shade, #qs, #skip, #skipintro, #guess, #hint { display: none !important; }
     #calm { transition: none !important; }
     .rise { opacity: 1 !important; transform: none !important; animation: none !important; }
     body.more .feed { animation: none !important; }
@@ -193,6 +198,7 @@
 <div id="noise" aria-hidden="true"><div id="plane"></div></div>
 <div id="shade" aria-hidden="true"></div>
 
+<button id="skipintro" type="button">Skip intro</button>
 <div id="guess">
   <div class="g-card">
     <h1 class="g-h">Wat is de schermtijd van je vriend of familie?</h1>
@@ -219,6 +225,7 @@
     <h1 class="calm-h rise" style="--d:1.9s">Jouw social apps.<br>Rustig &amp; simpel.</h1>
     <p class="calm-p rise" style="--d:3.1s">Verberg ruis, advertenties en het eindeloze scrollen.</p>
     <div class="demo rise2 later" style="--d:.2s">
+    <p class="save">Besparing vandaag: <b id="sv">1u 48m</b><br>Breinrot berichten: <b>126</b></p>
     <div class="phone" aria-hidden="true">
       <div class="screen">
         <div class="feed">
@@ -316,7 +323,9 @@
     var m = +gs.value; gt.textContent = m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + 'u ' + (m % 60) + 'm' : (m / 60) + 'u');
   });
   // Work the slider value out: share of 16 waking hours, and that share of an 80-year life.
+  function fmt(m) { m = Math.round(m); return m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + 'u ' + (m % 60) + 'm' : (m / 60) + 'u'); }
   function sums() {
+    document.getElementById('sv').textContent = fmt(+gs.value / 2);
     var h = +gs.value / 60, pct = Math.round(h / 16 * 100), yr = Math.round(h / 16 * 80);
     document.querySelectorAll('.n-pct').forEach(function (n) { n.textContent = pct + '%'; });
     document.querySelectorAll('.n-yr').forEach(function (n) { n.textContent = yr + ' jaar'; });
@@ -396,6 +405,13 @@
     qs.forEach(function (q) { q.classList.remove('on', 'gone'); });
     body.classList.add('done');
   }
+  document.getElementById('skipintro').addEventListener('click', function () {
+    if (ended) return;
+    timers.forEach(clearTimeout); timers = [];
+    sums(); ended = true; inQ = false; playing = false;
+    guess.classList.add('off'); hint.classList.remove('show'); document.getElementById('qs').style.pointerEvents = 'none';
+    finish();
+  });
   document.getElementById('skip').addEventListener('click', function () { this.classList.add('on'); this.classList.remove('call'); timers.forEach(clearTimeout); timers = []; later(slowStop, 350); });
   run();
 })();
