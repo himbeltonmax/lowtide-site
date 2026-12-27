@@ -99,6 +99,17 @@
   body.done #calm { opacity: 1; visibility: visible; transition: opacity 1.6s ease, visibility 0s; }
   .wrap { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
     padding: max(36px, env(safe-area-inset-top)) 22px max(40px, env(safe-area-inset-bottom)); text-align: center; }
+  #calm { scroll-snap-type: y proximity; }
+  .sec { min-height: 100vh; min-height: 100svh; scroll-snap-align: start; position: relative; }
+  .s1 { padding-bottom: 90px; }
+  .sec-h { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 8vw, 52px); line-height: 1.1; }
+  .s3 .save { font-size: 19px; }
+  .down { position: absolute; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); margin-left: -24px; width: 48px; height: 48px; border-radius: 50%;
+    border: 1px solid rgba(247,250,245,.35); background: rgba(247,250,245,.12); color: var(--foam); cursor: pointer; display: grid; place-items: center; }
+  .down svg { width: 24px; height: 24px; animation: bob 1.6s ease-in-out infinite; }
+  .s2 .down { position: static; margin: 0; }
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
   .brand { display: flex; align-items: center; gap: 12px; }
   .brand img { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 6px 18px rgba(20,50,40,.25); }
   .brand span { font-family: var(--serif); font-size: 34px; }
@@ -175,14 +186,6 @@
     .screen { border-radius: 27px; }
     .wrap { gap: 20px; }
   }
-  @media (min-width: 900px) and (min-height: 640px) {
-    .wrap { display: grid; grid-template-columns: auto auto; column-gap: 80px; row-gap: 22px; align-content: center; justify-content: center; text-align: left; }
-    .wrap > .demo { grid-column: 2; grid-row: 1 / span 8; align-self: center; }
-    .wrap > *:not(.demo) { grid-column: 1; justify-self: start; }
-    .sites { justify-content: flex-start; } .road { align-items: flex-start; }
-    .stores { justify-content: flex-start; max-width: 540px; }
-    .calm-p { margin-top: -8px; }
-  }
 
   @media (max-width: 420px) { #skip { font-size: 18px; gap: 10px; padding: 13px 20px 13px 13px; } #skip .logo { width: 34px; height: 34px; border-radius: 9px; } }
   @media (prefers-reduced-motion: reduce) {
@@ -190,6 +193,7 @@
     #calm { transition: none !important; }
     .rise { opacity: 1 !important; transform: none !important; animation: none !important; }
     body.more .feed { animation: none !important; }
+    .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
     .rise2 { opacity: 1 !important; transform: none !important; animation: none !important; }
     .feed > * { opacity: 1 !important; transform: none !important; animation: none !important; }
   }
@@ -222,20 +226,26 @@
 <button id="skip" type="button"><img class="logo" src="icon.png" alt="">Zet het algoritme uit<span class="dot"></span></button>
 
 <main id="calm">
-  <div class="wrap">
+  <section class="sec s1 wrap">
     <div class="brand rise" style="--d:.6s"><img src="icon.png" alt=""><span>Lowtide</span></div>
     <h1 class="calm-h rise" style="--d:1.9s">Jouw social apps.<br>Rustig &amp; simpel.</h1>
     <p class="calm-p rise" style="--d:3.1s">Verberg ruis, advertenties en het eindeloze scrollen.</p>
-    <div class="demo rise2 later" style="--d:.2s">
-    <p class="save">Besparing vandaag: <b id="sv">1u 48m</b><br>Breinrot berichten: <b>126</b></p>
-    <iframe class="duo-f" src="duo.html" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
-    <p class="cap">Je ziet dus alleen wat je volgt!<br>Zonder Breinrot!</p>
-    </div>
-    <div class="stores rise2 later" style="--d:3.6s">
+    <button class="down rise2 later" style="--d:.1s" type="button" data-to="s2" aria-label="Naar het verschil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </section>
+  <section class="sec s2 wrap" id="s2">
+    <h2 class="sec-h rv">Het verschil</h2>
+    <iframe class="duo-f rv" src="duo.html" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
+    <p class="cap rv">Je ziet dus alleen wat je volgt!<br>Zonder Breinrot!</p>
+    <button class="down rv" type="button" data-to="s3" aria-label="Naar wat je bespaart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </section>
+  <section class="sec s3 wrap" id="s3">
+    <h2 class="sec-h rv">Dit bespaar je</h2>
+    <p class="save rv">Besparing vandaag: <b id="sv">1u 48m</b><br>Breinrot berichten: <b>126</b></p>
+    <div class="stores rv">
       <a class="st-btn" href="https://testflight.apple.com/join/Edq4h1nu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Download iPhone</a>
       <a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Download Android</a>
     </div>
-    <div class="road rise2 later" style="--d:4.1s">
+    <div class="road rv">
       <h2>Roadmap</h2>
       <div class="sites"><span>✓ Nu</span>
       <span class="site"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg>instagram.com</span>
@@ -246,9 +256,9 @@
       <span class="site soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.3a2.8 2.8 0 1 1-2-2.7V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg>tiktok.com</span>
       </div>
     </div>
-    <p class="rh rise2 later" style="--d:4.3s">Lowtide | Robin Hood for time</p>
-    <p class="disc rise2 later" style="--d:4.5s">Niet gemaakt door of verbonden aan Instagram, YouTube, Meta of TikTok.</p>
-  </div>
+    <p class="rh rv">Lowtide | Robin Hood for time</p>
+    <p class="disc rv">Niet gemaakt door of verbonden aan Instagram, YouTube, Meta of TikTok.</p>
+  </section>
 </main>
 
 <script>
@@ -258,13 +268,15 @@
   window.addEventListener('resize', fit); fit();
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function showMore() {
-    // FLIP: the header slides calmly from the middle to its place while the rest fades in below
-    var head = [].slice.call(document.querySelectorAll('.brand, .calm-h, .calm-p')), before = head.map(function (n) { return n.getBoundingClientRect(); });
     document.querySelectorAll('.later').forEach(function (n) { n.classList.remove('later'); });
-    fit(); body.classList.add('more');
-    head.forEach(function (n, i) { var a = n.getBoundingClientRect(), dx = before[i].left - a.left, dy = before[i].top - a.top;
-      if (n.animate && (dx || dy)) n.animate([{ translate: dx + 'px ' + dy + 'px' }, { translate: '0 0' }], { duration: 1400, easing: 'cubic-bezier(.45,.05,.25,1)' }); });
+    body.classList.add('more');
   }
+  var calm = document.getElementById('calm');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { root: calm, threshold: .15 });
+    document.querySelectorAll('.rv').forEach(function (n) { io.observe(n); });
+  } else document.querySelectorAll('.rv').forEach(function (n) { n.classList.add('in'); });
+  document.querySelectorAll('.down').forEach(function (b) { b.addEventListener('click', function () { document.getElementById(b.dataset.to).scrollIntoView({ behavior: 'smooth' }); }); });
   if (reduce) { document.querySelectorAll('.later').forEach(function (n) { n.classList.remove('later'); }); body.classList.add('done', 'more'); return; }
 
   // Loud, neutral colour pairs for the fake "videos" (no brands, no photos).
