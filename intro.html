@@ -81,6 +81,7 @@
   .q { grid-area: 1 / 1; font-family: var(--serif); font-weight: 400; text-align: center; line-height: 1.08;
     font-size: clamp(40px, 8.4vw, 96px); letter-spacing: -0.01em; max-width: 12em;
     text-shadow: 0 4px 30px rgba(0,0,0,.6); opacity: 0; transform: translateY(18px) scale(.97); }
+  .q.long { font-size: clamp(34px, 7vw, 80px); line-height: 1.16; max-width: 13em; text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 4px 34px rgba(0,0,0,.75); }
   /* one question at a time; swipe up for the next (old one slides up and out) */
   .q { transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); transform: translateY(70px); }
   .q.on { opacity: 1; transform: none; }
@@ -266,8 +267,8 @@
 </div>
 <div id="qs" aria-live="polite">
   <p class="q"><b class="n-min">3u 36m</b><br>is <b class="n-pct">23%</b> van je dag.<br><b class="n-yr">18 jaar</b> van je leven</p>
-  <p class="q">Wat jij online ziet<br>bepaal je niet zelf.<br>Dat doen algoritmes.</p>
-  <p class="q">Algoritmes leren je<br>verslaafd te houden met videos<br>die inspelen op gevoel.</p>
+  <p class="q long">Jij bepaalt niet<br>wat je online ziet.<br>Dat doen algoritmes.</p>
+  <p class="q long">Algoritmes houden<br>je verslaafd met video's<br>die inspelen op je gevoel.</p>
   <p class="q">Wat als je weer kan kiezen<br>wie &amp; wat je ziet?</p>
   <p class="q last">Wat als je algoritmes<br>en advertenties kan uitzetten?</p>
 </div>
@@ -279,7 +280,7 @@
     <div class="brand rise" style="--d:.6s"><img src="icon.png" alt=""><span>Lowtide</span></div>
     <h1 class="calm-h rise" style="--d:1.9s">Jouw social apps.<br>Rustig &amp; simpel.</h1>
     <p class="calm-p rise" style="--d:3.1s">Verberg ruis, breinrot, advertenties en het eindeloze scrollen.</p>
-    <p class="calm-y rise" style="--d:4s">Lowtide geeft in jouw geval <b class="n-yr2">9 jaar</b> van je leven terug<span>50% ruis weg · 50% van je tijd bespaard</span></p>
+    <p class="calm-y rise" style="--d:4s">Lowtide geeft in jouw geval <b class="n-yr2">9 jaar</b> van je leven terug<span>Filtert ~50% ruis weg · 50% van je tijd bespaard</span></p>
     <div class="s1-btns rise2 later" style="--d:.1s"><button type="button" class="b1" data-go="2">Download</button><button type="button" class="b2" data-go="1">Bekijk hoe</button></div>
     <button class="down rise2 later" style="--d:.4s" type="button" data-to="s2" aria-label="Naar het verschil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
