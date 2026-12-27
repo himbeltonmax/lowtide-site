@@ -263,7 +263,7 @@
   </div>
 </div>
 <div id="qs" aria-live="polite">
-  <p class="q">Dat is <b class="n-pct">23%</b> van je tijd<br>en <b class="n-yr">18 jaar</b> van je leven</p>
+  <p class="q"><b class="n-min">3u 36m</b><br>is <b class="n-pct">23%</b> van je tijd<br><b class="n-yr">18 jaar</b> van je leven</p>
   <p class="q">Wat als je weer kan kiezen<br>wie &amp; wat je ziet?</p>
   <p class="q">Wat als je advertenties kan uitzetten?</p>
   <p class="q last">Wat als je algoritmes kan uitzetten?</p>
@@ -407,6 +407,7 @@
     var h = +gs.value / 60, pct = Math.round(h / 16 * 100), yr = Math.round(h / 16 * 80);
     document.querySelectorAll('.n-pct').forEach(function (n) { n.textContent = pct + '%'; });
     document.querySelectorAll('.n-yr').forEach(function (n) { n.textContent = yr + ' jaar'; });
+    document.querySelectorAll('.n-min').forEach(function (n) { n.textContent = fmt(+gs.value); });
     document.querySelectorAll('.n-yr2').forEach(function (n) { n.textContent = Math.round(yr / 2) + ' jaar'; });
   }
   document.getElementById('gnext').addEventListener('click', function () { sums(); sendMin(+gs.value); guess.classList.add('off'); later(questions, 500); });
