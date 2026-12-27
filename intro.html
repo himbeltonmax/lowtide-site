@@ -335,12 +335,15 @@
   });
   // Work the slider value out: share of 16 waking hours, and that share of an 80-year life.
   function fmt(m) { m = Math.round(m); return m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + 'u ' + (m % 60) + 'm' : (m / 60) + 'u'); }
+  var ltMin = 0;
+  function sendMin(m) { ltMin = m || ltMin; var f = document.querySelector('.duo-f'); if (ltMin && f && f.contentWindow) f.contentWindow.postMessage({ ltMin: ltMin }, '*'); }
+  document.querySelector('.duo-f').addEventListener('load', function () { sendMin(); });
   function sums() {
     var h = +gs.value / 60, pct = Math.round(h / 16 * 100), yr = Math.round(h / 16 * 80);
     document.querySelectorAll('.n-pct').forEach(function (n) { n.textContent = pct + '%'; });
     document.querySelectorAll('.n-yr').forEach(function (n) { n.textContent = yr + ' jaar'; });
   }
-  document.getElementById('gnext').addEventListener('click', function () { sums(); guess.classList.add('off'); later(questions, 500); });
+  document.getElementById('gnext').addEventListener('click', function () { sums(); sendMin(+gs.value); guess.classList.add('off'); later(questions, 500); });
 
   function run() {
     ended = false; body.classList.remove('done');
@@ -419,7 +422,7 @@
   document.getElementById('skipintro').addEventListener('click', function () {
     if (ended) return;
     timers.forEach(clearTimeout); timers = [];
-    sums(); ended = true; inQ = false; playing = false;
+    if (!inQ) sendMin(120); ended = true; inQ = false; playing = false;
     guess.classList.add('off'); hint.classList.remove('show'); document.getElementById('qs').style.pointerEvents = 'none';
     finish();
     later(function () { document.getElementById('s3').scrollIntoView(); document.querySelectorAll('.s3 .rv').forEach(function (n) { n.classList.add('in'); }); }, 700);
