@@ -99,8 +99,7 @@
   body.done #calm { opacity: 1; visibility: visible; transition: opacity 1.6s ease, visibility 0s; }
   .wrap { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
     padding: max(36px, env(safe-area-inset-top)) 22px max(40px, env(safe-area-inset-bottom)); text-align: center; }
-  #calm { scroll-snap-type: y proximity; }
-  .sec { min-height: 100vh; min-height: 100svh; scroll-snap-align: start; position: relative; }
+  .sec { min-height: 100vh; min-height: 100svh; position: relative; }
   .s1 { padding-bottom: 90px; }
   .sec-h { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 7vw, 48px); line-height: 1.1; }
   .s2 { gap: 14px; }
@@ -249,7 +248,7 @@
     <button class="down rise2 later" style="--d:.1s" type="button" data-to="s2" aria-label="Naar het verschil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="sec s2 wrap" id="s2">
-    <iframe class="duo-f rv" src="duo.html" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
+    <iframe class="duo-f rv" src="duo.html?v=4" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
     <button id="tg" class="rv" type="button"><span class="dot"></span><span id="tg-t">Zet Lowtide uit, zie verschil</span></button>
     <button class="down rv" type="button" data-to="s3" aria-label="Naar downloaden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
@@ -413,6 +412,7 @@
       document.getElementById('shade').style.opacity = 0;
       qs.forEach(function (q) { q.classList.remove('on', 'gone'); });
       fit(); body.classList.add('done'); later(showMore, 4300);
+      later(function () { document.getElementById('noise').style.display = 'none'; document.getElementById('shade').style.display = 'none'; }, 1600);
     }, 500);
   }
   function skip() {
@@ -424,7 +424,7 @@
     qs.forEach(function (q) { q.classList.remove('on', 'gone'); });
     body.classList.add('done');
   }
-  addEventListener('message', function (e) { if (e.data && e.data.ltDuoH) document.querySelector('.duo-f').style.height = Math.ceil(e.data.ltDuoH) + 'px'; });
+  addEventListener('message', function (e) { if (!(e.data && e.data.ltDuoH)) return; var f = document.querySelector('.duo-f'), h = Math.ceil(e.data.ltDuoH); if (Math.abs((parseInt(f.style.height) || 0) - h) > 3) f.style.height = h + 'px'; });
   document.getElementById('tg').addEventListener('click', function () {
     var off = this.classList.toggle('off');
     document.getElementById('tg-t').textContent = off ? 'Zet Lowtide aan, zie verschil' : 'Zet Lowtide uit, zie verschil';
