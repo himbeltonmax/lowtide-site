@@ -205,7 +205,7 @@
 <div id="noise" aria-hidden="true"><div id="plane"></div></div>
 <div id="shade" aria-hidden="true"></div>
 
-<button id="skipintro" type="button">Skip intro</button>
+<button id="skipintro" type="button">Download Lowtide</button>
 <div id="guess">
   <div class="g-card">
     <h1 class="g-h">Wat is de schermtijd van je vriend of familie?</h1>
@@ -419,6 +419,7 @@
     sums(); ended = true; inQ = false; playing = false;
     guess.classList.add('off'); hint.classList.remove('show'); document.getElementById('qs').style.pointerEvents = 'none';
     finish();
+    later(function () { document.getElementById('s3').scrollIntoView(); document.querySelectorAll('.s3 .rv').forEach(function (n) { n.classList.add('in'); }); }, 700);
   });
   document.getElementById('skip').addEventListener('click', function () { this.classList.add('on'); this.classList.remove('call'); timers.forEach(clearTimeout); timers = []; later(slowStop, 350); });
   run();
