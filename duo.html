@@ -568,13 +568,23 @@
   .duo { margin: 0 !important; padding: 0 !important; border: 0 !important; }
   .duo-box { padding: 14px 16px 0; box-sizing: border-box; }
   .duo .phone { box-shadow: none !important; }
+  body.one.calm .d-col:first-child, body.one.calm .im-col.l { display: none; }
+  body.one.loud .d-col:last-child, body.one.loud .im-col.c { display: none; }
+  body.one .duo, body.one .dimp .im-cols { gap: 0; }
+  .tg-wrap { text-align: center; padding: 18px 0 2px; }
+  #tg { display: inline-flex; align-items: center; gap: 12px; font: 700 17px var(--sans); color: #2f5f4f; background: #f7faf5; border: 0; border-radius: 999px;
+    padding: 13px 22px 13px 14px; cursor: pointer; box-shadow: 0 8px 24px rgba(10,30,24,.3); }
+  #tg .dot { width: 46px; height: 28px; border-radius: 14px; background: #34c759; position: relative; flex: none; transition: background .3s ease; }
+  #tg .dot::after { content: ""; position: absolute; top: 3px; left: 21px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .3s ease; }
+  body.loud #tg .dot { background: #c9d6cf; } body.loud #tg .dot::after { left: 3px; }
+
 </style>
 </head>
-<body>
+<body class="one calm">
 <!-- Copy of the homepage side-by-side phones (index.html .duo-box), for the intro (intro.html iframe). Update together. -->
 <div class="duo-box">
     <div class="duo" id="duo">
-      <div class="d-col"><span class="d-lbl l" aria-hidden="true">&nbsp;</span><div class="d-fit"><div class="phone" aria-hidden="true">
+      <div class="d-col"><span class="d-lbl l">Zonder Lowtide</span><div class="d-fit"><div class="phone" aria-hidden="true">
         <div class="screen loud">
           <div class="s-head"><span></span><span class="thief" title=""><svg viewBox="0 0 24 24"><path d="M2.5 22c0-3.2 1.6-5.6 3.6-6.8C5.5 8.5 8 2.5 12 2.5s6.5 6 5.9 12.7c2 1.2 3.6 3.6 3.6 6.8z" fill="currentColor" stroke="none"/><ellipse cx="12" cy="11.6" rx="4.2" ry="5" fill="#fff5f3" stroke="none"/><rect x="7.4" y="9.6" width="9.2" height="3.4" rx="1.7" fill="currentColor" stroke="none"/><circle cx="10.2" cy="11.3" r=".95" fill="#fff" stroke="none"/><circle cx="13.8" cy="11.3" r=".95" fill="#fff" stroke="none"/></svg></span></div><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="feed">
@@ -587,7 +597,7 @@
           </div>
         </div>
       </div></div></div>
-      <div class="d-col"><span class="d-lbl c dev-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span lang="nl">Met Lowtide</span><span lang="en">With Lowtide</span></span><div class="d-fit"><div class="phone is-calm" aria-hidden="true">
+      <div class="d-col"><span class="d-lbl c">Met Lowtide</span><div class="d-fit"><div class="phone is-calm" aria-hidden="true">
         <img class="phone-logo" src="icon.png" alt="" width="56" height="56">
         <div class="screen loud">
           <div class="s-head"><span></span><span class="thief" title=""><svg viewBox="0 0 24 24"><path d="M2.5 22c0-3.2 1.6-5.6 3.6-6.8C5.5 8.5 8 2.5 12 2.5s6.5 6 5.9 12.7c2 1.2 3.6 3.6 3.6 6.8z" fill="currentColor" stroke="none"/><ellipse cx="12" cy="11.6" rx="4.2" ry="5" fill="#fff5f3" stroke="none"/><rect x="7.4" y="9.6" width="9.2" height="3.4" rx="1.7" fill="currentColor" stroke="none"/><circle cx="10.2" cy="11.3" r=".95" fill="#fff" stroke="none"/><circle cx="13.8" cy="11.3" r=".95" fill="#fff" stroke="none"/></svg></span></div><div class="stories"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -602,6 +612,7 @@
         </div>
       </div></div></div>
     </div>
+<div class="tg-wrap"><button id="tg" type="button"><span class="dot"></span><span id="tg-t">Zet Lowtide uit, zie verschil</span></button></div>
     <!-- max 12-17: impact lines under the phones, same as bedrijven (example numbers, max's own) -->
     <div class="dimp"><div class="im-cols"><div class="im-col l"><ul><li class="bad"><span lang="nl">2 uur social media</span><span lang="en">2 hours of social media</span></li><li class="mid"><span lang="nl">20 vrienden gezien</span><span lang="en">20 friends seen</span></li><li class="bad"><span lang="nl">28 advertenties</span><span lang="en">28 ads</span></li><li class="bad"><span lang="nl">52 aanbevolen posts</span><span lang="en">52 suggested posts</span></li></ul></div><div class="im-col c"><ul><li class="good"><span lang="nl">1 uur social media</span><span lang="en">1 hour of social media</span></li><li class="good"><span lang="nl">30 vrienden gezien</span><span lang="en">30 friends seen</span></li><li class="good"><span lang="nl">0 advertenties</span><span lang="en">0 ads</span></li><li class="good"><span lang="nl">0 aanbevolen posts</span><span lang="en">0 suggested posts</span></li></ul></div></div></div>
     </div>
@@ -614,8 +625,8 @@
     function fit() {
       const w = duo.parentElement.clientWidth || duo.clientWidth;
       const gap = innerWidth <= 520 ? 12 : 22;
-      let z = Math.min(.8, (w - gap - 8) / 600);
-      if (innerWidth > 900) z = Math.min(z, (Math.max(520, innerHeight * .8) - 250) / 600);
+      let z = Math.min(.7, (w - 40) / 300);
+      z = Math.min(z, Math.max(300, (parent !== window ? parent.innerHeight : innerHeight) * .4) / 560);
       duo.style.setProperty('--z', Math.max(.4, z).toFixed(3));
       duo.parentElement.style.setProperty('--z', Math.max(.4, z).toFixed(3));
       const screen = feed.parentElement;
@@ -625,7 +636,16 @@
   })();
 
   (function () {
-    function send() { parent.postMessage({ ltDuoH: document.querySelector('.duo-box').getBoundingClientRect().height + 8 }, '*'); }
+    var b = document.body, t = document.getElementById('tg-t');
+    document.getElementById('tg').addEventListener('click', function () {
+      var loud = b.classList.toggle('loud'); b.classList.toggle('calm', !loud);
+      t.textContent = loud ? 'Zet Lowtide aan' : 'Zet Lowtide uit, zie verschil';
+      var f = document.getElementById('duoScroll'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+      dispatchEvent(new Event('resize'));
+    });
+  })();
+  (function () {
+    function send() { parent.postMessage({ ltDuoH: document.body.scrollHeight + 4 }, '*'); }
     addEventListener('load', send); addEventListener('resize', send); setTimeout(send, 300);
   })();
 </script>
