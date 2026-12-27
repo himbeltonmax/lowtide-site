@@ -18,7 +18,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body { font-family: var(--sans); color: var(--foam); background: #0c1411; -webkit-font-smoothing: antialiased; overflow: hidden; }
-  body.done { overflow-y: auto; }
+  body.done { overflow: hidden; }
 
   /* ---------- Intro: the noisy feed ---------- */
   #noise { position: fixed; inset: 0; overflow: hidden; perspective: 1100px; perspective-origin: 50% 45%; background: #0c1411; transition: opacity 1.4s ease; z-index: 1; }
@@ -97,6 +97,13 @@
     background: linear-gradient(180deg, var(--top) 0%, var(--bottom) 62%, var(--deep) 100%);
     opacity: 0; visibility: hidden; transition: opacity 1.6s ease, visibility 0s linear 1.6s; }
   body.done #calm { opacity: 1; visibility: visible; transition: opacity 1.6s ease, visibility 0s; }
+  /* calm part pages like Reels: one screen per swipe, moved by JS (no native scroll) */
+  #calm { overflow: hidden; touch-action: none; overscroll-behavior: none; }
+  #calm .sec { height: 100vh; height: 100svh; transform: translate3d(0, calc(var(--pg, 0) * -100%), 0); transition: transform .7s cubic-bezier(.22,.8,.24,1); }
+  .pgdots { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 5; display: none; flex-direction: column; gap: 8px; }
+  body.done .pgdots { display: flex; }
+  .pgdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(247,250,245,.35); transition: background .3s, transform .3s; }
+  .pgdots i.on { background: var(--foam); transform: scale(1.35); }
   .wrap { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
     padding: max(36px, env(safe-area-inset-top)) 22px max(40px, env(safe-area-inset-bottom)); text-align: center; }
   .sec { min-height: 100vh; min-height: 100svh; position: relative; }
@@ -270,6 +277,7 @@
     <p class="disc rv">Niet gemaakt door of verbonden aan Instagram, YouTube, Meta of TikTok.</p>
   </section>
 </main>
+<div class="pgdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 
 <script>
 (function () {
@@ -283,10 +291,24 @@
   }
   var calm = document.getElementById('calm');
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { root: calm, threshold: .15 });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .01 });
     document.querySelectorAll('.rv').forEach(function (n) { io.observe(n); });
   } else document.querySelectorAll('.rv').forEach(function (n) { n.classList.add('in'); });
-  document.querySelectorAll('.down').forEach(function (b) { b.addEventListener('click', function () { document.getElementById(b.dataset.to).scrollIntoView({ behavior: 'smooth' }); }); });
+  // Calm part: one screen per swipe (like Reels).
+  var secs = calm.querySelectorAll('.sec'), pg = 0, busy = 0, cy = null, dots = document.querySelectorAll('.pgdots i');
+  function go(n) {
+    n = Math.max(0, Math.min(secs.length - 1, n)); if (n === pg && n) return; pg = n; busy = Date.now();
+    calm.style.setProperty('--pg', n);
+    secs[n].querySelectorAll('.rv').forEach(function (x) { x.classList.add('in'); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === n); });
+  }
+  window.goPage = go;
+  calm.addEventListener('touchstart', function (e) { cy = e.touches[0].clientY; }, { passive: true });
+  calm.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+  calm.addEventListener('touchend', function (e) { if (cy === null) return; var dy = e.changedTouches[0].clientY - cy; cy = null; if (Math.abs(dy) > 40) go(pg + (dy < 0 ? 1 : -1)); });
+  calm.addEventListener('wheel', function (e) { e.preventDefault(); if (Date.now() - busy < 800 || Math.abs(e.deltaY) < 15) return; go(pg + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
+  window.addEventListener('keydown', function (e) { if (!body.classList.contains('done')) return; if (/^(ArrowDown|PageDown| )$/.test(e.key)) go(pg + 1); if (/^(ArrowUp|PageUp)$/.test(e.key)) go(pg - 1); });
+  document.querySelectorAll('.down').forEach(function (b) { b.addEventListener('click', function () { go(pg + 1); }); });
   if (reduce) { document.querySelectorAll('.later').forEach(function (n) { n.classList.remove('later'); }); body.classList.add('done', 'more'); return; }
 
   // Loud, neutral colour pairs for the fake "videos" (no brands, no photos).
@@ -316,7 +338,7 @@
     anims.push({ el: col, first: set[0], dur: dur, t: Math.random() * dur, loop: 0 });
   }
   // One frame loop moves every column in pixels; the loop length is measured, so the wrap is exact (no jumps).
-  var cur = 1, playing = true, last = 0;
+  var cur = 1, playing = true, last = 0, stopLoop = false;
   function measure() { anims.forEach(function (c) { var clone = c.el.children[per]; c.loop = clone.offsetTop - c.first.offsetTop; }); }
   measure(); window.addEventListener('resize', measure);
   (function frame(now) {
@@ -325,7 +347,7 @@
       c.t = (c.t + dt * cur) % c.dur;
       c.el.style.transform = 'translate3d(0,' + (-(c.t / c.dur) * c.loop).toFixed(2) + 'px,0)';
     });
-    requestAnimationFrame(frame);
+    if (!stopLoop) requestAnimationFrame(frame);
   })(performance.now());
 
   var qs = document.querySelectorAll('.q'), timers = [], ended = false;
@@ -388,7 +410,8 @@
   }
   var ty = null;
   window.addEventListener('touchstart', function (e) { if (inQ) ty = e.touches[0].clientY; }, { passive: true });
-  window.addEventListener('touchmove', function (e) { if (inQ) e.preventDefault(); }, { passive: false });
+  function tm(e) { if (inQ) e.preventDefault(); }
+  window.addEventListener('touchmove', tm, { passive: false });
   window.addEventListener('touchend', function (e) { if (inQ && ty !== null) { var dy = e.changedTouches[0].clientY - ty; ty = null; if (dy < -40) next(); } });
   window.addEventListener('wheel', function (e) { if (inQ && e.deltaY > 20) next(); }, { passive: true });
   window.addEventListener('keydown', function (e) { if (inQ && /^(ArrowDown|ArrowRight|PageDown| |Enter)$/.test(e.key)) next(); });
@@ -411,8 +434,8 @@
       document.getElementById('noise').style.opacity = 0;
       document.getElementById('shade').style.opacity = 0;
       qs.forEach(function (q) { q.classList.remove('on', 'gone'); });
-      fit(); body.classList.add('done'); later(showMore, 4300);
-      later(function () { document.getElementById('noise').style.display = 'none'; document.getElementById('shade').style.display = 'none'; }, 1600);
+      fit(); body.classList.add('done'); window.removeEventListener('touchmove', tm); later(showMore, 4300);
+      later(function () { document.getElementById('noise').style.display = 'none'; document.getElementById('shade').style.display = 'none'; stopLoop = true; }, 1600);
     }, 500);
   }
   function skip() {
@@ -436,7 +459,7 @@
     if (!inQ) sendMin(120); ended = true; inQ = false; playing = false;
     guess.classList.add('off'); hint.classList.remove('show'); document.getElementById('qs').style.pointerEvents = 'none';
     finish();
-    later(function () { document.getElementById('s3').scrollIntoView(); document.querySelectorAll('.s3 .rv').forEach(function (n) { n.classList.add('in'); }); }, 700);
+    later(function () { go(2); document.querySelectorAll('.s3 .rv').forEach(function (n) { n.classList.add('in'); }); }, 700);
   });
   document.getElementById('skip').addEventListener('click', function () { this.classList.add('on'); this.classList.remove('call'); timers.forEach(clearTimeout); timers = []; later(slowStop, 350); });
   run();
