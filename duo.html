@@ -614,7 +614,7 @@
     </div>
 <div class="tg-wrap"><button id="tg" type="button"><span class="dot"></span><span id="tg-t">Zet Lowtide uit, zie verschil</span></button></div>
     <!-- max 12-17: impact lines under the phones, same as bedrijven (example numbers, max's own) -->
-    <div class="dimp"><div class="im-cols"><div class="im-col l"><ul><li class="bad"><span lang="nl">2 uur social media</span><span lang="en">2 hours of social media</span></li><li class="mid"><span lang="nl">20 vrienden gezien</span><span lang="en">20 friends seen</span></li><li class="bad"><span lang="nl">28 advertenties</span><span lang="en">28 ads</span></li><li class="bad"><span lang="nl">52 aanbevolen posts</span><span lang="en">52 suggested posts</span></li></ul></div><div class="im-col c"><ul><li class="good"><span lang="nl">1 uur social media</span><span lang="en">1 hour of social media</span></li><li class="good"><span lang="nl">30 vrienden gezien</span><span lang="en">30 friends seen</span></li><li class="good"><span lang="nl">0 advertenties</span><span lang="en">0 ads</span></li><li class="good"><span lang="nl">0 aanbevolen posts</span><span lang="en">0 suggested posts</span></li></ul></div></div></div>
+    <div class="dimp"><div class="im-cols"><div class="im-col l"><ul><li class="bad"><span lang="nl" data-k="t0">2 uur social media</span><span lang="en">2 hours of social media</span></li><li class="mid"><span lang="nl" data-k="f0">20 vrienden gezien</span><span lang="en">20 friends seen</span></li><li class="bad"><span lang="nl" data-k="a0">28 advertenties</span><span lang="en">28 ads</span></li><li class="bad"><span lang="nl" data-k="r0">52 aanbevolen posts</span><span lang="en">52 suggested posts</span></li></ul></div><div class="im-col c"><ul><li class="good"><span lang="nl" data-k="t1">1 uur social media</span><span lang="en">1 hour of social media</span></li><li class="good"><span lang="nl" data-k="f1">30 vrienden gezien</span><span lang="en">30 friends seen</span></li><li class="good"><span lang="nl">0 advertenties</span><span lang="en">0 ads</span></li><li class="good"><span lang="nl">0 aanbevolen posts</span><span lang="en">0 suggested posts</span></li></ul></div></div></div>
     </div>
 
 <script>
@@ -641,6 +641,18 @@
       var loud = b.classList.toggle('loud'); b.classList.toggle('calm', !loud);
       t.textContent = loud ? 'Zet Lowtide aan' : 'Zet Lowtide uit, zie verschil';
       var f = document.getElementById('duoScroll'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+      dispatchEvent(new Event('resize'));
+    });
+  })();
+  // Numbers follow the time filled in on the intro slider (default 2 uur = max's example: 20/28/52 vs 1 uur/30/0/0).
+  (function () {
+    function t(m) { m = Math.round(m); var h = Math.floor(m / 60), r = m % 60; return h ? (r ? h + 'u ' + r + 'm' : h + ' uur') : r + ' min'; }
+    function set(k, v) { var n = document.querySelector('[data-k="' + k + '"]'); if (n) n.textContent = v; }
+    addEventListener('message', function (e) {
+      var m = e.data && +e.data.ltMin; if (!m) return; var x = m / 120;
+      set('t0', t(m) + ' social media'); set('f0', Math.round(20 * x) + ' vrienden gezien');
+      set('a0', Math.round(28 * x) + ' advertenties'); set('r0', Math.round(52 * x) + ' aanbevolen posts');
+      set('t1', t(m / 2) + ' social media'); set('f1', Math.round(30 * x) + ' vrienden gezien');
       dispatchEvent(new Event('resize'));
     });
   })();
