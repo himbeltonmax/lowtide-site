@@ -277,8 +277,8 @@
   </div>
 </div>
 <div id="qs" aria-live="polite">
-  <p class="q long"><b class="n-pct">23%</b> van elk wakker uur<br>dat je ooit zult hebben,<br>weg.<br><b class="n-yr">18 jaar</b> van je leven.</p>
-  <p class="q long">Meer dan de helft<br>van wat jij ziet op social media<br>zijn advertenties &amp;<br>aanbevolen video's.</p>
+  <p class="q long"><b class="n-yr">18 jaar</b> van je leven<br>gaat op aan schermtijd.</p>
+  <p class="q long">De helft van die tijd<br>kies jij niet wat je ziet.<br>Dat doen algoritmes,<br>met advertenties &amp;<br>aanbevolen video's.</p>
   <p class="q long">Algoritmes houden<br>je verslaafd met video's<br>die inspelen op je gevoel.</p>
   <p class="q">Wat als je weer kan kiezen<br>wie &amp; wat je ziet?</p>
   <p class="q last">Wat als je algoritmes<br>en advertenties kan uitzetten?</p>
@@ -357,7 +357,7 @@
     e.preventDefault(); if (Math.abs(e.deltaY) < 2) return;
     var now = Date.now(), dir = e.deltaY > 0 ? 1 : -1, fresh = now - lastW > 160 || dir !== wDir; lastW = now;
     // a long, strong swipe keeps paging (fast top to bottom); weak momentum tails don't
-    if (fresh || (now - busy > 420 && Math.abs(e.deltaY) > 35)) { wDir = dir; go(pg + dir); }
+    wDir = dir; if (fresh) go(pg + dir);
   }, { passive: false });
   window.addEventListener('keydown', function (e) { if (!body.classList.contains('done')) return; if (/^(ArrowDown|PageDown| )$/.test(e.key)) go(pg + 1); if (/^(ArrowUp|PageUp)$/.test(e.key)) go(pg - 1); });
   document.querySelectorAll('.down').forEach(function (b) { b.addEventListener('click', function () { go(pg + 1); }); });
@@ -462,6 +462,11 @@
     var now = Date.now(); if (now - lastStep < 650) return; lastStep = now;
     if (qi < qs.length - 1) show(qi + 1);
   }
+  function prev() {
+    if (!inQ || ended) return;
+    var now = Date.now(); if (now - lastStep < 650) return; lastStep = now;
+    if (qi > 0) show(qi - 1);
+  }
   function questions() {
     document.getElementById('qs').style.pointerEvents = 'auto';
     inQ = true; lastStep = 0;
@@ -472,9 +477,15 @@
   window.addEventListener('touchstart', function (e) { if (inQ) ty = e.touches[0].clientY; }, { passive: true });
   function tm(e) { if (inQ) e.preventDefault(); }
   window.addEventListener('touchmove', tm, { passive: false });
-  window.addEventListener('touchend', function (e) { if (inQ && ty !== null) { var dy = e.changedTouches[0].clientY - ty; ty = null; if (dy < -40) next(); } });
-  window.addEventListener('wheel', function (e) { if (inQ && e.deltaY > 20) next(); }, { passive: true });
-  window.addEventListener('keydown', function (e) { if (inQ && /^(ArrowDown|ArrowRight|PageDown| |Enter)$/.test(e.key)) next(); });
+  window.addEventListener('touchend', function (e) { if (inQ && ty !== null) { var dy = e.changedTouches[0].clientY - ty; ty = null; if (dy < -40) next(); else if (dy > 40) prev(); } });
+  // Trackpad/wheel: one question per gesture. Mac momentum keeps sending events <160ms apart; those are ignored.
+  var qLastW = 0, qDir = 0;
+  window.addEventListener('wheel', function (e) {
+    if (!inQ || Math.abs(e.deltaY) < 4) return;
+    var now = Date.now(), dir = e.deltaY > 0 ? 1 : -1, fresh = now - qLastW > 160 || dir !== qDir; qLastW = now; qDir = dir;
+    if (fresh) { if (dir > 0) next(); else prev(); }
+  }, { passive: true });
+  window.addEventListener('keydown', function (e) { if (inQ && /^(ArrowDown|ArrowRight|PageDown| |Enter)$/.test(e.key)) next(); if (inQ && /^(ArrowUp|ArrowLeft|PageUp)$/.test(e.key)) prev(); });
   hint.addEventListener('click', next);
   document.getElementById('qs').addEventListener('click', next);
 
