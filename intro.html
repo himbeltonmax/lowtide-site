@@ -124,6 +124,17 @@
   .one-st { flex-wrap: nowrap; max-width: 540px; gap: 10px; }
   .one-st .st-btn { width: auto; flex: 1 1 0; font-size: 15px; padding: 13px 12px; gap: 7px; }
   .one .disc { margin-top: 0; }
+  /* calmer outro: fewer boxes, more air */
+  #calm .sec.one { gap: 18px; }
+  .one-h { font-size: clamp(24px, 5.4vw, 36px); }
+  .one .s2-lock { background: none; box-shadow: none; padding: 0; color: rgba(247,250,245,.85); font-size: 14px; font-weight: 500; }
+  .one .s2-lock svg { width: 18px; height: 18px; color: rgba(247,250,245,.85); }
+  .one .s2-lock svg path[stroke="#f7faf5"] { stroke: #4f8a74; }
+  .one .calm-y { font-size: 15px; font-weight: 500; color: rgba(247,250,245,.85); }
+  @media (max-width: 560px) { .one-st .st-btn { width: auto; } }
+  .one-st .st-btn { font-size: 14px; padding: 11px 10px; box-shadow: none; }
+  .one-st .st-btn + .st-btn { background: rgba(247,250,245,.12); color: var(--foam); border: 1px solid rgba(247,250,245,.45); }
+  .one .disc { font-size: 10.5px; opacity: .8; }
   .q.cost .cost-h { display: block; margin-bottom: .45em; }
   .q.cost ul { list-style: none; margin: 0 auto; padding: 0; display: inline-block; text-align: left; }
   .q.cost li { margin: .18em 0; font-size: .78em; white-space: nowrap; }
