@@ -123,10 +123,8 @@
   .s5 .ex { padding: 20px 20px 18px; } .s5 .ex p { font-size: 15px; }
   .q.yrs span { display: block; font-size: .62em; line-height: 1.3; opacity: .92; }
   .q.yrs .yrs-h { font-size: 1em; margin-bottom: .5em; opacity: 1; }
-  .down.lbl { width: auto; height: auto; margin-left: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 18px 8px; border-radius: 24px; font: 600 14px var(--sans); }
-  .s2 .down.lbl { transform: none; }
-  .up { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 50%; margin-left: -20px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(247,250,245,.3); background: rgba(247,250,245,.1); color: var(--foam); cursor: pointer; display: grid; place-items: center; z-index: 2; }
-  .up svg { width: 20px; height: 20px; }
+  .down.lbl { width: max-content; height: auto; left: 0; right: 0; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 18px 8px; border-radius: 24px; font: 600 14px var(--sans); }
+  .s2 .down.lbl { margin: 0 auto; }
   .pgdots { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 5; display: none; flex-direction: column; gap: 8px; }
   body.done .pgdots { display: flex; }
   .pgdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(247,250,245,.35); transition: background .3s, transform .3s; }
@@ -302,13 +300,11 @@
     <button class="down lbl rise2 later" style="--d:.4s" type="button" data-to="s2"><span>Zie het verschil</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="sec s2 wrap" id="s2">
-    <button class="up" type="button" aria-label="Terug"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <p class="s2-lock rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jouw eigen mobiel filtert instagram.com</span></p>
     <iframe class="duo-f rv" src="duo.html?v=7" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
     <button class="down lbl rv" type="button" data-to="s3"><span>Hoe het veilig filtert</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="sec s5 wrap" id="s3">
-    <button class="up" type="button" aria-label="Terug"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ex rv"><svg class="ex-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2>Hoe werkt het is simpel</h2>
       <p><b>Lowtide verzamelt geen gegevens, heeft geen database, heeft geen toegang tot apps.</b></p>
@@ -367,7 +363,6 @@
   }, { passive: false });
   window.addEventListener('keydown', function (e) { if (!body.classList.contains('done')) return; if (/^(ArrowDown|PageDown| )$/.test(e.key)) go(pg + 1); if (/^(ArrowUp|PageUp)$/.test(e.key)) go(pg - 1); });
   document.querySelectorAll('.down').forEach(function (b) { b.addEventListener('click', function () { go(pg + 1); }); });
-  document.querySelectorAll('.up').forEach(function (b) { b.addEventListener('click', function () { go(pg - 1); }); });
   document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.go); }); });
   if (reduce) { document.querySelectorAll('.later').forEach(function (n) { n.classList.remove('later'); }); body.classList.add('done', 'more'); return; }
 
