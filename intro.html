@@ -306,7 +306,7 @@
   </section>
   <section class="sec s2 wrap" id="s2">
     <p class="s2-lock rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jouw eigen mobiel filtert instagram.com</span></p>
-    <iframe class="duo-f rv" src="duo.html?v=7" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
+    <iframe class="duo-f rv" src="duo.html?v=8" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
     <button class="down lbl rv" type="button" data-to="s3"><span>Hoe het veilig filtert</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="sec s5 wrap" id="s3">
@@ -357,7 +357,12 @@
   window.goPage = go;
   calm.addEventListener('touchstart', function (e) { cy = e.touches[0].clientY; }, { passive: true });
   calm.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
-  calm.addEventListener('touchend', function (e) { if (cy === null) return; var dy = e.changedTouches[0].clientY - cy; cy = null; if (Math.abs(dy) > 40) go(pg + (dy < 0 ? 1 : -1)); });
+  var cx = null, tapT = 0;
+  calm.addEventListener('touchstart', function (e) { cx = e.touches[0].clientX; }, { passive: true });
+  // iPhone Safari sometimes drops the click on the down buttons, so a short tap inside the current screen's button is handled here by its position
+  calm.addEventListener('touchend', function (e) { if (cy === null) return; var t = e.changedTouches[0], dy = t.clientY - cy, dx = t.clientX - cx; cy = null;
+    if (Math.abs(dy) > 40) { go(pg + (dy < 0 ? 1 : -1)); return; }
+    if (Math.abs(dy) < 15 && Math.abs(dx) < 15) { var bt = secs[pg].querySelector('.down'); if (!bt) return; var r = bt.getBoundingClientRect(); if (r.width && t.clientX >= r.left - 12 && t.clientX <= r.right + 12 && t.clientY >= r.top - 12 && t.clientY <= r.bottom + 12) { e.preventDefault(); tapT = Date.now(); go(pg + 1); } } }, { passive: false });
   // Wheel/trackpad: one screen per gesture. Momentum events keep coming <250ms apart, so they are ignored; a new gesture or a change of direction moves again.
   var lastW = 0, wDir = 0;
   calm.addEventListener('wheel', function (e) {
@@ -367,7 +372,7 @@
     wDir = dir; if (fresh) go(pg + dir);
   }, { passive: false });
   window.addEventListener('keydown', function (e) { if (!body.classList.contains('done')) return; if (/^(ArrowDown|PageDown| )$/.test(e.key)) go(pg + 1); if (/^(ArrowUp|PageUp)$/.test(e.key)) go(pg - 1); });
-  document.querySelectorAll('.down').forEach(function (b) { b.addEventListener('click', function () { go(pg + 1); }); });
+  document.querySelectorAll('.down').forEach(function (b) { b.addEventListener('click', function () { if (Date.now() - tapT < 700) return; go(pg + 1); }); });
   document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.go); }); });
   if (reduce) { document.querySelectorAll('.later').forEach(function (n) { n.classList.remove('later'); }); body.classList.add('done', 'more'); return; }
 

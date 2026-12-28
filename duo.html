@@ -139,10 +139,10 @@
   .loud .img { background: linear-gradient(135deg, #f2a59b, #e0746a); height: 96px; }
   .loud .tag { background: #f3c4be; color: #8a2f27; }
   .reel { padding: 0; background: none; }
-  .reel .img { margin-top: 0; border-radius: 16px; position: relative; overflow: hidden; height: 386px; background: #222; }
+  .reel .img { margin-top: 0; border-radius: 16px; position: relative; overflow: hidden; height: 386px; background: linear-gradient(135deg, #f2a59b, #e0746a); isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); transform: translateZ(0); }
   .r-track i { position: relative; }
   .r-pill { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 11px var(--sans); font-style: normal; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.92); color: #8a2f27; box-shadow: 0 2px 8px rgba(80,20,15,.18); }
-  .r-track { position: absolute; inset: 0; display: flex; flex-direction: column; animation: reel 6s cubic-bezier(.6,0,.3,1) infinite; }
+  .r-track { position: absolute; inset: 0; display: flex; flex-direction: column; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; animation: reel 6s cubic-bezier(.6,0,.3,1) infinite; }
   .r-track i { flex: none; height: 100%; display: grid; place-items: center; }
   .r-track b { width: 0; height: 0; border-left: 16px solid rgba(255,255,255,.85); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
   @keyframes reel { 0%,13% { transform: translateY(0); } 20%,33% { transform: translateY(-100%); } 40%,53% { transform: translateY(-200%); } 60%,73% { transform: translateY(-300%); } 80%,93% { transform: translateY(-400%); } 100% { transform: translateY(-500%); } }
