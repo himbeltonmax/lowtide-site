@@ -661,6 +661,8 @@
     function send() { parent.postMessage({ ltDuoH: document.body.scrollHeight + 4 }, '*'); }
     addEventListener('load', send); addEventListener('resize', send); setTimeout(send, 300); if (window.ResizeObserver) new ResizeObserver(send).observe(document.body); document.fonts && document.fonts.ready.then(send);
   })();
+
+  if (window.parent !== window) window.addEventListener('wheel', function (e) { e.preventDefault(); window.parent.postMessage({ ltWheel: e.deltaY }, '*'); }, { passive: false });
 </script>
 </body>
 </html>
