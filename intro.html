@@ -126,6 +126,7 @@
   .down.lbl { width: max-content; height: auto; left: 0; right: 0; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 18px 8px; border-radius: 24px; font: 600 14px var(--sans); }
   .s2 .down.lbl { margin: 0 auto; }
   .s2-lock { display: none !important; }
+  body.done #skip, body.done #hint, body.done #qs { pointer-events: none !important; }
   #calm .s2 { justify-content: flex-start; padding-top: max(40px, env(safe-area-inset-top)); }
   #calm .down.lbl { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); }
   .down.lbl { background: none; border: 0; padding: 0; gap: 10px; }
@@ -537,7 +538,7 @@
   addEventListener('message', function (e) { if (e.data && e.data.ltWheel) document.getElementById('calm').dispatchEvent(new WheelEvent('wheel', { deltaY: e.data.ltWheel, cancelable: true })); });
   addEventListener('message', function (e) { if (!(e.data && e.data.ltDuoH)) return; var f = document.querySelector('.duo-f'), h = Math.ceil(e.data.ltDuoH); if (Math.abs((parseInt(f.style.height) || 0) - h) > 3) { f.style.height = h + 'px'; fitDuo(); } });
   // keep the phones clear of the bottom button: scale them down when the screen is short
-  function fitDuo() { var f = document.querySelector('.duo-f'), lock = document.querySelector('.s2-lock'); if (!f || !lock) return; var h = parseInt(f.style.height) || f.offsetHeight, room = innerHeight - 140 - lock.offsetHeight - 70, k = Math.max(.5, Math.min(1, room / h)); f.style.transformOrigin = '50% 0'; f.style.transform = k < 1 ? 'scale(' + k.toFixed(3) + ')' : ''; f.style.marginBottom = k < 1 ? (-(1 - k) * h).toFixed(0) + 'px' : ''; }
+  function fitDuo() { var f = document.querySelector('.duo-f'), lock = document.querySelector('.s2-lock'); if (!f || !lock) return; var h = parseInt(f.style.height) || f.offsetHeight, room = innerHeight - 140 - lock.offsetHeight - 70, k = Math.max(.5, Math.min(1, room / h)); f.style.transformOrigin = '50% 0'; f.style.transform = ''; f.style.marginBottom = ''; /* scaling off: Safari drew the phones tiny */ }
   addEventListener('resize', fitDuo);
   document.getElementById('skipintro').addEventListener('click', function () {
     if (ended) return;
