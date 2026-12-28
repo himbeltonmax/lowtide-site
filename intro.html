@@ -116,35 +116,11 @@
   /* calm part pages like Reels: one screen per swipe, moved by JS (no native scroll) */
   #calm { overflow: hidden; touch-action: none; overscroll-behavior: none; }
   #calm .sec { height: 100vh; height: 100svh; transform: translate3d(0, calc(var(--pg, 0) * -100%), 0); transition: transform .45s cubic-bezier(.22,.8,.24,1); }
-  #calm { overflow-y: auto; touch-action: pan-y; }
-  #calm .sec.one { height: auto; min-height: 100svh; transform: none; gap: 12px; padding-top: max(28px, env(safe-area-inset-top)); padding-bottom: max(28px, env(safe-area-inset-bottom)); }
-  .one-h { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 6vw, 40px); line-height: 1.12; }
-  .one .s2-lock { margin: 0; }
-  .one .calm-y { font-size: 17px; }
-  .one-st { flex-wrap: nowrap; max-width: 540px; gap: 10px; }
-  .one-st .st-btn { width: auto; flex: 1 1 0; font-size: 15px; padding: 13px 12px; gap: 7px; }
-  .one .disc { margin-top: 0; }
-  /* calmer outro: fewer boxes, more air */
-  #calm .sec.one { gap: 18px; }
-  .one-h { font-size: clamp(24px, 5.4vw, 36px); }
-  .one .s2-lock { background: none; box-shadow: none; padding: 0; color: rgba(247,250,245,.85); font-size: 14px; font-weight: 500; }
-  .one .s2-lock svg { width: 18px; height: 18px; color: rgba(247,250,245,.85); }
-  .one .s2-lock svg path[stroke="#f7faf5"] { stroke: #4f8a74; }
-  .one .calm-y { font-size: 15px; font-weight: 500; color: rgba(247,250,245,.85); }
-  @media (max-width: 560px) { .one-st .st-btn { width: auto; } }
-  .one-st .st-btn { font-size: 14px; padding: 11px 10px; box-shadow: none; }
-  .one-st .st-btn + .st-btn { background: rgba(247,250,245,.12); color: var(--foam); border: 1px solid rgba(247,250,245,.45); }
-  .one .disc { font-size: 10.5px; opacity: .8; margin-top: auto; }
-  #calm .sec.one { justify-content: flex-start; padding-top: max(64px, env(safe-area-inset-top)); }
-  .how-t { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: rgba(247,250,245,.85); font: 600 15px var(--sans); cursor: pointer; padding: 6px 10px; }
-  .how-t svg { width: 18px; height: 18px; transition: transform .3s; }
-  .how-t[aria-expanded="true"] svg { transform: rotate(180deg); }
-  .how-b { display: flex; flex-direction: column; align-items: center; gap: 12px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .6s ease, opacity .5s ease; }
-  .how-b.open { max-height: 900px; opacity: 1; }
-  .q.cost .cost-h { display: block; margin-bottom: .45em; }
-  .q.cost ul { list-style: none; margin: 0 auto; padding: 0; display: inline-block; text-align: left; }
-  .q.cost li { margin: .18em 0; font-size: .78em; white-space: nowrap; }
-  .q.cost li::before { content: "– "; opacity: .7; }
+  .o1-st { max-width: 420px; }
+  .s5 { gap: 18px; }
+  .o3-road h2 { display: none; }
+  .o3-road .rm { margin: 0; }
+  .s5 .ex { padding: 20px 20px 18px; } .s5 .ex p { font-size: 15px; }
   .pgdots { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 5; display: none; flex-direction: column; gap: 8px; }
   body.done .pgdots { display: flex; }
   .pgdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(247,250,245,.35); transition: background .3s, transform .3s; }
@@ -299,29 +275,52 @@
   </div>
 </div>
 <div id="qs" aria-live="polite">
-  <div class="q long cost"><span class="cost-h">Dit kost het je:</span><ul><li><b class="n-min">3u 36m</b> per dag</li><li><b class="n-pct">23%</b> van je wakkere dag</li><li><b class="n-yr">18 jaar</b> van je leven</li></ul></div>
-  <p class="q long">Die tijd vult een algoritme.<br>Met video's die inspelen<br>op je gevoel, zodat<br>je blijft scrollen.</p>
+  <p class="q"><b class="n-min">3u 36m</b><br>is <b class="n-pct">23%</b> van je dag.<br><b class="n-yr">18 jaar</b> van je leven</p>
+  <p class="q long">Jij bepaalt niet<br>wat je ziet online.<br>Dat doen algoritmes.</p>
+  <p class="q long">Algoritmes houden<br>je verslaafd met video's<br>die inspelen op je gevoel.</p>
+  <p class="q">Wat als je weer kan kiezen<br>wie &amp; wat je ziet?</p>
   <p class="q last">Wat als je algoritmes<br>en advertenties kan uitzetten?</p>
 </div>
 <button id="hint" type="button" aria-label="Volgende"><span class="finger"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg><span id="hint-t">Swipe omhoog</span></button>
 <button id="skip" type="button"><img class="logo" src="icon.png" alt="">Zet het algoritme uit<span class="dot"></span></button>
 
 <main id="calm">
-  <section class="sec s2 one wrap" id="s2">
-    <h2 class="one-h rv">Lowtide filtert dat weg.<br>Je ziet alleen wat je volgt.</h2>
-    <p class="calm-y rv">Lowtide geeft in jouw geval tot <b class="n-yr2">9 jaar</b> van je leven terug</p>
-    <div class="stores one-st rv">
+  <section class="sec s1 wrap">
+    <div class="brand rise" style="--d:.6s"><img src="icon.png" alt=""><span>Lowtide</span></div>
+    <h1 class="calm-h rise" style="--d:1.6s">Lowtide filtert dat weg.<br>Je ziet alleen wat je volgt.</h1>
+    <p class="calm-y rise" style="--d:2.6s">Lowtide geeft in jouw geval tot <b class="n-yr2">9 jaar</b> van je leven terug</p>
+    <div class="stores o1-st rise" style="--d:3.4s">
       <a class="st-btn" href="https://testflight.apple.com/join/Edq4h1nu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Download iPhone</a>
       <a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Download Android</a>
     </div>
-    <button type="button" class="how-t rv" aria-expanded="false">Zie hoe het werkt <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="how-b">
+    <button class="down rise2 later" style="--d:.4s" type="button" data-to="s2" aria-label="Zie hoe het werkt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </section>
+  <section class="sec s2 wrap" id="s2">
     <p class="s2-lock rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jouw eigen mobiel filtert instagram.com</span></p>
     <iframe class="duo-f rv" src="duo.html?v=6" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
+    <button class="down rv" type="button" data-to="s3" aria-label="Naar downloaden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </section>
+  <section class="sec s5 wrap" id="s3">
+    <div class="ex rv"><svg class="ex-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Hoe werkt het is simpel</h2>
+      <p><b>Lowtide verzamelt geen gegevens, heeft geen database, heeft geen toegang tot apps.</b></p>
+      <p>Je opent in Lowtide Instagram.com en YouTube.com.</p>
+      <p>Je eigen mobiel filtert deze pagina’s.<br><b>Zo heb jij een schone &amp; veilige experience.</b></p>
     </div>
+    <div class="road o3-road rv">
+      <h2>Roadmap</h2>
+      <ul class="rm">
+        <li class="now"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg><span class="nm">instagram.com</span><em>Live</em></li>
+        <li class="now"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="5" width="20.4" height="14" rx="4.2" fill="currentColor"/><path d="M10 9.2v5.6l4.9-2.8z" fill="#45806b"/></svg><span class="nm">youtube.com</span><em>Live</em></li>
+        <li class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.2 21v-6.6h2.2l.4-2.6h-2.6v-1.7c0-.8.3-1.3 1.4-1.3h1.3V6.5c-.3 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v2h-2.2v2.6h2.2V21z" fill="#45806b"/></svg><span class="nm">facebook.com</span><em>Binnenkort</em></li>
+        <li class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.3a2.8 2.8 0 1 1-2-2.7V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg><span class="nm">tiktok.com</span><em>Binnenkort</em></li>
+      </ul>
+    </div>
+    <p class="rh rv">Lowtide | Robin Hood for time</p>
     <p class="disc rv">Niet gemaakt door of verbonden aan Instagram, YouTube, Meta of TikTok.</p>
   </section>
 </main>
+<div class="pgdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 
 <script>
 (function () {
@@ -347,6 +346,18 @@
     dots.forEach(function (d, i) { d.classList.toggle('on', i === n); });
   }
   window.goPage = go;
+  calm.addEventListener('touchstart', function (e) { cy = e.touches[0].clientY; }, { passive: true });
+  calm.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+  calm.addEventListener('touchend', function (e) { if (cy === null) return; var dy = e.changedTouches[0].clientY - cy; cy = null; if (Math.abs(dy) > 40) go(pg + (dy < 0 ? 1 : -1)); });
+  // Wheel/trackpad: one screen per gesture. Momentum events keep coming <250ms apart, so they are ignored; a new gesture or a change of direction moves again.
+  var lastW = 0, wDir = 0;
+  calm.addEventListener('wheel', function (e) {
+    e.preventDefault(); if (Math.abs(e.deltaY) < 2) return;
+    var now = Date.now(), dir = e.deltaY > 0 ? 1 : -1, fresh = now - lastW > 160 || dir !== wDir; lastW = now;
+    // a long, strong swipe keeps paging (fast top to bottom); weak momentum tails don't
+    if (fresh || (now - busy > 420 && Math.abs(e.deltaY) > 35)) { wDir = dir; go(pg + dir); }
+  }, { passive: false });
+  window.addEventListener('keydown', function (e) { if (!body.classList.contains('done')) return; if (/^(ArrowDown|PageDown| )$/.test(e.key)) go(pg + 1); if (/^(ArrowUp|PageUp)$/.test(e.key)) go(pg - 1); });
   document.querySelectorAll('.down').forEach(function (b) { b.addEventListener('click', function () { go(pg + 1); }); });
   document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.go); }); });
   if (reduce) { document.querySelectorAll('.later').forEach(function (n) { n.classList.remove('later'); }); body.classList.add('done', 'more'); return; }
@@ -490,17 +501,14 @@
     qs.forEach(function (q) { q.classList.remove('on', 'gone'); });
     body.classList.add('done');
   }
-  addEventListener('message', function (e) { if (!(e.data && e.data.ltDuoH)) return; var f = document.querySelector('.duo-f'), h = Math.ceil(e.data.ltDuoH); if (Math.abs((parseInt(f.style.height) || 0) - h) > 3) { f.style.height = h + 'px'; fitOne(); } });
-  function fitOne() { return; var f = document.querySelector('.duo-f'), sec = document.querySelector('.one'); if (!f || !sec) return; f.style.transform = ''; f.style.marginBottom = ''; var h = f.offsetHeight, rest = sec.scrollHeight - h, k = Math.max(.55, Math.min(1, (innerHeight - rest) / h)); if (k < 1) { f.style.transform = 'scale(' + k.toFixed(3) + ')'; f.style.transformOrigin = '50% 0'; f.style.marginBottom = (-(1 - k) * h).toFixed(0) + 'px'; } }
-  addEventListener('resize', fitOne);
-  document.querySelector('.how-t').addEventListener('click', function () { var b = document.querySelector('.how-b'), o = !b.classList.contains('open'); b.classList.toggle('open', o); this.setAttribute('aria-expanded', o); if (o) setTimeout(function () { b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250); });
+  addEventListener('message', function (e) { if (!(e.data && e.data.ltDuoH)) return; var f = document.querySelector('.duo-f'), h = Math.ceil(e.data.ltDuoH); if (Math.abs((parseInt(f.style.height) || 0) - h) > 3) f.style.height = h + 'px'; });
   document.getElementById('skipintro').addEventListener('click', function () {
     if (ended) return;
     timers.forEach(clearTimeout); timers = [];
     if (!inQ) sendMin(120); ended = true; inQ = false; playing = false;
     guess.classList.add('off'); hint.classList.remove('show'); document.getElementById('qs').style.pointerEvents = 'none';
     finish();
-    later(function () { document.querySelectorAll('.s2 .rv').forEach(function (n) { n.classList.add('in'); }); }, 700);
+    later(function () { go(0); document.querySelectorAll('.s1 .rise, .s1 .rv').forEach(function (n) { n.classList.add('in'); }); }, 700);
   });
   document.getElementById('skip').addEventListener('click', function () { this.classList.add('on'); this.classList.remove('call'); timers.forEach(clearTimeout); timers = []; later(slowStop, 350); });
   run();
