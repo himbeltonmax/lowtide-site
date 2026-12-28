@@ -9,7 +9,7 @@ var lang=(document.documentElement.getAttribute("data-lang")||document.documentE
 var page=location.pathname.replace(/\.html$/,"").replace(/\/index$/,"/")||"/";
 function send(kind,target){try{fetch(SB,{method:"POST",keepalive:true,headers:{"apikey":K,"Content-Type":"application/json"},
  body:JSON.stringify({kind:kind,page:page,target:target||null,os:os,ref:ref,src:src,lang:lang})});}catch(e){}}
-send("view");
+if(document.readyState==="complete")send("view");else addEventListener("load",function(){setTimeout(function(){send("view");},500);});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var u=a.href,t=null;
  if(/play\.google\.com|\/android(\.html)?(\?|$)/.test(u))t="android";
  else if(/testflight\.apple\.com|apps\.apple\.com|\/iphone(\.html)?(\?|$)/.test(u))t="iphone";
