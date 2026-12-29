@@ -127,7 +127,7 @@
   .s2 .down.lbl { margin: 0 auto; }
   .s2-lock { display: none !important; }
   body.done #skip, body.done #hint, body.done #qs { pointer-events: none !important; }
-  #calm .s2 { justify-content: flex-start; padding-top: max(40px, env(safe-area-inset-top)); }
+  #calm .s2 { justify-content: center; align-items: center; padding-top: max(24px, env(safe-area-inset-top)); padding-bottom: 130px; }
   #calm .down.lbl { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); }
   .down.lbl { background: none; border: 0; padding: 0; gap: 10px; }
   .down.lbl span { padding: 7px 14px; border-radius: 999px; background: rgba(247,250,245,.14); border: 1px solid rgba(247,250,245,.35); }
@@ -318,6 +318,9 @@
       <p>Je opent in Lowtide Instagram.com en YouTube.com.</p>
       <p>Je eigen mobiel filtert deze pagina’s.<br><b>Zo heb jij een schone &amp; veilige experience.</b></p>
     </div>
+    <button class="down lbl rv" type="button" data-to="s4"><span>Download</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </section>
+  <section class="sec s5 s6 wrap" id="s4">
     <div class="road o3-road rv">
       <h2>Roadmap</h2>
       <ul class="rm">
@@ -327,11 +330,15 @@
         <li class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.3a2.8 2.8 0 1 1-2-2.7V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg><span class="nm">tiktok.com</span><em>Binnenkort</em></li>
       </ul>
     </div>
+    <div class="stores o1-st rv">
+      <a class="st-btn" href="https://testflight.apple.com/join/Edq4h1nu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Download iPhone</a>
+      <a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Download Android</a>
+    </div>
     <p class="rh rv">Lowtide | Robin Hood for time</p>
     <p class="disc rv">Niet gemaakt door of verbonden aan Instagram, YouTube, Meta of TikTok.</p>
   </section>
 </main>
-<div class="pgdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+<div class="pgdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 
 <script>
 (function () {
