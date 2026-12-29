@@ -4,13 +4,12 @@
 intro.html holds both languages (<span lang="nl"> / <span lang="en">, CSS shows the one in <html data-lang>).
 - OUTDIR/index.html    = intro in English  (lowtide.eu/)
 - OUTDIR/nl/index.html = intro in Dutch    (lowtide.eu/nl/)
-- the old homepage stays at OUTDIR/home.html (EN) and OUTDIR/nl/home.html (NL), to switch back:
-  remove this script from the deploy workflow.
+Run with OUTDIR = . too: the generated index.html and nl/index.html are committed, because Pages also
+serves the repo files as they are (branch build), and that build finishes after the workflow deploy.
+The old homepage is home.html (EN, lowtide.eu/home) and nl/home.html (NL, built by build-nl.py).
 """
 import os, sys
 out = sys.argv[1] if len(sys.argv) > 1 else '_site'
-os.replace(os.path.join(out, 'index.html'), os.path.join(out, 'home.html'))
-os.replace(os.path.join(out, 'nl', 'index.html'), os.path.join(out, 'nl', 'home.html'))
 src = open('intro.html', encoding='utf-8').read()
 def need(a, s):
     if a not in s: sys.exit('build-intro: not found in intro.html: ' + a)
@@ -29,4 +28,4 @@ def page(lang):
     return s.replace('<!doctype html>\n', '<!doctype html>\n<!-- GENERATED from intro.html by tools/build-intro.py. Edit intro.html. -->\n', 1)
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page('en'))
 open(os.path.join(out, 'nl', 'index.html'), 'w', encoding='utf-8').write(page('nl'))
-print('built intro as homepage (en + nl), old homepage at home.html / nl/home.html')
+print('built intro as homepage (en + nl)')
