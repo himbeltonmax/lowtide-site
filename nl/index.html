@@ -590,6 +590,13 @@
   });
   document.getElementById('skip').addEventListener('click', function () { this.classList.add('on'); this.classList.remove('call'); timers.forEach(clearTimeout); timers = []; later(slowStop, 350); });
   run();
+  // Back from beta.html (#outro): straight to the outro, no intro.
+  if (location.hash === '#outro') {
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    skip(); inQ = false; guess.classList.add('off'); hint.classList.remove('show'); document.getElementById('qs').style.pointerEvents = 'none'; fit(); showMore();
+    document.getElementById('noise').style.display = 'none'; document.getElementById('shade').style.display = 'none'; stopLoop = true;
+    go(0); document.querySelectorAll('.s1 .rise, .s1 .rv, .s1 .later').forEach(function (n) { n.style.setProperty('--d', '0s'); n.classList.add('in'); });
+  }
 })();
 </script>
 <script src="/s.js" defer></script>
