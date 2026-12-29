@@ -94,10 +94,12 @@
   /* ---------- Questions ---------- */
   #qs { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; cursor: pointer; padding: 0 7vw; }
   .q { grid-area: 1 / 1; font-family: var(--serif); font-weight: 400; text-align: center; line-height: 1.08;
-    font-size: clamp(32px, 7.6vw, 52px); letter-spacing: -0.01em; max-width: 16em;
+    font-size: clamp(32px, 7.6vw, 40px); letter-spacing: -0.01em; max-width: 440px;
     text-shadow: 0 4px 30px rgba(0,0,0,.6); opacity: 0; transform: translateY(18px) scale(.97); }
-  .q.long { line-height: 1.16; max-width: 17em; text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 4px 34px rgba(0,0,0,.75); }
-  .q .wb { display: none; } @media (min-width: 700px) { .q .wb { display: inline; } .q .nw { white-space: nowrap; } .q.long { max-width: 26em; } }
+  .q.long { line-height: 1.16; max-width: 440px; text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 4px 34px rgba(0,0,0,.75); }
+  .q .wb { display: none; }
+  /* desktop: every screen as narrow as the slider card (about iPhone width) */
+  .s1 > *, .s5 > * { max-width: 440px; }
   /* one question at a time; swipe up for the next (old one slides up and out) */
   .q { transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); transform: translateY(70px); }
   .q.on { opacity: 1; transform: none; }
@@ -303,7 +305,7 @@
   </div>
 </div>
 <div id="qs" aria-live="polite">
-  <p class="q long"><span lang="nl"><span class="nw">De tijd dat je wakker bent is <b class="n-pct">23%</b> schermtijd.</span><br><span class="nw">Dat is <b class="n-yr">18 jaar</b> van je leven.</span><br><br><span style="white-space:nowrap"><b>50%</b> op Social Media zijn</span><br><b>advertenties of aanbevolen video’s.</b></span><span lang="en"><span class="nw">Of your waking time, <b class="n-pct">23%</b> is screentime.</span><br><span class="nw">That is <b class="n-yr">18 years</b> of your life.</span><br><br><span style="white-space:nowrap"><b>50%</b> on Social Media is</span><br><b>ads or recommended videos.</b></span></p>
+  <p class="q long"><span lang="nl"><span class="nw">De tijd dat je wakker bent is <b class="n-pct">23%</b> schermtijd.</span><br><span class="nw">Dat is <b class="n-yr">18 jaar</b> van je leven.</span><br><br><b>50%</b> op Social Media zijn<br><b>advertenties of aanbevolen video’s.</b></span><span lang="en"><span class="nw">Of your waking time, <b class="n-pct">23%</b> is screentime.</span><br><span class="nw">That is <b class="n-yr">18 years</b> of your life.</span><br><br><b>50%</b> on Social Media is<br><b>ads or recommended videos.</b></span></p>
   <p class="q"><span lang="nl">Wat als je advertenties<br>&amp; algoritmes uitzet?</span><span lang="en">What if you turn off ads<br>&amp; algorithms?</span></p>
   <p class="q last"><span lang="nl">Wat als jouw eigen mobiel<br>kan filteren?</span><span lang="en">What if your own phone<br>could filter?</span></p>
 </div>
