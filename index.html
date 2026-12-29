@@ -94,9 +94,9 @@
   /* ---------- Questions ---------- */
   #qs { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; cursor: pointer; padding: 0 7vw; }
   .q { grid-area: 1 / 1; font-family: var(--serif); font-weight: 400; text-align: center; line-height: 1.08;
-    font-size: clamp(40px, 8.4vw, 96px); letter-spacing: -0.01em; max-width: 12em;
+    font-size: clamp(32px, 7.6vw, 52px); letter-spacing: -0.01em; max-width: 16em;
     text-shadow: 0 4px 30px rgba(0,0,0,.6); opacity: 0; transform: translateY(18px) scale(.97); }
-  .q.long { font-size: clamp(34px, 7vw, 80px); line-height: 1.16; max-width: 13em; text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 4px 34px rgba(0,0,0,.75); }
+  .q.long { line-height: 1.16; max-width: 17em; text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 4px 34px rgba(0,0,0,.75); }
   /* one question at a time; swipe up for the next (old one slides up and out) */
   .q { transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); transform: translateY(70px); }
   .q.on { opacity: 1; transform: none; }
@@ -302,7 +302,7 @@
   </div>
 </div>
 <div id="qs" aria-live="polite">
-  <p class="q long" style="font-size:clamp(28px,6.4vw,46px);max-width:17em"><span lang="nl">De tijd dat je wakker bent is <b class="n-pct">23%</b> schermtijd.<br>Totaal is dat <b class="n-yr">18 jaar</b> van je leven.<br><b>50% zijn advertenties en aanbevolen berichten.</b></span><span lang="en">Of your waking time, <b class="n-pct">23%</b> is screentime.<br>In total that is <b class="n-yr">18 years</b> of your life.<br><b>50% is ads and recommended posts.</b></span></p>
+  <p class="q long"><span lang="nl">De tijd dat je wakker bent is <b class="n-pct">23%</b> schermtijd.<br>Totaal is dat <b class="n-yr">18 jaar</b> van je leven.<br><b>50% van wat je ziet zijn advertenties en aanbevolen berichten.</b></span><span lang="en">Of your waking time, <b class="n-pct">23%</b> is screentime.<br>In total that is <b class="n-yr">18 years</b> of your life.<br><b>50% of what you see is ads and recommended posts.</b></span></p>
   <p class="q"><span lang="nl">Wat als je advertenties<br>&amp; algoritmes uitzet?</span><span lang="en">What if you turn off ads<br>&amp; algorithms?</span></p>
   <p class="q last"><span lang="nl">Wat als jouw eigen mobiel<br>kan filteren?</span><span lang="en">What if your own phone<br>could filter?</span></p>
 </div>
