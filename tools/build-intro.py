@@ -14,13 +14,13 @@ src = open('intro.html', encoding='utf-8').read()
 def need(a, s):
     if a not in s: sys.exit('build-intro: not found in intro.html: ' + a)
 for a in ['<html lang="nl" data-lang="nl">', '<meta name="robots" content="noindex, nofollow">\n', '<title>Lowtide · Wat als social media weer een einde had?</title>']: need(a, src)
-DESC_EN = 'Turn off algorithms with Lowtide. See only who you follow on Instagram and YouTube: no endless doomscrolling, suggested content, Reels or Shorts. Less screen time, more friends. For iPhone and Android.'
-DESC_NL = 'Zet algoritmes uit met Lowtide. Zie op Instagram en YouTube alleen wie je volgt: geen eindeloos doomscrollen, aanbevolen content, Reels of Shorts. Minder schermtijd, meer vrienden. Voor iPhone en Android.'
+DESC_EN = 'Turn off algorithms with Lowtide. See only who you follow on Instagram and YouTube: no endless doomscrolling, suggested content, Reels or Shorts. Less Screentime, more friends. For iPhone and Android.'
+DESC_NL = 'Zet algoritmes uit met Lowtide. Zie op Instagram en YouTube alleen wie je volgt: geen eindeloos doomscrollen, aanbevolen content, Reels of Shorts. Minder Schermtijd, meer vrienden. Voor iPhone en Android.'
 alt = '<link rel="alternate" hreflang="en" href="https://lowtide.eu/">\n<link rel="alternate" hreflang="nl" href="https://lowtide.eu/nl/">\n<link rel="alternate" hreflang="x-default" href="https://lowtide.eu/">\n'
 def page(lang):
     s = src.replace('<html lang="nl" data-lang="nl">', '<html lang="%s" data-lang="%s">' % (lang, lang))
     url = 'https://lowtide.eu/' if lang == 'en' else 'https://lowtide.eu/nl/'
-    title = 'Turn off algorithms with Lowtide · Less screen time' if lang == 'en' else 'Zet algoritmes uit met Lowtide · Minder schermtijd'
+    title = 'Turn off algorithms with Lowtide · Less Screentime' if lang == 'en' else 'Zet algoritmes uit met Lowtide · Minder Schermtijd'
     desc = DESC_EN if lang == 'en' else DESC_NL
     head = ('<base href="/">\n' if lang == 'nl' else '') + '<meta name="description" content="%s">\n<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n<meta property="og:image" content="https://lowtide.eu/icon.png">\n<meta property="og:url" content="%s">\n<meta property="og:type" content="website">\n<link rel="canonical" href="%s">\n' % (desc, title, desc, url, url) + alt
     s = s.replace('<meta name="robots" content="noindex, nofollow">\n', head)
