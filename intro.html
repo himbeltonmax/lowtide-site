@@ -9,6 +9,11 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
+  /* Two languages on one page: only the active one shows. */
+  :root[data-lang="nl"] body [lang="en"], :root[data-lang="en"] body [lang="nl"] { display: none !important; }
+  #ltflag { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 14px; z-index: 31; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(247,250,245,.85); box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .lt-links { font: 500 13px var(--sans); opacity: .8; margin: 0; } .lt-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  #ltflag span, #ltflag svg { display: block; width: 100%; height: 100%; }
   :root {
     --top: #7aba94; --bottom: #45806b; --deep: #3a6d5b; --foam: #f7faf5;
     --soft: rgba(247, 250, 245, 0.8);
@@ -275,48 +280,49 @@
 <div id="noise" aria-hidden="true"><div id="plane"></div></div>
 <div id="shade" aria-hidden="true"></div>
 
+<a id="ltflag" href="/nl/" aria-label="Taal / Language"><span lang="en" title="Nederlands"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#012169" d="M0 0h60v60H0z"/><path stroke="#fff" stroke-width="12" d="M0 0l60 60M60 0L0 60"/><path stroke="#c8102e" stroke-width="5" d="M0 0l60 60M60 0L0 60"/><path stroke="#fff" stroke-width="18" d="M30 0v60M0 30h60"/><path stroke="#c8102e" stroke-width="10" d="M30 0v60M0 30h60"/></svg></span><span lang="nl" title="English"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#ae1c28" d="M0 0h60v20H0z"/><path fill="#fff" d="M0 20h60v20H0z"/><path fill="#21468b" d="M0 40h60v20H0z"/></svg></span></a>
 <button id="skipintro" type="button">Download Lowtide</button>
 <div id="guess">
   <div class="g-card">
     <div class="logos" aria-hidden="true" hidden style="display:none"><svg viewBox="-1 -1 26 26" fill="currentColor"><path fill-rule="evenodd" fill="currentColor" d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6zM12 6.6a5.4 5.4 0 1 0 0 10.8a5.4 5.4 0 1 0 0-10.8zM12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2zM17.9 4.75a1.35 1.35 0 1 0 0 2.7a1.35 1.35 0 1 0 0-2.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m18.931 9.99-1.441-.601 1.717-.913a4.48 4.48 0 0 0 1.874-6.078 4.506 4.506 0 0 0-6.09-1.874L4.792 5.929a4.504 4.504 0 0 0-2.402 4.193 4.521 4.521 0 0 0 2.666 3.904c.036.012 1.442.6 1.442.6l-1.706.901a4.51 4.51 0 0 0-2.369 3.967A4.528 4.528 0 0 0 6.93 24c.725 0 1.437-.174 2.08-.508l10.21-5.406a4.494 4.494 0 0 0 2.39-4.192 4.525 4.525 0 0 0-2.678-3.904ZM9.597 15.19V8.824l6.007 3.184z"/></svg><svg viewBox="-1 -1 26 26" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor" transform="translate(-0.7 -0.7)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor" transform="translate(0.7 0.7)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor"/></svg><svg viewBox="-1 -1 26 26" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="currentColor"/></svg><svg viewBox="-1 -1 26 26" fill="currentColor"><path fill="currentColor" d="M.3 0h7l16.4 24h-7zM20.9 0h2.1L2.4 24H.3z"/></svg><svg viewBox="-1 -1 26 26" fill="currentColor"><path fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><svg viewBox="-1 -1 26 26" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="currentColor"/></svg></div>
-    <h1 class="g-h">Wat is de schermtijd van je vriend of familie?</h1>
-    <div class="g-tw"><div class="g-t" id="gt">3u 36m</div><span class="g-u">gemiddeld<br>per dag</span></div>
-    <div class="gs-wrap"><input id="gs" type="range" min="30" max="600" step="1" value="216" aria-label="Schermtijd per dag op social media"><span class="gs-hand" aria-hidden="true"></span></div>
-    <button id="gnext" type="button">Verder</button>
+    <h1 class="g-h"><span lang="nl">Wat is de schermtijd van je vriend of familie?</span><span lang="en">What is the screen time of a friend or family member?</span></h1>
+    <div class="g-tw"><div class="g-t" id="gt">3u 36m</div><span class="g-u"><span lang="nl">gemiddeld<br>per dag</span><span lang="en">average<br>per day</span></span></div>
+    <div class="gs-wrap"><input id="gs" type="range" min="30" max="600" step="1" value="216" aria-label="Schermtijd per dag op social media / Screen time per day on social media"><span class="gs-hand" aria-hidden="true"></span></div>
+    <button id="gnext" type="button"><span lang="nl">Verder</span><span lang="en">Next</span></button>
   </div>
 </div>
 <div id="qs" aria-live="polite">
-  <p class="q long">Tijd dat je wakker bent<br>is <b class="n-pct">23%</b> schermtijd.<br>Totaal is dat <b class="n-yr">18 jaar</b><br>van je leven.</p>
-  <p class="q long">Meer dan 50% van deze tijd<br>kiezen algoritmes wat jij ziet.<br><b class="n-yr2">9 jaar</b> van je leven zijn<br>advertenties &amp; aanbevolen berichten.</p>
-  <p class="q long">Algoritmes houden<br>je verslaafd met video's<br>die inspelen op je gevoel.</p>
-  <p class="q">Wat als je weer kan kiezen<br>wie &amp; wat je ziet?</p>
-  <p class="q last">Wat als je advertenties<br>&amp; algoritmes uitzet?</p>
+  <p class="q long"><span lang="nl">Tijd dat je wakker bent<br>is <b class="n-pct">23%</b> schermtijd.<br>Totaal is dat <b class="n-yr">18 jaar</b><br>van je leven.</span><span lang="en">Of your waking time,<br><b class="n-pct">23%</b> is screen time.<br>In total that is<br><b class="n-yr">18 years</b> of your life.</span></p>
+  <p class="q long"><span lang="nl">Meer dan 50% van deze tijd<br>kiezen algoritmes wat jij ziet.<br><b class="n-yr2">9 jaar</b> van je leven zijn<br>advertenties &amp; aanbevolen berichten.</span><span lang="en">More than 50% of that time,<br>algorithms choose what you see.<br><b class="n-yr2">9 years</b> of your life are<br>ads &amp; recommended posts.</span></p>
+  <p class="q long"><span lang="nl">Algoritmes houden<br>je verslaafd met video's<br>die inspelen op je gevoel.</span><span lang="en">Algorithms keep you hooked<br>with videos that play<br>on your feelings.</span></p>
+  <p class="q"><span lang="nl">Wat als je weer kan kiezen<br>wie &amp; wat je ziet?</span><span lang="en">What if you could choose again<br>who &amp; what you see?</span></p>
+  <p class="q last"><span lang="nl">Wat als je advertenties<br>&amp; algoritmes uitzet?</span><span lang="en">What if you turn off ads<br>&amp; algorithms?</span></p>
 </div>
-<button id="hint" type="button" aria-label="Volgende"><span class="finger"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg><span id="hint-t">Swipe omhoog</span></button>
-<button id="skip" type="button"><img class="logo" src="icon.png" alt="">Zet het algoritme uit<span class="dot"></span></button>
+<button id="hint" type="button" aria-label="Volgende"><span class="finger"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg><span id="hint-t"><span lang="nl">Swipe omhoog</span><span lang="en">Swipe up</span></span></button>
+<button id="skip" type="button"><img class="logo" src="icon.png" alt=""><span lang="nl">Zet het algoritme uit</span><span lang="en">Turn off the algorithm</span><span class="dot"></span></button>
 
 <main id="calm">
   <section class="sec s1 wrap">
     <div class="brand rise" style="--d:.6s"><img src="icon.png" alt=""><span>Lowtide</span></div>
-    <h1 class="calm-h rise" style="--d:1.6s">Zie alleen wat je volgt.</h1>
-    <p class="calm-y rise" style="--d:2.6s">Filter 50% weg.<br>Scroll 50% minder.<br>Geef <b class="n-yr2">9 jaar</b> van een leven terug.</p>
+    <h1 class="calm-h rise" style="--d:1.6s"><span lang="nl">Zie alleen wat je volgt.</span><span lang="en">See only what you follow.</span></h1>
+    <p class="calm-y rise" style="--d:2.6s"><span lang="nl">Filter 50% weg.<br>Scroll 50% minder.<br>Geef <b class="n-yr2">9 jaar</b> van een leven terug.</span><span lang="en">Filter out 50%.<br>Scroll 50% less.<br>Give back <b class="n-yr2">9 years</b> of a life.</span></p>
     <div class="stores o1-st rise" style="--d:3.4s">
       <a class="st-btn" href="https://testflight.apple.com/join/Edq4h1nu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Download iPhone</a>
       <a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Download Android</a>
     </div>
-    <button class="down lbl rise2 later" style="--d:.4s" type="button" data-to="s2"><span>Zie het verschil</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="down lbl rise2 later" style="--d:.4s" type="button" data-to="s2"><span><span lang="nl">Zie het verschil</span><span lang="en">See the difference</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="sec s2 wrap" id="s2">
     <p class="s2-lock rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jouw eigen mobiel filtert instagram.com</span></p>
     <iframe class="duo-f rv" data-src="duo.html?v=8" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
-    <button class="down lbl rv" type="button" data-to="s3"><span>Hoe het veilig filtert</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="down lbl rv" type="button" data-to="s3"><span><span lang="nl">Hoe het veilig filtert</span><span lang="en">How it filters safely</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="sec s5 wrap" id="s3">
     <div class="ex rv"><svg class="ex-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h2>Hoe werkt het is simpel</h2>
-      <p><b>Lowtide verzamelt geen gegevens, heeft geen database, heeft geen toegang tot apps.</b></p>
-      <p>Je opent in Lowtide Instagram.com en YouTube.com.</p>
-      <p>Je eigen mobiel filtert deze pagina’s.<br><b>Zo heb jij een schone &amp; veilige experience.</b></p>
+      <h2><span lang="nl">Hoe werkt het is simpel</span><span lang="en">How it works is simple</span></h2>
+      <p><b><span lang="nl">Lowtide verzamelt geen gegevens, heeft geen database, heeft geen toegang tot apps.</span><span lang="en">Lowtide collects no data, has no database and has no access to apps.</span></b></p>
+      <p><span lang="nl">Je opent in Lowtide Instagram.com en YouTube.com.</span><span lang="en">In Lowtide you open Instagram.com and YouTube.com.</span></p>
+      <p><span lang="nl">Je eigen mobiel filtert deze pagina’s.<br><b>Zo heb jij een schone &amp; veilige experience.</b></span><span lang="en">Your own phone filters these pages.<br><b>So you get a clean &amp; safe experience.</b></span></p>
     </div>
     <button class="down lbl rv" type="button" data-to="s4"><span>Download</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
@@ -326,8 +332,8 @@
       <ul class="rm">
         <li class="now"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg><span class="nm">instagram.com</span><em>Live</em></li>
         <li class="now"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="5" width="20.4" height="14" rx="4.2" fill="currentColor"/><path d="M10 9.2v5.6l4.9-2.8z" fill="#45806b"/></svg><span class="nm">youtube.com</span><em>Live</em></li>
-        <li class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.2 21v-6.6h2.2l.4-2.6h-2.6v-1.7c0-.8.3-1.3 1.4-1.3h1.3V6.5c-.3 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v2h-2.2v2.6h2.2V21z" fill="#45806b"/></svg><span class="nm">facebook.com</span><em>Binnenkort</em></li>
-        <li class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.3a2.8 2.8 0 1 1-2-2.7V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg><span class="nm">tiktok.com</span><em>Binnenkort</em></li>
+        <li class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.2 21v-6.6h2.2l.4-2.6h-2.6v-1.7c0-.8.3-1.3 1.4-1.3h1.3V6.5c-.3 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v2h-2.2v2.6h2.2V21z" fill="#45806b"/></svg><span class="nm">facebook.com</span><em><span lang="nl">Binnenkort</span><span lang="en">Soon</span></em></li>
+        <li class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.3a2.8 2.8 0 1 1-2-2.7V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg><span class="nm">tiktok.com</span><em><span lang="nl">Binnenkort</span><span lang="en">Soon</span></em></li>
       </ul>
     </div>
     <div class="stores o1-st rv">
@@ -335,7 +341,8 @@
       <a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Download Android</a>
     </div>
     <p class="rh rv">Lowtide | Robin Hood for time</p>
-    <p class="disc rv">Niet gemaakt door of verbonden aan Instagram, YouTube, Meta of TikTok.</p>
+    <p class="lt-links rv"><a href="/privacy.html">Privacy</a> · <a href="/terms.html"><span lang="nl">Voorwaarden</span><span lang="en">Terms</span></a> · <a href="/support.html">Support</a> · <a href="/bedrijven.html" lang="nl">Bedrijven</a><a href="/companies.html" lang="en">Companies</a></p>
+    <p class="disc rv"><span lang="nl">Niet gemaakt door of verbonden aan Instagram, YouTube, Meta of TikTok.</span><span lang="en">Not made by or affiliated with Instagram, YouTube, Meta or TikTok.</span></p>
   </section>
 </main>
 <div class="pgdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
@@ -343,6 +350,21 @@
 <script>
 (function () {
   var body = document.body;
+  // Language: / = English, /nl/ = Dutch. The flag switches in place (no reload) and updates the address.
+  function LG() { return document.documentElement.getAttribute('data-lang'); }
+  function U() { return LG() === 'en' ? 'h' : 'u'; }
+  function Y(n) { return n.closest('[lang="en"]') ? ' years' : ' jaar'; }
+  window.ltU = U;
+  function setLang(l) {
+    var h = document.documentElement; h.setAttribute('data-lang', l); h.lang = l;
+    document.title = l === 'en' ? 'Turn off algorithms with Lowtide · Less screen time' : 'Zet algoritmes uit met Lowtide · Minder schermtijd';
+    try { history.replaceState(null, '', l === 'en' ? '/' : '/nl/'); } catch (e) {}
+    var g = document.getElementById('gs'), t = document.getElementById('gt'); if (g && t) t.textContent = fmt(+g.value);
+    var f = document.querySelector('.duo-f'); if (f && f.contentWindow) f.contentWindow.postMessage({ ltLang: l }, '*');
+    sums();
+  }
+  var fl = document.getElementById('ltflag');
+  if (fl) fl.addEventListener('click', function (e) { e.preventDefault(); setLang(LG() === 'en' ? 'nl' : 'en'); });
   function fit() { var f = document.querySelector('.feed'), sc = document.querySelector('.screen'); if (f && sc) f.style.setProperty('--end', Math.min(0, sc.clientHeight - f.scrollHeight) + 'px'); }
   window.addEventListener('resize', fit); fit();
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -433,25 +455,25 @@
   var guess = document.getElementById('guess'), gs = document.getElementById('gs'), gt = document.getElementById('gt');
   gs.addEventListener('input', function () {
     gs.classList.add('used'); gs.parentNode.classList.add('used');
-    var m = +gs.value; gt.textContent = m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + 'u ' + (m % 60) + 'm' : (m / 60) + 'u');
+    var m = +gs.value; gt.textContent = m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + U() + ' ' + (m % 60) + 'm' : (m / 60) + U());
   });
   // Work the slider value out: share of 16 waking hours, and that share of an 80-year life.
-  function fmt(m) { m = Math.round(m); return m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + 'u ' + (m % 60) + 'm' : (m / 60) + 'u'); }
+  function fmt(m) { m = Math.round(m); return m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + U() + ' ' + (m % 60) + 'm' : (m / 60) + U()); }
   var ltMin = 0;
   function sendMin(m) { ltMin = m || ltMin; var f = document.querySelector('.duo-f'); if (ltMin && f && f.contentWindow) f.contentWindow.postMessage({ ltMin: ltMin }, '*'); }
   document.querySelector('.duo-f').addEventListener('load', function () { sendMin(); });
   // load the phones only after the page itself has finished, so Safari's loading bar can end
-  (function () { var f = document.querySelector('.duo-f'); function ld() { setTimeout(function () { if (!f.src) f.src = f.dataset.src; }, 300); } if (document.readyState === 'complete') ld(); else addEventListener('load', ld); })();
+  (function () { var f = document.querySelector('.duo-f'); function ld() { setTimeout(function () { if (!f.src) f.src = f.dataset.src + '&lang=' + LG(); }, 300); } if (document.readyState === 'complete') ld(); else addEventListener('load', ld); })();
   function sums() {
     var h = +gs.value / 60, pct = Math.round(h / 16 * 100), yr = Math.round(h / 16 * 80);
     document.querySelectorAll('.n-pct').forEach(function (n) { n.textContent = pct + '%'; });
-    document.querySelectorAll('.n-yr').forEach(function (n) { n.textContent = yr + ' jaar'; });
+    document.querySelectorAll('.n-yr').forEach(function (n) { n.textContent = yr + Y(n); });
     document.querySelectorAll('.n-min').forEach(function (n) { n.textContent = fmt(+gs.value); });
     var ad = Math.round(yr * 2 / 18), st = Math.round(yr * 7 / 18), fr = Math.max(0, yr - ad - st);
     document.querySelectorAll('.n-ad').forEach(function (n) { n.textContent = ad; });
     document.querySelectorAll('.n-st').forEach(function (n) { n.textContent = st; });
     document.querySelectorAll('.n-fr').forEach(function (n) { n.textContent = fr; });
-    document.querySelectorAll('.n-yr2').forEach(function (n) { n.textContent = Math.round(yr / 2) + ' jaar'; });
+    document.querySelectorAll('.n-yr2').forEach(function (n) { n.textContent = Math.round(yr / 2) + Y(n); });
   }
   document.getElementById('gnext').addEventListener('click', function () { sums(); sendMin(+gs.value); guess.classList.add('off'); later(questions, 500); });
 
@@ -461,12 +483,12 @@
     document.getElementById('shade').style.opacity = 1;
     var sk = document.getElementById('skip'); sk.style.opacity = ''; sk.className = '';
     playing = true; rate(0.2);
-    gs.value = 216; gt.textContent = "3u 36m"; guess.classList.remove('off');
+    gs.value = 216; gt.textContent = "3" + U() + " 36m"; guess.classList.remove('off');
   }
 
   // Questions: one at a time, the visitor swipes up (or scrolls, taps the hint, presses a key) for the next.
   var qi = -1, inQ = false, lastStep = 0, hint = document.getElementById('hint');
-  if (!('ontouchstart' in window)) document.getElementById('hint-t').textContent = 'Scroll of klik';
+  if (!('ontouchstart' in window)) document.getElementById('hint-t').innerHTML = '<span lang="nl">Scroll of klik</span><span lang="en">Scroll or click</span>';
   function speedTo(target) {
     var from = cur, t0 = performance.now();
     (function go(now) { if (ended || !inQ) return; var p = Math.min(1, (now - t0) / 1200); rate(from + (target - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(go); })(t0);
