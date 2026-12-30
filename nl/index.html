@@ -308,7 +308,7 @@
 </div>
 <div id="qs" aria-live="polite">
   <p class="q long"><span lang="nl">Meer dan <b>50%</b> van wat je ziet op Social Media zijn <b>advertenties en aanbevolen video’s.</b></span><span lang="en">More than <b>50%</b> of what you see on Social Media is <b>ads and recommended videos.</b></span></p>
-  <p class="q long last"><span lang="nl"><b class="n-pct2">11%</b> van je dag kijk jij naar iets waar je niet zelf voor kiest.<br><br>Dat is <b class="n-yr2">9 jaar</b> van je leven.</span><span lang="en">For <b class="n-pct2">11%</b> of your day you watch something you did not choose yourself.<br><br>That is <b class="n-yr2">9 years</b> of your life.</span></p>
+  <p class="q long last"><span lang="nl"><b class="n-half">1u 48m</b> per dag kijk jij naar iets waar je niet zelf voor kiest.<br><br>Dat is <b class="n-yr2">9 jaar</b> van je leven.</span><span lang="en">For <b class="n-half">1h 48m</b> a day you watch something you did not choose yourself.<br><br>That is <b class="n-yr2">9 years</b> of your life.</span></p>
 </div>
 <button id="hint" type="button"><span lang="nl">Wat kost je dat?</span><span lang="en">What does it cost you?</span></button>
 <button id="skip" type="button"><img class="logo" src="icon.png" alt=""><span lang="nl">Zet advertenties en aanbevolen video’s uit</span><span lang="en">Turn off ads and recommended videos</span><span class="dot"></span></button>
@@ -486,7 +486,7 @@
     document.querySelectorAll('.n-ad').forEach(function (n) { n.textContent = ad; });
     document.querySelectorAll('.n-st').forEach(function (n) { n.textContent = st; });
     document.querySelectorAll('.n-fr').forEach(function (n) { n.textContent = fr; });
-    document.querySelectorAll('.n-pct2').forEach(function (n) { n.textContent = Math.round(h / 16 * 50) + '%'; });
+    document.querySelectorAll('.n-half').forEach(function (n) { var m = Math.round(+gs.value / 2), u = n.closest('[lang="en"]') ? 'h' : 'u'; n.textContent = m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + u + ' ' + (m % 60) + 'm' : (m / 60) + u); });
     document.querySelectorAll('.n-yr2').forEach(function (n) { n.textContent = Math.round(yr / 2) + Y(n); });
   }
   document.getElementById('gnext').addEventListener('click', function () { sums(); sendMin(+gs.value); guess.classList.add('off'); later(questions, 500); });
