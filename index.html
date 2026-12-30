@@ -118,6 +118,8 @@
     border-radius: 999px; padding: 16px 26px 16px 16px; pointer-events: none; cursor: pointer; box-shadow: 0 10px 34px rgba(0,0,0,.45);
     opacity: 0; transition: opacity .6s ease, transform .2s ease; }
   #skip.show { opacity: 1; pointer-events: auto; }
+  #skip > span[lang] { white-space: normal; text-align: left; line-height: 1.2; }
+  @media (max-width: 520px) { #skip { width: calc(100vw - 32px); max-width: 380px; font-size: 17px; } #skip > span[lang] { flex: 1; } }
   #skip .logo { width: 40px; height: 40px; border-radius: 10px; flex: none; }
   #skip.call { animation: pulse 1.6s ease-in-out infinite; }
   #skip .dot { width: 50px; height: 30px; border-radius: 15px; background: #c9d6cf; position: relative; flex: none; transition: background .3s ease; }
@@ -305,11 +307,10 @@
   </div>
 </div>
 <div id="qs" aria-live="polite">
-  <p class="q long"><span lang="nl"><span class="nw"><b class="n-pct">23%</b> van je dag is schermtijd.</span><br><span class="nw">Dat is <b class="n-yr">18 jaar</b> van je leven.</span><br><br><b>50%</b> daarvan zijn<br><b>advertenties &amp; aanbevolen video’s.</b></span><span lang="en"><span class="nw"><b class="n-pct">23%</b> of your day is screentime.</span><br><span class="nw">That is <b class="n-yr">18 years</b> of your life.</span><br><br><b>50%</b> of that is<br><b>ads &amp; recommended videos.</b></span></p>
-  <p class="q last"><span lang="nl">Wat als jouw eigen mobiel<br>die uitzet?</span><span lang="en">What if your own phone<br>turns them off?</span></p>
+  <p class="q long last"><span lang="nl"><span class="nw"><b class="n-pct">23%</b> van je dag is schermtijd.</span><br><span class="nw">Dat is <b class="n-yr">18 jaar</b> van je leven.</span><br><br>Voor <b>50%</b> bepaalt een algoritme<br>wat jij ziet.</span><span lang="en"><span class="nw"><b class="n-pct">23%</b> of your day is screentime.</span><br><span class="nw">That is <b class="n-yr">18 years</b> of your life.</span><br><br>For <b>50%</b>, an algorithm decides<br>what you see.</span></p>
 </div>
 <button id="hint" type="button" aria-label="Volgende"><span class="finger"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg><span id="hint-t"><span lang="nl">Swipe omhoog</span><span lang="en">Swipe up</span></span></button>
-<button id="skip" type="button"><img class="logo" src="icon.png" alt=""><span lang="nl">Zet ze uit</span><span lang="en">Turn them off</span><span class="dot"></span></button>
+<button id="skip" type="button"><img class="logo" src="icon.png" alt=""><span lang="nl">Zet advertenties en aanbevolen video’s uit</span><span lang="en">Turn off ads and recommended videos</span><span class="dot"></span></button>
 
 <main id="calm">
   <section class="sec s1 wrap">
@@ -508,7 +509,7 @@
     qs.forEach(function (q, k) { q.classList.toggle('on', k === i); q.classList.toggle('gone', k < i); });
     qi = i;
     // feed slow at the first question, fast at the last
-    speedTo(0.2 * Math.pow(9, i / (qs.length - 1)));
+    speedTo(0.2 * Math.pow(9, qs.length > 1 ? i / (qs.length - 1) : 1));
     var lastOne = i === qs.length - 1;
     hint.classList.toggle('show', !lastOne);
     var sk = document.getElementById('skip'); sk.classList.toggle('call', lastOne); sk.classList.toggle('show', lastOne);
