@@ -511,8 +511,8 @@
   function show(i) {
     qs.forEach(function (q, k) { q.classList.toggle('on', k === i); q.classList.toggle('gone', k < i); });
     qi = i;
-    // feed slow at the first question, fast at the last
-    speedTo(0.2 * Math.pow(9, qs.length > 1 ? i / (qs.length - 1) : 1));
+    // feed stays calm on every screen (max 12-30)
+    speedTo(0.2);
     var lastOne = i === qs.length - 1;
     hint.classList.toggle('show', !lastOne);
     var sk = document.getElementById('skip'); sk.classList.toggle('call', lastOne); sk.classList.toggle('show', lastOne);
