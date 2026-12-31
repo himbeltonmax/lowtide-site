@@ -153,7 +153,8 @@
   .s2 .down.lbl { margin: 0 auto; }
   .s2-lock { display: none !important; }
   body.done #skip, body.done #hint, body.done #qs { pointer-events: none !important; }
-  #calm .s2 { justify-content: center; align-items: center; padding-top: max(24px, env(safe-area-inset-top)); padding-bottom: 130px; }
+  #calm .s2 { justify-content: center; align-items: center; padding-top: max(84px, env(safe-area-inset-top)); padding-bottom: 110px; }
+  .s6 .s2-road { margin: 22px auto 0; }
   #calm .down.lbl { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); }
   .down.lbl { background: none; border: 0; padding: 0; gap: 10px; }
   .down.lbl > span { padding: 7px 14px; border-radius: 999px; background: rgba(247,250,245,.14); border: 1px solid rgba(247,250,245,.35); }
@@ -369,10 +370,6 @@
   <section class="sec s2 wrap" id="s2">
     <p class="s2-lock rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jouw eigen mobiel filtert instagram.com</span></p>
     <iframe class="duo-f rv" data-src="duo.html?v=10" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
-    <div class="road s2-road rv">
-      <div class="rr now"><em>Live</em><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg>Instagram</span><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="5" width="20.4" height="14" rx="4.2" fill="currentColor"/><path d="M10 9.2v5.6l4.9-2.8z" fill="#45806b"/></svg>YouTube</span></div>
-      <div class="rr soon"><em><span lang="nl">Binnenkort</span><span lang="en">Soon</span></em><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.2 21v-6.6h2.2l.4-2.6h-2.6v-1.7c0-.8.3-1.3 1.4-1.3h1.3V6.5c-.3 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v2h-2.2v2.6h2.2V21z" fill="#45806b"/></svg>Facebook</span><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.3a2.8 2.8 0 1 1-2-2.7V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg>TikTok</span></div>
-    </div>
     <button class="down lbl rv" type="button" data-to="s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="sec s5 wrap" id="s3">
@@ -387,6 +384,10 @@
   <section class="sec s5 s6 wrap" id="s4">
     <div class="stores o1-st rv">
       <button class="st-btn dl-one" type="button"><span lang="nl">Probeer gratis</span><span lang="en">Try for free</span></button>
+    </div>
+    <div class="road s2-road rv">
+      <div class="rr now"><em>Live</em><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg>Instagram</span><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="5" width="20.4" height="14" rx="4.2" fill="currentColor"/><path d="M10 9.2v5.6l4.9-2.8z" fill="#45806b"/></svg>YouTube</span></div>
+      <div class="rr soon"><em><span lang="nl">Binnenkort</span><span lang="en">Soon</span></em><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.2 21v-6.6h2.2l.4-2.6h-2.6v-1.7c0-.8.3-1.3 1.4-1.3h1.3V6.5c-.3 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v2h-2.2v2.6h2.2V21z" fill="#45806b"/></svg>Facebook</span><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.3a2.8 2.8 0 1 1-2-2.7V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg>TikTok</span></div>
     </div>
     <div class="ft">
     <p class="rh rv">Lowtide | Robin Hood for time</p>
