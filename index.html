@@ -119,6 +119,8 @@
   @media (max-width: 520px) { .q.long.last { font-size: clamp(25px, 7.6vw, 34px); line-height: 1.18; margin-bottom: 110px; } }
   #skip > span[lang] { white-space: normal; text-align: left; line-height: 1.2; }
   @media (max-width: 520px) { #skip { width: calc(100vw - 32px); max-width: 380px; font-size: 17px; } #skip > span[lang] { flex: 1; } }
+  #gnext, #hint, #skip { position: fixed !important; left: 50% !important; top: 75% !important; bottom: auto !important; margin: 0 !important; transform: translate(-50%, -50%) !important; z-index: 6; white-space: nowrap; }
+  #skip { white-space: normal; }
   #skip .logo { width: 40px; height: 40px; border-radius: 10px; flex: none; }
   #skip.call { animation: pulse 1.6s ease-in-out infinite; }
   #skip .dot { width: 50px; height: 30px; border-radius: 15px; background: #c9d6cf; position: relative; flex: none; transition: background .3s ease; }
@@ -313,14 +315,14 @@
     <h1 class="g-h"><span lang="nl">Wat is jouw schermtijd?</span><span lang="en">What is your screentime?</span></h1>
     <div class="g-tw"><div class="g-t" id="gt">3u 36m</div><span class="g-u"><span lang="nl">gemiddeld<br>per dag</span><span lang="en">average<br>per day</span></span></div>
     <div class="gs-wrap"><input id="gs" type="range" min="30" max="600" step="1" value="216" aria-label="Schermtijd per dag op social media / Screentime per day on social media"><span class="gs-hand" aria-hidden="true"></span></div>
-    <button id="gnext" type="button"><span lang="nl">Wat zie je in die tijd?</span><span lang="en">What do you see in that time?</span></button>
+    <button id="gnext" type="button"><span lang="nl">Verder</span><span lang="en">Continue</span></button>
   </div>
 </div>
 <div id="qs" aria-live="polite">
   <p class="q long"><span lang="nl">Meer dan <b>50%</b> van wat je ziet op Social Media zijn <b>advertenties en aanbevolen video’s.</b></span><span lang="en">More than <b>50%</b> of what you see on Social Media is <b>ads and recommended videos.</b></span></p>
   <p class="q long last"><span lang="nl"><b class="n-half">1u 48m</b> per dag kijk jij naar iets waar je niet zelf voor kiest.<br><br>Dat is <b class="n-yr2">9 jaar</b> van je leven.</span><span lang="en">For <b class="n-half">1h 48m</b> a day you watch something you did not choose yourself.<br><br>That is <b class="n-yr2">9 years</b> of your life.</span></p>
 </div>
-<button id="hint" type="button"><span lang="nl">Wat kost je dat?</span><span lang="en">What does it cost you?</span></button>
+<button id="hint" type="button"><span lang="nl">Verder</span><span lang="en">Continue</span></button>
 <button id="skip" type="button"><img class="logo" src="icon.png" alt=""><span lang="nl">Zet advertenties en aanbevolen video’s uit</span><span lang="en">Turn off ads and recommended videos</span><span class="dot"></span></button>
 
 <main id="calm">
