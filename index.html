@@ -150,7 +150,20 @@
     opacity: 0; visibility: hidden; transition: opacity 1.6s ease, visibility 0s linear 1.6s; }
   body.done #calm { opacity: 1; visibility: visible; transition: opacity 1.4s ease, visibility 0s; }
   /* calm part pages like Reels: one screen per swipe, moved by JS (no native scroll) */
-  #gnext, #skip { display: none !important; }
+  #gnext { display: none !important; }
+  /* last intro slide: feed is half red, half green; the filter folds the red away and the green keeps moving behind the outro */
+  .tile { transition: transform .7s cubic-bezier(.5,0,.75,0), opacity .7s ease; }
+  .tile > * { z-index: 1; }
+  .tile::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; z-index: 0; }
+  .tile.r::after { background: linear-gradient(160deg, #ff8a80, #d6343f); }
+  .tile.g::after { background: linear-gradient(160deg, #9be8b8, #2f9e6e); }
+  body.rg .tile::after { opacity: 1; }
+  .tile .lbl { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); padding: .5vmax 1.3vmax; border-radius: 2vmax; background: #fff; color: #c3242f; font: 800 1.9vmax/1.2 var(--sans); white-space: nowrap; opacity: 0; transition: opacity .9s ease; }
+  body.rg .tile .lbl { opacity: 1; }
+  body.flt .tile.r { transform: scale(0); opacity: 0; }
+  #noise { transition: opacity .7s ease, background-color 1.2s ease; }
+  body.flt #noise { background-color: #2a5546; }
+  #calm { background: linear-gradient(180deg, rgba(122,186,148,.78) 0%, rgba(69,128,107,.84) 62%, rgba(58,109,91,.9) 100%) !important; }
   #hint { top: auto !important; bottom: max(18px, env(safe-area-inset-bottom)) !important; transform: translateX(-50%) !important; width: 48px; height: 48px; padding: 12px !important; border-radius: 50% !important; border: 1px solid rgba(247,250,245,.35) !important; background: rgba(247,250,245,.12) !important; color: #f7faf5; display: grid; place-items: center; box-shadow: none !important; }
   #hint svg { width: 24px; height: 24px; animation: bob 1.6s ease-in-out infinite; }
   #calm { overflow: hidden; touch-action: none; overscroll-behavior: none; }
@@ -475,16 +488,18 @@
   // Loud, neutral colour pairs for the fake "videos" (no brands, no photos).
   var C = [['#ff3d6e','#ffb03b'],['#7b3dff','#ff4fd8'],['#00c2ff','#3d5bff'],['#ff6a3d','#ff2d55'],['#19e68c','#00a3ff'],
            ['#ffd60a','#ff7a00'],['#ff4fd8','#ff9a8b'],['#3dffd2','#7b3dff'],['#ff2d55','#7b3dff'],['#00e0ff','#19e68c']];
+  var W = [['Advertentie','Ad'],['AI','AI'],['Onbekend','Unknown'],['Crypto','Crypto'],['Aanbevolen','Suggested']];
   var plane = document.getElementById('plane');
   var cols = 9, per = 7, anims = [];
   function tile() {
     var c = C[Math.floor(Math.random() * C.length)], t = document.createElement('div');
     var r = Math.random();
-    t.className = 'tile' + (r < .3 ? ' sq' : '');
+    t.className = 'tile ' + (Math.random() < .5 ? 'r' : 'g') + (r < .3 ? ' sq' : '');
     t.style.background = 'linear-gradient(' + Math.floor(Math.random() * 360) + 'deg,' + c[0] + ',' + c[1] + ')';
     t.style.setProperty('--p', (1 + Math.random() * 1.6).toFixed(2) + 's');
     var h = '<span class="ava"></span>';
     if (r >= .3) h += '<span class="play"></span><span class="side"><i></i><i></i><i></i></span>';
+    if (t.classList.contains('r')) { var w = W[Math.floor(Math.random() * W.length)]; h += '<b class="lbl"><span lang="nl">' + w[0] + '</span><span lang="en">' + w[1] + '</span></b>'; }
     t.innerHTML = h;
     return t;
   }
@@ -585,12 +600,13 @@
     // feed stays calm on every screen (max 12-30)
     speedTo(0.2);
     var lastOne = i === qs.length - 1;
-    hint.classList.add('show');
+    hint.classList.toggle('show', !lastOne); body.classList.toggle('rg', i >= 0);
+    var sk = document.getElementById('skip'); sk.classList.toggle('call', lastOne); sk.classList.toggle('show', lastOne);
   }
   function next() {
     if (!inQ || ended) return;
     var now = Date.now(); if (now - lastStep < 650) return; lastStep = now;
-    if (qi < qs.length - 1) show(qi + 1); else slowStop();
+    if (qi < qs.length - 1) show(qi + 1); else document.getElementById('skip').click();
   }
   function prev() {
     if (!inQ || ended) return;
@@ -621,21 +637,14 @@
   // Slow the feed down to a full stop, then let the calm app come up.
   function slowStop() {
     if (ended) return; ended = true; inQ = false; hint.classList.remove('show'); document.getElementById('qs').style.pointerEvents = 'none';
-    var start = performance.now(), from = cur, len = 500;
-    (function step(now) {
-      var p = Math.min(1, (now - start) / len), e = 1 - Math.pow(1 - p, 3);
-      rate(Math.max(0.001, from * (1 - e)));
-      if (p < 1) requestAnimationFrame(step); else { playing = false; finish(); }
-    })(start);
+    body.classList.add('rg', 'flt'); rate(0.12); later(finish, 700);
   }
   function finish() {
     document.getElementById('skip').style.opacity = 0;
     later(function () {
-      document.getElementById('noise').style.opacity = 0;
       document.getElementById('shade').style.opacity = 0;
       qs.forEach(function (q) { q.classList.remove('on', 'gone'); });
       fit(); lastW = Date.now(); wDir = 1; body.classList.add('done'); later(showMore, 5000);
-      later(function () { if (!ended) return; document.getElementById('noise').style.display = 'none'; document.getElementById('shade').style.display = 'none'; playing = false; }, 900);
     }, 150);
   }
   window.ltBack = function () {
@@ -645,7 +654,8 @@
     if (stopLoop) { stopLoop = false; last = 0; requestAnimationFrame(function f(now) { var dt = last ? Math.min(50, now - last) : 0; last = now; if (playing) anims.forEach(function (c) { c.t = (c.t + dt * cur) % c.dur; c.el.style.transform = 'translate3d(0,' + (-(c.t / c.dur) * c.loop).toFixed(2) + 'px,0)'; }); if (!stopLoop) requestAnimationFrame(f); }); }
     requestAnimationFrame(function () { nz.style.opacity = 1; sh.style.opacity = 1; });
     ended = false; playing = true; rate(0.2); measure();
-    body.classList.remove('done'); document.getElementById('qs').style.pointerEvents = 'auto';
+    var sk = document.getElementById('skip'); sk.classList.remove('on'); sk.style.opacity = '';
+    body.classList.remove('done', 'flt'); document.getElementById('qs').style.pointerEvents = 'auto';
     inQ = true; lastStep = Date.now(); qLastW = Date.now(); qDir = -1;
     if (qi < 0) qi = 0; show(qs.length - 1);
   };
@@ -667,7 +677,7 @@
   document.getElementById('skipintro').addEventListener('click', function () {
     if (ended) return;
     timers.forEach(clearTimeout); timers = [];
-    if (qi < 0) { sums(); sendMin(+gs.value); } ended = true; inQ = false; playing = false;
+    if (qi < 0) { sums(); sendMin(+gs.value); } ended = true; inQ = false; playing = true; rate(0.12); body.classList.add('rg', 'flt');
     guess.classList.add('off'); hint.classList.remove('show'); document.getElementById('qs').style.pointerEvents = 'none';
     finish();
     later(function () { go(0); document.querySelectorAll('.s1 .rise, .s1 .rv').forEach(function (n) { n.classList.add('in'); }); }, 700);
@@ -678,7 +688,7 @@
   if (location.hash === '#outro') {
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
     skip(); inQ = false; guess.classList.add('off'); hint.classList.remove('show'); document.getElementById('qs').style.pointerEvents = 'none'; fit(); showMore();
-    document.getElementById('noise').style.display = 'none'; document.getElementById('shade').style.display = 'none'; stopLoop = true;
+    body.classList.add('rg', 'flt'); playing = true; rate(0.12); document.getElementById('noise').style.opacity = 1; document.getElementById('shade').style.opacity = 0;
     go(0); document.querySelectorAll('.s1 .rise, .s1 .rv, .s1 .later').forEach(function (n) { n.style.setProperty('--d', '0s'); n.classList.add('in'); });
   }
 })();
