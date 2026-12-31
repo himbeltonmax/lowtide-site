@@ -140,7 +140,8 @@
     opacity: 0; visibility: hidden; transition: opacity 1.6s ease, visibility 0s linear 1.6s; }
   body.done #calm { opacity: 1; visibility: visible; transition: opacity 1.4s ease, visibility 0s; }
   /* calm part pages like Reels: one screen per swipe, moved by JS (no native scroll) */
-  #gnext { display: none !important; }
+  #gnext { padding: 17px 56px !important; font-size: 19px !important; }
+  body.g0 #hint { opacity: 0 !important; pointer-events: none !important; }
   /* last intro slide: feed is half red, half green; the filter folds the red away and the green keeps moving behind the outro */
   .tile { transition: transform .7s cubic-bezier(.5,0,.75,0), opacity .7s ease; }
   .tile > * { z-index: 1; }
@@ -568,7 +569,7 @@
     clock(+gs.value);
     document.querySelectorAll('.n-yr2').forEach(function (n) { n.textContent = Math.round(yr / 2) + Y(n); });
   }
-  document.getElementById('gnext').addEventListener('click', function () { sums(); sendMin(+gs.value); guess.classList.add('off'); later(questions, 500); });
+  document.getElementById('gnext').addEventListener('click', function () { lastStep = 0; next(); });
 
   function run() {
     ended = false; body.classList.remove('done');
@@ -586,6 +587,7 @@
     (function go(now) { if (ended || !inQ) return; var p = Math.min(1, (now - t0) / 1200); rate(from + (target - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(go); })(t0);
   }
   function show(i) {
+    body.classList.toggle('g0', i < 0);
     if (i < 0) { guess.classList.remove('off'); } else { if (qi < 0) { sums(); sendMin(+gs.value); } guess.classList.add('off'); }
     qs.forEach(function (q, k) { q.classList.toggle('on', k === i); q.classList.toggle('gone', k < i); });
     qi = i;
@@ -675,7 +677,7 @@
     later(function () { go(0); document.querySelectorAll('.s1 .rise, .s1 .rv').forEach(function (n) { n.classList.add('in'); }); }, 700);
   });
   document.getElementById('skip').addEventListener('click', function () { this.classList.add('on'); this.classList.remove('call'); timers.forEach(clearTimeout); timers = []; later(slowStop, 120); });
-  run(); inQ = true; qi = -1; hint.classList.add('show'); document.getElementById('qs').style.pointerEvents = 'auto';
+  run(); inQ = true; qi = -1; hint.classList.add('show'); body.classList.add('g0'); document.getElementById('qs').style.pointerEvents = 'auto';
   // Back from beta.html (#outro): straight to the outro, no intro.
   if (location.hash === '#outro') {
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
