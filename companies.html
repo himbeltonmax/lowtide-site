@@ -764,6 +764,9 @@
   .maker .mk-h { font-size: clamp(32px, 8vw, 48px) !important; }
   .maker .mk-body p { font-size: 18px !important; }
   footer { padding-bottom: 40px !important; }
+  /* max 12-31: alles weg behalve de bestelsectie (footer blijft voor KvK/btw) */
+  header.hero, section.maker { display: none !important; }
+  #bestellen { padding-top: 96px !important; }
   footer p { max-width: 520px; margin-left: auto; margin-right: auto; }
 </style>
 <script src="/s.js" defer></script>
