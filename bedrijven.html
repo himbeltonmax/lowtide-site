@@ -945,9 +945,8 @@
           <button type="button" class="plan" data-plan="year" aria-pressed="true">
             <span class="tag" id="yearTag">Bespaar 45%</span>
             <div class="t">1 Jaar</div>
-            <div class="p" id="yearP">€2,49</div>
+            <div class="p" id="yearP">€29,95</div>
             <div class="s">excl. btw</div>
-            <div class="s">1 factuur</div>
           </button>
         </div>
         
@@ -1094,7 +1093,7 @@
   if (DOWNLOADS > 0) { const d = document.getElementById("pfDownloads"); d.querySelector("b").textContent = DOWNLOADS.toLocaleString("nl-NL"); d.hidden = false; }
   const PRICE = { month: 4.49, year: 2.49 }, MIN = 1, VAT = 0.21;
   // Volume discount on the yearly plan (max 12-16, min 10 max 12-17): 10–49 €2,49 · 50–249 €1,99 · 250+ €1,49 pp/month.
-  const YEAR_TIERS = [[250, 1.49], [50, 1.99], [1, 2.49]];
+  const YEAR_TIERS = [[250, 17.88], [50, 23.88], [1, 29.95]]; // per account PER YEAR (max 12-31: "29,95/jaar")
   // Same structure on the monthly plan (max 12-17 "hou die volume structuur aan"): 0% / 20% / 40% off €4,49.
   const MONTH_TIERS = [[250, 2.69], [50, 3.59], [1, 4.49]];
   const rate = (p, n) => (p === "year" ? YEAR_TIERS : MONTH_TIERS).find(([m]) => n >= m)[1];
@@ -1143,19 +1142,19 @@
     const n = Math.max(seats(), MIN);
     // Monthly plan: one month per invoice. Yearly plan (companies): the whole year on one invoice, paid at once.
     const months = { month: 1, year: 12 }[plan];
-    const excl = Math.round(n * rate(plan, n) * months * 100) / 100;
+    const excl = Math.round(n * rate(plan, n) * (plan === "year" ? 1 : months) * 100) / 100;
     $("sumLabel").textContent = plan === "year" ? "1 Jaar" : "Per maand";
     const vat = Math.round(excl * VAT * 100) / 100;
     const other = Math.round(n * PRICE.month * 100) / 100;
     $("big").innerHTML = `${eur(excl)} <small>excl. btw</small>`;
-    $("lineLabel").textContent = plan === "year" ? `${n} accounts × ${eur(rate("year", n))} × 12 maanden` : `${n} accounts × ${eur(rate(plan, n))} excl. btw`;
+    $("lineLabel").textContent = plan === "year" ? `${n} accounts × ${eur(rate("year", n))} per jaar` : `${n} accounts × ${eur(rate(plan, n))} excl. btw`;
     $("lineAmount").textContent = eur(excl);
     $("vat").textContent = eur(vat);
     $("incl").textContent = eur(excl + vat);
     const yr = rate("year", n);
-    $("yearP").textContent = eur(Math.round(n * yr * 12 * 100) / 100); // max 12-31: totaal voor 1 jaar
+    $("yearP").textContent = eur(Math.round(n * yr * 100) / 100); // max 12-31: totaal voor 1 jaar
     $("monthP").textContent = eur(rate("month", n));
-    $("yearTag").textContent = `Bespaar ${Math.round((1 - yr / rate("month", n)) * 100)}%`;
+    $("yearTag").textContent = `Bespaar ${Math.round((1 - yr / 12 / rate("month", n)) * 100)}%`;
     // Nudge next to the + button instead of a tier table (max 12-17): "Nog 10 extra voor 20% korting".
     { const T = plan === "year" ? YEAR_TIERS : MONTH_TIERS, next = T.slice().reverse().find(([m]) => m > n);
       const pct = (r) => Math.round((1 - r / T[T.length - 1][1]) * 100);
