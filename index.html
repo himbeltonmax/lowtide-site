@@ -133,9 +133,9 @@
   #skip.show { opacity: 1; pointer-events: auto; }
   @media (max-width: 520px) { .q.long.last { font-size: clamp(25px, 7.6vw, 34px); line-height: 1.18; margin-bottom: 110px; } }
   #skip > span[lang] { white-space: normal; text-align: left; line-height: 1.2; }
-  @media (max-width: 520px) { #skip { width: calc(100vw - 32px); max-width: 380px; font-size: 17px; } #skip > span[lang] { flex: 1; } }
+  @media (max-width: 520px) { #skip { font-size: 18px; } }
   #gnext, #hint, #skip { position: fixed !important; left: 50% !important; top: 75% !important; bottom: auto !important; margin: 0 !important; transform: translate(-50%, -50%) !important; z-index: 6; white-space: nowrap; }
-  #skip { white-space: normal; }
+  #skip, #skip > span[lang] { white-space: nowrap !important; }
   #skip .logo { width: 40px; height: 40px; border-radius: 10px; flex: none; }
   #skip.call { animation: pulse 1.6s ease-in-out infinite; }
   #skip .dot { width: 50px; height: 30px; border-radius: 15px; background: #c9d6cf; position: relative; flex: none; transition: background .3s ease; }
@@ -334,41 +334,11 @@
   </div>
 </div>
 <div id="qs" aria-live="polite">
-  <p class="q long"><span lang="nl">Meer dan <b>50%</b> van wat je ziet op Social Media zijn <b>advertenties en aanbevolen video’s.</b></span><span lang="en">More than <b>50%</b> of what you see on Social Media is <b>ads and recommended videos.</b></span></p>
-  <div class="q long last clk">
-    <p class="clk-t"><span lang="nl"><b class="n-half">1 uur en 48 minuten</b> per dag kijk jij naar iets waar je niet zelf voor kiest.</span><span lang="en"><b class="n-half">1 hour and 48 minutes</b> a day you watch something you did not choose yourself.</span></p>
-    <div class="clk-d">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <defs>
-          <linearGradient id="cgN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f6b"/><stop offset="1" stop-color="#101436"/></linearGradient>
-          <linearGradient id="cgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff6f91"/></linearGradient>
-          <linearGradient id="cgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f7b"/><stop offset="1" stop-color="#c62fd6"/></linearGradient>
-        </defs>
-        <circle cx="100" cy="100" r="94" fill="rgba(16,20,40,.42)" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>
-        <circle cx="100" cy="100" r="76" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="22"/>
-        <path id="cNight" fill="none" stroke="url(#cgN)" stroke-width="22" stroke-linecap="butt"/>
-        <path id="cScr" fill="none" stroke="url(#cgS)" stroke-width="22" stroke-linecap="butt"/>
-        <path id="cHalf" fill="none" stroke="url(#cgH)" stroke-width="22" stroke-linecap="butt"/>
-        <g id="cTicks" stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-linecap="round"></g>
-        <g font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="rgba(255,255,255,.75)" text-anchor="middle">
-          <text x="100" y="40">0</text><text x="163" y="104">6</text><text x="100" y="168">12</text><text x="37" y="104">18</text>
-        </g>
-        <path id="cMoon" d="M0 -7a7 7 0 1 0 6 10.5a5.6 5.6 0 0 1 -6 -10.5z" fill="#f7f3d6"/>
-        <g id="cSun" fill="#ffd36b"><circle r="4.6"/></g>
-        <text lang="nl" x="100" y="98" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#fff">16 uur</text><text lang="en" x="100" y="98" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#fff">16 hours</text>
-        <text lang="nl" x="100" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.7)" letter-spacing=".08em">WAKKER</text><text lang="en" x="100" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.7)" letter-spacing=".08em">AWAKE</text>
-      </svg>
-    </div>
-    <ul class="clk-l">
-      <li><i class="k-n"></i><span lang="nl">Slapen 23–7 uur · 8 uur</span><span lang="en">Sleep 11pm–7am · 8 hours</span></li>
-      <li><i class="k-d"></i><span lang="nl">Wakker · 16 uur</span><span lang="en">Awake · 16 hours</span></li>
-      <li><i class="k-s"></i><span lang="nl">Schermtijd · <b class="n-min">3 uur en 36 minuten</b></span><span lang="en">Screentime · <b class="n-min">3 hours and 36 minutes</b></span></li>
-      <li><i class="k-h"></i><span lang="nl">Niet zelf gekozen · <b class="n-half">1 uur en 48 minuten</b></span><span lang="en">Not your choice · <b class="n-half">1 hour and 48 minutes</b></span></li>
-    </ul>
-  </div>
+  <p class="q long"><span lang="nl"><b>50%</b> van video’s op Social Media zijn <b>advertenties en aanbevolen video’s.</b></span><span lang="en"><b>50%</b> of videos on Social Media are <b>ads and recommended videos.</b></span></p>
+  <p class="q long last"><span lang="nl"><b class="n-half">1 uur en 48 minuten</b> per dag kijk jij naar iets waar je niet zelf voor kiest.</span><span lang="en">For <b class="n-half">1 hour and 48 minutes</b> a day you watch something you did not choose yourself.</span></p>
 </div>
 <button id="hint" type="button"><span lang="nl">Verder</span><span lang="en">Continue</span></button>
-<button id="skip" type="button"><img class="logo" src="icon.png" alt=""><span lang="nl">Zet advertenties en aanbevolen video’s uit</span><span lang="en">Turn off ads and recommended videos</span><span class="dot"></span></button>
+<button id="skip" type="button"><img class="logo" src="icon.png" alt=""><span lang="nl">Filter dit weg</span><span lang="en">Filter this out</span><span class="dot"></span></button>
 
 <main id="calm">
   <section class="sec s1 wrap">
