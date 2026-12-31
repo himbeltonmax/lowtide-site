@@ -199,6 +199,9 @@
   .brand img { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 6px 18px rgba(20,50,40,.25); }
   .brand span { font-family: var(--serif); font-size: 34px; }
   .calm-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 6vw, 52px); line-height: 1.1; max-width: 13em; }
+  .fw { list-style: none; counter-reset: fw; margin: -6px auto 0; padding: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font: 600 17px var(--sans); color: var(--foam); }
+  .fw li { counter-increment: fw; display: flex; align-items: center; gap: 10px; }
+  .fw li::before { content: counter(fw); width: 24px; height: 24px; border-radius: 50%; background: rgba(247,250,245,.16); border: 1px solid rgba(247,250,245,.35); font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
   .calm-y { font-size: 19px; font-weight: 600; color: var(--foam); } .calm-y b { color: #c9f7d4; } .calm-y span:not([lang]) { display: block; margin-top: 6px; font-size: 14px; font-weight: 500; color: rgba(247,250,245,.75); }
   .s3-p { color: var(--soft); font-size: 17px; margin-top: -10px; } .s3-p span { display: block; margin-top: 4px; font-weight: 600; color: var(--foam); }
   .calm-p { color: var(--soft); font-size: 17px; max-width: 26em; margin-top: -10px; }
@@ -346,7 +349,9 @@
   <section class="sec s1 wrap">
     <div class="brand rise" style="--d:.2s"><img src="icon.png" alt=""><span>Lowtide</span></div>
     <h1 class="calm-h rise" style="--d:.45s"><span lang="nl">Zie alleen wat je volgt.</span><span lang="en">See only what you follow.</span></h1>
-    <p class="calm-y rise" style="--d:.7s"><span lang="nl">Filter 50% weg.<br>Scroll 50% minder.<br>Krijg <b class="n-half">1 uur en 48 minuten</b> van je dag terug.</span><span lang="en">Filter out 50%.<br>Scroll 50% less.<br>Get <b class="n-half">1 hour and 48 minutes</b> of your day back.</span></p>
+    <p class="calm-y rise" style="--d:.7s"><span class="fw-h"><span lang="nl">Filter weg:</span><span lang="en">Filter out:</span></span></p>
+    <ol class="fw rise" style="--d:.8s"><li><span lang="nl">Advertenties</span><span lang="en">Ads</span></li><li><span lang="nl">Accounts die je niet volgt</span><span lang="en">Accounts you don’t follow</span></li><li><span lang="nl">Eindeloos scrollen</span><span lang="en">Endless scrolling</span></li></ol>
+    <p class="calm-y rise" style="--d:.9s"><span lang="nl">Krijg <b class="n-half">1 uur en 48 minuten</b> van je dag terug.</span><span lang="en">Get <b class="n-half">1 hour and 48 minutes</b> of your day back.</span></p>
     <div class="stores o1-st rise" style="--d:.95s">
       <a class="st-btn ip-beta" href="beta"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Download iPhone</a>
       <a class="st-btn" href="https://play.google.com/store/apps/details?id=eu.lowtide.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.8h22a10.3 10.3 0 0 0-5.4-8.3zM7 15.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Download Android</a>
