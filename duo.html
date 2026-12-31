@@ -558,6 +558,8 @@
   .dimp li.mid { color: #ffd08a; font-weight: 600; }
   .dimp li.good { color: #c9f7d4; font-weight: 600; }
   @media (max-width: 520px) { .dimp .im-cols { gap: 12px; } .dimp ul { font-size: 14px; } }
+  .dimp li { white-space: nowrap; }
+  @media (max-width: 520px) { .dimp .im-col { width: auto; min-width: calc(300px * var(--z, .74)); } .dimp ul { font-size: clamp(11px, 3.6vw, 15px); } }
   .h-list { margin-top: 12px !important; font-size: clamp(17px, 2vw, 20px) !important; }
   .h-list ul { display: block; text-align: left; margin: 6px 0 0; padding-left: 1.2em; }
   .h-list li { margin: 2px 0; }
