@@ -140,6 +140,9 @@
     opacity: 0; visibility: hidden; transition: opacity 1.6s ease, visibility 0s linear 1.6s; }
   body.done #calm { opacity: 1; visibility: visible; transition: opacity 1.4s ease, visibility 0s; }
   /* calm part pages like Reels: one screen per swipe, moved by JS (no native scroll) */
+  #gnext, #skip { display: none !important; }
+  #hint { top: auto !important; bottom: max(18px, env(safe-area-inset-bottom)) !important; transform: translateX(-50%) !important; width: 48px; height: 48px; padding: 12px !important; border-radius: 50% !important; border: 1px solid rgba(247,250,245,.35) !important; background: rgba(247,250,245,.12) !important; color: #f7faf5; display: grid; place-items: center; box-shadow: none !important; }
+  #hint svg { width: 24px; height: 24px; animation: bob 1.6s ease-in-out infinite; }
   #calm { overflow: hidden; touch-action: none; overscroll-behavior: none; }
   #calm .sec { height: 100vh; height: 100svh; transform: translate3d(0, calc(var(--pg, 0) * -100%), 0); transition: transform .45s cubic-bezier(.22,.8,.24,1); }
   .o1-st { max-width: 420px; }
@@ -352,7 +355,7 @@
   <p class="q long"><span lang="nl"><b>50%</b> van video’s op Social Media zijn <b>advertenties en aanbevolen video’s.</b></span><span lang="en"><b>50%</b> of videos on Social Media are <b>ads and recommended videos.</b></span></p>
   <p class="q long last"><span lang="nl"><b class="n-half">1 uur en 48 minuten</b> per dag kijk jij naar advertenties en mensen die je niet volgt.</span><span lang="en"><b class="n-half">1 hour and 48 minutes</b> a day you watch ads and people you don’t follow.</span></p>
 </div>
-<button id="hint" type="button"><span lang="nl">Verder</span><span lang="en">Continue</span></button>
+<button id="hint" class="show" type="button" aria-label="Verder / Continue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button id="skip" type="button"><img class="logo" src="icon.png" alt=""><span lang="nl">Filter dit weg</span><span lang="en">Filter this out</span><span class="dot"></span></button>
 
 <main id="calm">
@@ -431,6 +434,7 @@
   // Calm part: one screen per swipe (like Reels).
   var secs = calm.querySelectorAll('.sec'), pg = 0, busy = 0, cy = null, dots = document.querySelectorAll('.pgdots i');
   function go(n) {
+    if (n < 0 && body.classList.contains('done') && window.ltBack) { window.ltBack(); return; }
     n = Math.max(0, Math.min(secs.length - 1, n)); if (n === pg && n) return; pg = n; busy = Date.now();
     calm.style.setProperty('--pg', n);
     secs[n].querySelectorAll('.rv').forEach(function (x) { x.classList.add('in'); });
@@ -442,13 +446,13 @@
   var cx = null, tapT = 0;
   calm.addEventListener('touchstart', function (e) { cx = e.touches[0].clientX; }, { passive: true });
   // iPhone Safari sometimes drops the click on the down buttons, so a short tap inside the current screen's button is handled here by its position
-  calm.addEventListener('touchend', function (e) { if (cy === null) return; var t = e.changedTouches[0], dy = t.clientY - cy, dx = t.clientX - cx; cy = null;
+  calm.addEventListener('touchend', function (e) { if (cy === null || !body.classList.contains('done')) return; var t = e.changedTouches[0], dy = t.clientY - cy, dx = t.clientX - cx; cy = null;
     if (Math.abs(dy) > 40) { go(pg + (dy < 0 ? 1 : -1)); return; }
     if (Math.abs(dy) < 15 && Math.abs(dx) < 15) { var bt = secs[pg].querySelector('.down'); if (!bt) return; var r = bt.getBoundingClientRect(); if (r.width && t.clientX >= r.left - 12 && t.clientX <= r.right + 12 && t.clientY >= r.top - 12 && t.clientY <= r.bottom + 12) { e.preventDefault(); tapT = Date.now(); go(pg + 1); } } }, { passive: false });
   // Wheel/trackpad: one screen per gesture. Momentum events keep coming <250ms apart, so they are ignored; a new gesture or a change of direction moves again.
   var lastW = 0, wDir = 0;
   calm.addEventListener('wheel', function (e) {
-    e.preventDefault(); if (Math.abs(e.deltaY) < 2) return;
+    e.preventDefault(); if (Math.abs(e.deltaY) < 2 || !body.classList.contains('done')) return;
     var now = Date.now(), dir = e.deltaY > 0 ? 1 : -1, fresh = now - lastW > 160 || dir !== wDir; lastW = now;
     // a long, strong swipe keeps paging (fast top to bottom); weak momentum tails don't
     wDir = dir; if (fresh) go(pg + dir);
@@ -565,23 +569,23 @@
     (function go(now) { if (ended || !inQ) return; var p = Math.min(1, (now - t0) / 1200); rate(from + (target - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(go); })(t0);
   }
   function show(i) {
+    if (i < 0) { guess.classList.remove('off'); } else { if (qi < 0) { sums(); sendMin(+gs.value); } guess.classList.add('off'); }
     qs.forEach(function (q, k) { q.classList.toggle('on', k === i); q.classList.toggle('gone', k < i); });
     qi = i;
     // feed stays calm on every screen (max 12-30)
     speedTo(0.2);
     var lastOne = i === qs.length - 1;
-    hint.classList.toggle('show', !lastOne);
-    var sk = document.getElementById('skip'); sk.classList.toggle('call', lastOne); sk.classList.toggle('show', lastOne);
+    hint.classList.add('show');
   }
   function next() {
     if (!inQ || ended) return;
     var now = Date.now(); if (now - lastStep < 650) return; lastStep = now;
-    if (qi < qs.length - 1) show(qi + 1);
+    if (qi < qs.length - 1) show(qi + 1); else slowStop();
   }
   function prev() {
     if (!inQ || ended) return;
     var now = Date.now(); if (now - lastStep < 650) return; lastStep = now;
-    if (qi > 0) show(qi - 1);
+    if (qi > -1) show(qi - 1);
   }
   function questions() {
     document.getElementById('qs').style.pointerEvents = 'auto';
@@ -590,8 +594,8 @@
     rate(0.2); show(0);
   }
   var ty = null;
-  window.addEventListener('touchstart', function (e) { if (inQ) ty = e.touches[0].clientY; }, { passive: true });
-  function tm(e) { if (inQ) e.preventDefault(); }
+  window.addEventListener('touchstart', function (e) { ty = inQ && !(e.target && e.target.type === 'range') ? e.touches[0].clientY : null; }, { passive: true });
+  function tm(e) { if (inQ && !(e.target && e.target.type === 'range')) e.preventDefault(); }
   window.addEventListener('touchmove', tm, { passive: false });
   window.addEventListener('touchend', function (e) { if (inQ && ty !== null) { var dy = e.changedTouches[0].clientY - ty; ty = null; if (dy < -40) next(); else if (dy > 40) prev(); } });
   // Trackpad/wheel: one question per gesture. Mac momentum keeps sending events <160ms apart; those are ignored.
@@ -620,10 +624,21 @@
       document.getElementById('noise').style.opacity = 0;
       document.getElementById('shade').style.opacity = 0;
       qs.forEach(function (q) { q.classList.remove('on', 'gone'); });
-      fit(); body.classList.add('done'); window.removeEventListener('touchmove', tm); later(showMore, 5000);
-      later(function () { document.getElementById('noise').style.display = 'none'; document.getElementById('shade').style.display = 'none'; stopLoop = true; }, 900);
+      fit(); lastW = Date.now(); wDir = 1; body.classList.add('done'); later(showMore, 5000);
+      later(function () { if (!ended) return; document.getElementById('noise').style.display = 'none'; document.getElementById('shade').style.display = 'none'; playing = false; }, 900);
     }, 150);
   }
+  window.ltBack = function () {
+    timers.forEach(clearTimeout); timers = [];
+    var nz = document.getElementById('noise'), sh = document.getElementById('shade');
+    nz.style.display = ''; sh.style.display = '';
+    if (stopLoop) { stopLoop = false; last = 0; requestAnimationFrame(function f(now) { var dt = last ? Math.min(50, now - last) : 0; last = now; if (playing) anims.forEach(function (c) { c.t = (c.t + dt * cur) % c.dur; c.el.style.transform = 'translate3d(0,' + (-(c.t / c.dur) * c.loop).toFixed(2) + 'px,0)'; }); if (!stopLoop) requestAnimationFrame(f); }); }
+    requestAnimationFrame(function () { nz.style.opacity = 1; sh.style.opacity = 1; });
+    ended = false; playing = true; rate(0.2); measure();
+    body.classList.remove('done'); document.getElementById('qs').style.pointerEvents = 'auto';
+    inQ = true; lastStep = Date.now(); qLastW = Date.now(); qDir = -1;
+    if (qi < 0) qi = 0; show(qs.length - 1);
+  };
   function skip() {
     timers.forEach(clearTimeout); timers = [];
     ended = true; playing = false;
@@ -642,13 +657,13 @@
   document.getElementById('skipintro').addEventListener('click', function () {
     if (ended) return;
     timers.forEach(clearTimeout); timers = [];
-    if (!inQ) sendMin(120); ended = true; inQ = false; playing = false;
+    if (qi < 0) { sums(); sendMin(+gs.value); } ended = true; inQ = false; playing = false;
     guess.classList.add('off'); hint.classList.remove('show'); document.getElementById('qs').style.pointerEvents = 'none';
     finish();
     later(function () { go(0); document.querySelectorAll('.s1 .rise, .s1 .rv').forEach(function (n) { n.classList.add('in'); }); }, 700);
   });
   document.getElementById('skip').addEventListener('click', function () { this.classList.add('on'); this.classList.remove('call'); timers.forEach(clearTimeout); timers = []; later(slowStop, 120); });
-  run();
+  run(); inQ = true; qi = -1; hint.classList.add('show'); document.getElementById('qs').style.pointerEvents = 'auto';
   // Back from beta.html (#outro): straight to the outro, no intro.
   if (location.hash === '#outro') {
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
