@@ -65,7 +65,8 @@
   .g-tw { position: relative; display: inline-block; align-self: center; }
   .q-s { display: block; margin-top: .7em; font-size: .62em; line-height: 1.3; opacity: .85; }
   .g-u { position: absolute; left: 100%; bottom: .9em; margin-left: 10px; white-space: nowrap; line-height: 1.15; text-align: left; font-size: 15px; font-weight: 600; color: rgba(247,250,245,.8); }
-  @media (max-width:360px){ .g-u { font-size: 12px; margin-left: 6px; } }
+  .g-t { font-size: clamp(26px, 7.4vw, 38px); }
+  @media (max-width:520px){ .g-tw { display: flex; flex-direction: column; align-items: center; } .g-t { margin-bottom: 4px; } .g-u { position: static; margin: 0 0 8px; } .g-u br { display: none; } }
   .gs-wrap { position: relative; width: 100%; }
   #gs { animation: gsglow 1.6s ease-in-out infinite; }
   #gs.used, #gs.used + .gs-hand { animation: none; }
@@ -88,6 +89,20 @@
     text-shadow: 0 4px 30px rgba(0,0,0,.6); opacity: 0; transform: translateY(18px) scale(.97); }
   .q.long { line-height: 1.16; max-width: 440px; text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 4px 34px rgba(0,0,0,.75); }
   .q .wb { display: none; }
+  .clk { font-family: var(--sans); display: flex; flex-direction: column; align-items: center; gap: 12px; text-shadow: none !important; }
+  .clk-t { font-family: var(--serif); font-size: clamp(20px, 6vw, 28px); line-height: 1.16; text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 4px 34px rgba(0,0,0,.75); margin: 0; }
+  .clk-d { width: min(190px, 46vw, 26vh); aspect-ratio: 1; border-radius: 50%; backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+  .clk-d svg { width: 100%; height: 100%; display: block; }
+  .clk-l { list-style: none; margin: 0; padding: 10px 14px; display: grid; grid-template-columns: auto; gap: 4px; font-size: 13px; font-weight: 600; color: #f7faf5; background: rgba(16,20,40,.42); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.18); border-radius: 16px; text-align: left; }
+  .clk-l li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .clk-l i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .clk-l .k-n { background: linear-gradient(135deg,#2b2f6b,#101436); box-shadow: 0 0 0 1px rgba(255,255,255,.4); }
+  .clk-l .k-d { background: rgba(255,255,255,.45); }
+  .clk-l .k-s { background: linear-gradient(135deg,#ffb36b,#ff6f91); }
+  .clk-l .k-h { background: linear-gradient(135deg,#ff4f7b,#c62fd6); }
+  .clk { margin-bottom: 22vh !important; }
+  @media (max-height: 620px) { .clk { gap: 8px; } .clk-d { width: 150px; } .clk-t { font-size: 20px; } .clk-l { padding: 7px 12px; gap: 2px; } }
+  @media (max-width: 360px) { .clk-l { font-size: 12px; } }
   /* desktop: every screen as narrow as the slider card (about iPhone width) */
   .s1 > *, .s5 > * { max-width: 440px; }
   /* one question at a time; swipe up for the next (old one slides up and out) */
@@ -303,14 +318,44 @@
   <div class="g-card">
     <div class="logos" aria-hidden="true" hidden style="display:none"><svg viewBox="-1 -1 26 26" fill="currentColor"><path fill-rule="evenodd" fill="currentColor" d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6zM12 6.6a5.4 5.4 0 1 0 0 10.8a5.4 5.4 0 1 0 0-10.8zM12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2zM17.9 4.75a1.35 1.35 0 1 0 0 2.7a1.35 1.35 0 1 0 0-2.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m18.931 9.99-1.441-.601 1.717-.913a4.48 4.48 0 0 0 1.874-6.078 4.506 4.506 0 0 0-6.09-1.874L4.792 5.929a4.504 4.504 0 0 0-2.402 4.193 4.521 4.521 0 0 0 2.666 3.904c.036.012 1.442.6 1.442.6l-1.706.901a4.51 4.51 0 0 0-2.369 3.967A4.528 4.528 0 0 0 6.93 24c.725 0 1.437-.174 2.08-.508l10.21-5.406a4.494 4.494 0 0 0 2.39-4.192 4.525 4.525 0 0 0-2.678-3.904ZM9.597 15.19V8.824l6.007 3.184z"/></svg><svg viewBox="-1 -1 26 26" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor" transform="translate(-0.7 -0.7)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor" transform="translate(0.7 0.7)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor"/></svg><svg viewBox="-1 -1 26 26" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="currentColor"/></svg><svg viewBox="-1 -1 26 26" fill="currentColor"><path fill="currentColor" d="M.3 0h7l16.4 24h-7zM20.9 0h2.1L2.4 24H.3z"/></svg><svg viewBox="-1 -1 26 26" fill="currentColor"><path fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><svg viewBox="-1 -1 26 26" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="currentColor"/></svg></div>
     <h1 class="g-h"><span lang="nl">Wat is jouw schermtijd?</span><span lang="en">What is your screentime?</span></h1>
-    <div class="g-tw"><div class="g-t" id="gt">3u 36m</div><span class="g-u"><span lang="nl">gemiddeld<br>per dag</span><span lang="en">average<br>per day</span></span></div>
+    <div class="g-tw"><div class="g-t" id="gt">3 uur en 36 minuten</div><span class="g-u"><span lang="nl">gemiddeld <br>per dag</span><span lang="en">average <br>per day</span></span></div>
     <div class="gs-wrap"><input id="gs" type="range" min="30" max="600" step="1" value="216" aria-label="Schermtijd per dag op social media / Screentime per day on social media"><span class="gs-hand" aria-hidden="true"></span></div>
     <button id="gnext" type="button"><span lang="nl">Verder</span><span lang="en">Continue</span></button>
   </div>
 </div>
 <div id="qs" aria-live="polite">
   <p class="q long"><span lang="nl">Meer dan <b>50%</b> van wat je ziet op Social Media zijn <b>advertenties en aanbevolen video’s.</b></span><span lang="en">More than <b>50%</b> of what you see on Social Media is <b>ads and recommended videos.</b></span></p>
-  <p class="q long last"><span lang="nl"><b class="n-half">1u 48m</b> per dag kijk jij naar iets waar je niet zelf voor kiest.<br><br>Tot je 80e is dat <b class="n-yr2">9 jaar</b> van de tijd dat je wakker bent.</span><span lang="en">For <b class="n-half">1h 48m</b> a day you watch something you did not choose yourself.<br><br>By the age of 80, that is <b class="n-yr2">9 years</b> of your waking time.</span></p>
+  <div class="q long last clk">
+    <p class="clk-t"><span lang="nl"><b class="n-half">1 uur en 48 minuten</b> per dag kijk jij naar iets waar je niet zelf voor kiest.</span><span lang="en"><b class="n-half">1 hour and 48 minutes</b> a day you watch something you did not choose yourself.</span></p>
+    <div class="clk-d">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="cgN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f6b"/><stop offset="1" stop-color="#101436"/></linearGradient>
+          <linearGradient id="cgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff6f91"/></linearGradient>
+          <linearGradient id="cgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f7b"/><stop offset="1" stop-color="#c62fd6"/></linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="94" fill="rgba(16,20,40,.42)" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>
+        <circle cx="100" cy="100" r="76" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="22"/>
+        <path id="cNight" fill="none" stroke="url(#cgN)" stroke-width="22" stroke-linecap="butt"/>
+        <path id="cScr" fill="none" stroke="url(#cgS)" stroke-width="22" stroke-linecap="butt"/>
+        <path id="cHalf" fill="none" stroke="url(#cgH)" stroke-width="22" stroke-linecap="butt"/>
+        <g id="cTicks" stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-linecap="round"></g>
+        <g font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="rgba(255,255,255,.75)" text-anchor="middle">
+          <text x="100" y="40">0</text><text x="163" y="104">6</text><text x="100" y="168">12</text><text x="37" y="104">18</text>
+        </g>
+        <path id="cMoon" d="M0 -7a7 7 0 1 0 6 10.5a5.6 5.6 0 0 1 -6 -10.5z" fill="#f7f3d6"/>
+        <g id="cSun" fill="#ffd36b"><circle r="4.6"/></g>
+        <text lang="nl" x="100" y="98" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#fff">16 uur</text><text lang="en" x="100" y="98" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#fff">16 hours</text>
+        <text lang="nl" x="100" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.7)" letter-spacing=".08em">WAKKER</text><text lang="en" x="100" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.7)" letter-spacing=".08em">AWAKE</text>
+      </svg>
+    </div>
+    <ul class="clk-l">
+      <li><i class="k-n"></i><span lang="nl">Slapen 23–7 uur · 8 uur</span><span lang="en">Sleep 11pm–7am · 8 hours</span></li>
+      <li><i class="k-d"></i><span lang="nl">Wakker · 16 uur</span><span lang="en">Awake · 16 hours</span></li>
+      <li><i class="k-s"></i><span lang="nl">Schermtijd · <b class="n-min">3 uur en 36 minuten</b></span><span lang="en">Screentime · <b class="n-min">3 hours and 36 minutes</b></span></li>
+      <li><i class="k-h"></i><span lang="nl">Niet zelf gekozen · <b class="n-half">1 uur en 48 minuten</b></span><span lang="en">Not your choice · <b class="n-half">1 hour and 48 minutes</b></span></li>
+    </ul>
+  </div>
 </div>
 <button id="hint" type="button"><span lang="nl">Verder</span><span lang="en">Continue</span></button>
 <button id="skip" type="button"><img class="logo" src="icon.png" alt=""><span lang="nl">Zet advertenties en aanbevolen video’s uit</span><span lang="en">Turn off ads and recommended videos</span><span class="dot"></span></button>
@@ -470,10 +515,29 @@
   var guess = document.getElementById('guess'), gs = document.getElementById('gs'), gt = document.getElementById('gt');
   gs.addEventListener('input', function () {
     gs.classList.add('used'); gs.parentNode.classList.add('used');
-    var m = +gs.value; gt.textContent = m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + U() + ' ' + (m % 60) + 'm' : (m / 60) + U());
+    gt.textContent = fmt(+gs.value);
   });
   // Work the slider value out: share of 16 waking hours, and that share of an 80-year life.
-  function fmt(m) { m = Math.round(m); return m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + U() + ' ' + (m % 60) + 'm' : (m / 60) + U()); }
+  function clock(min) {
+    var R = 76, C = 100;
+    function pt(h, r) { var a = (h / 24) * 2 * Math.PI - Math.PI / 2; return [C + r * Math.cos(a), C + r * Math.sin(a)]; }
+    function arc(h0, h1) { var d = ((h1 - h0) % 24 + 24) % 24, p0 = pt(h0, R), p1 = pt(h0 + d, R); return 'M' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + 'A' + R + ' ' + R + ' 0 ' + (d > 12 ? 1 : 0) + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2); }
+    var g = function (id) { return document.getElementById(id); };
+    if (!g('cNight')) return;
+    var sh = Math.min(min, 16 * 60) / 60, end = 23;
+    g('cNight').setAttribute('d', arc(23, 7));
+    g('cScr').setAttribute('d', sh > 0 ? arc(end - sh, end) : '');
+    g('cHalf').setAttribute('d', sh > 0 ? arc(end - sh / 2, end) : '');
+    var m = pt(3, R), su = pt(13, R - 30);
+    g('cMoon').setAttribute('transform', 'translate(' + m[0].toFixed(1) + ' ' + m[1].toFixed(1) + ')');
+    g('cSun').setAttribute('transform', 'translate(' + su[0].toFixed(1) + ' ' + su[1].toFixed(1) + ')');
+    var t = g('cTicks'); if (!t.firstChild) { var h = ''; for (var i = 0; i < 24; i++) { var a = pt(i, 90), b = pt(i, i % 6 ? 87 : 84); h += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"/>'; } t.innerHTML = h; }
+  }
+  function full(m, en) { m = Math.round(m); var h = Math.floor(m / 60), mi = m % 60, a = [];
+    if (h) a.push(h + (en ? (h === 1 ? ' hour' : ' hours') : ' uur'));
+    if (mi) a.push(mi + (en ? (mi === 1 ? ' minute' : ' minutes') : (mi === 1 ? ' minuut' : ' minuten')));
+    return a.join(en ? ' and ' : ' en '); }
+  function fmt(m) { return full(m, LG() === 'en'); }
   var ltMin = 0;
   function sendMin(m) { ltMin = m || ltMin; var f = document.querySelector('.duo-f'); if (ltMin && f && f.contentWindow) f.contentWindow.postMessage({ ltMin: ltMin }, '*'); }
   document.querySelector('.duo-f').addEventListener('load', function () { sendMin(); });
@@ -483,12 +547,13 @@
     var h = +gs.value / 60, pct = Math.round(h / 16 * 100), yr = Math.round(h / 16 * 80);
     document.querySelectorAll('.n-pct').forEach(function (n) { n.textContent = pct + '%'; });
     document.querySelectorAll('.n-yr').forEach(function (n) { n.textContent = yr + Y(n); });
-    document.querySelectorAll('.n-min').forEach(function (n) { n.textContent = fmt(+gs.value); });
+    document.querySelectorAll('.n-min').forEach(function (n) { n.textContent = full(+gs.value, !!n.closest('[lang="en"]')); });
     var ad = Math.round(yr * 2 / 18), st = Math.round(yr * 7 / 18), fr = Math.max(0, yr - ad - st);
     document.querySelectorAll('.n-ad').forEach(function (n) { n.textContent = ad; });
     document.querySelectorAll('.n-st').forEach(function (n) { n.textContent = st; });
     document.querySelectorAll('.n-fr').forEach(function (n) { n.textContent = fr; });
-    document.querySelectorAll('.n-half').forEach(function (n) { var m = Math.round(+gs.value / 2), u = n.closest('[lang="en"]') ? 'h' : 'u'; n.textContent = m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + u + ' ' + (m % 60) + 'm' : (m / 60) + u); });
+    document.querySelectorAll('.n-half').forEach(function (n) { n.textContent = full(+gs.value / 2, !!n.closest('[lang="en"]')); });
+    clock(+gs.value);
     document.querySelectorAll('.n-yr2').forEach(function (n) { n.textContent = Math.round(yr / 2) + Y(n); });
   }
   document.getElementById('gnext').addEventListener('click', function () { sums(); sendMin(+gs.value); guess.classList.add('off'); later(questions, 500); });
@@ -499,7 +564,7 @@
     document.getElementById('shade').style.opacity = 1;
     var sk = document.getElementById('skip'); sk.style.opacity = ''; sk.className = '';
     playing = true; rate(0.2);
-    gs.value = 216; gt.textContent = "3" + U() + " 36m"; guess.classList.remove('off');
+    gs.value = 216; gt.textContent = fmt(216); guess.classList.remove('off');
   }
 
   // Questions: one at a time, the visitor swipes up (or scrolls, taps the hint, presses a key) for the next.
