@@ -717,10 +717,59 @@
   .snav-flag svg { display: block; width: 100%; height: 100%; }
   .hero { padding-top: 78px; }
   @media (min-width: 901px) { .hero { padding-top: 70px; } }
+
+  /* 12-31 max: "net zo mooi" als de homepage-outro: groene kaartjes-achtergrond, één smalle kolom, alles gecentreerd */
+  body { background: #2a5546; }
+  #bgfeed { position: fixed; inset: 0; z-index: 0; overflow: hidden; perspective: 1100px; perspective-origin: 50% 45%; pointer-events: none; }
+  #bgfeed .pl { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax; display: flex; gap: 2.2vmax; justify-content: center; transform: rotateX(32deg) rotateZ(38deg); }
+  #bgfeed .cl { flex: none; width: 15vmax; display: flex; flex-direction: column; gap: 2.2vmax; animation: bgup var(--t, 90s) linear infinite; will-change: transform; }
+  #bgfeed .cl:nth-child(even) { animation-direction: reverse; }
+  #bgfeed .tl { flex: none; width: 100%; aspect-ratio: 9 / 16; border-radius: 1.6vmax; position: relative; background: linear-gradient(160deg, #9be8b8, #2f9e6e); box-shadow: 0 1.2vmax 3vmax rgba(0,0,0,.25); }
+  #bgfeed .tl.sq { aspect-ratio: 4 / 5; }
+  #bgfeed .tl b { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); padding: .5vmax 1.3vmax; border-radius: 2vmax; background: #fff; color: #1f7a50; font: 800 1.9vmax/1.2 var(--sans); white-space: nowrap; }
+  #bgfeed .tl i { position: absolute; left: 7%; bottom: 13%; width: 2.4vmax; height: 2.4vmax; border-radius: 50%; background: rgba(255,255,255,.85); }
+  @keyframes bgup { to { transform: translateY(-50%); } }
+  #bgshade { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(122,186,148,.80) 0%, rgba(69,128,107,.86) 62%, rgba(58,109,91,.92) 100%); }
+  @media (prefers-reduced-motion: reduce) { #bgfeed .cl { animation: none; } }
+  header.hero, body > section, body > footer { position: relative; z-index: 1; background: transparent !important; }
+  #sea { display: none !important; }
+  .hero { padding: 96px 20px 64px !important; min-height: 0 !important; }
+  .hero-in { grid-template-columns: minmax(0, 1fr) !important; max-width: 520px !important; gap: 30px !important; text-align: center; }
+  .hero { height: auto !important; display: block !important; }
+  .hero-in { margin: 0 auto !important; width: 100%; }
+  .hero-text { display: contents !important; }
+  .hero-in .name, .hero-in h1 { order: 1; }
+  .hero-in .sub, .hero-in .cta-row { order: 3; }
+  .hero-in .sub { width: 100%; max-width: 30em; }
+  .hero .name { justify-content: center; font: 400 26px var(--serif); letter-spacing: 0; text-transform: none; color: var(--foam); }
+  .hero .name .bean-s { display: none; }
+  .hero .name::before { content: ""; width: 40px; height: 40px; border-radius: 11px; background: url(/icon.png) center / cover; box-shadow: 0 6px 18px rgba(20,50,40,.25); flex: none; }
+  .hero h1 { font-size: clamp(34px, 8vw, 50px) !important; line-height: 1.1 !important; text-align: center !important; text-shadow: 0 4px 30px rgba(0,0,0,.25); }
+  .hero .sub, .hero .st-q, .hero p { text-align: center; margin-left: auto; margin-right: auto; }
+  .cta-row { justify-content: center; }
+  .hero-in .duo-box { order: 2 !important; margin-top: 4px !important; }
+  .btn { color: #2f5f4f !important; font-weight: 700 !important; box-shadow: 0 10px 30px rgba(0,0,0,.22) !important; }
+  .btn[data-go]:has(.btn-ico), .hero-btns .btn { min-width: min(360px, 100%); height: 58px; font-size: 18px; }
+  .wrap { max-width: 520px !important; }
+  section { padding: 64px 20px !important; }
+  #bestellen h2 { font-size: clamp(30px, 7vw, 44px); }
+  .order { grid-template-columns: 1fr !important; }
+  .panel { background: rgba(247,250,245,.10) !important; border: 1px solid rgba(247,250,245,.28) !important; border-radius: 26px !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 14px 40px rgba(0,0,0,.14); }
+  .plans { grid-template-columns: 1fr !important; }
+  .plan[data-plan="month"], #yearTag { display: none !important; }
+  .plan[data-plan="year"] { text-align: center; align-items: center; }
+  .team-facts { justify-content: center; }
+  .faq details { background: rgba(247,250,245,.10); border: 1px solid rgba(247,250,245,.25); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .maker .mk-card { max-width: 520px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; text-align: center; padding: 0 !important; }
+  .maker .mk-h { font-size: clamp(32px, 8vw, 48px) !important; }
+  .maker .mk-body p { font-size: 18px !important; }
+  footer { padding-bottom: 40px !important; }
+  footer p { max-width: 520px; margin-left: auto; margin-right: auto; }
 </style>
 <script src="/s.js" defer></script>
 </head>
 <body>
+<div id="bgfeed" aria-hidden="true"><div class="pl"></div></div><div id="bgshade" aria-hidden="true"></div>
 <nav class="snav" aria-label="Lowtide"><a class="snav-brand" href="/"><img src="/icon.png" alt="" width="34" height="34"><span>Lowtide</span></a><div class="snav-r"><a class="snav-flag" href="/bedrijven" hreflang="nl" aria-label="Nederlands" title="Nederlands"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#012169" d="M0 0h60v60H0z"/><path stroke="#fff" stroke-width="12" d="M0 0l60 60M60 0L0 60"/><path stroke="#c8102e" stroke-width="5" d="M0 0l60 60M60 0L0 60"/><path stroke="#fff" stroke-width="18" d="M30 0v60M0 30h60"/><path stroke="#c8102e" stroke-width="10" d="M30 0v60M0 30h60"/></svg></a></div></nav>
 
 
@@ -878,19 +927,19 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4M12 2v3M19 6l1.5-1.5"/></svg><b>1 min activation</b></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="14" rx="1.5"/><path d="M3 12.5h18M12 8v14"/><path d="M12 8C10 3 5.5 3 6 6 6.5 8 12 8 12 8zM12 8c2-5 6.5-5 6-2-.5 2-6 2-6 2z"/></svg><b>Send in bulk</b></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg><b>Works without explanation</b></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="18" rx="2"/><path d="M3.5 9.5h17M8.5 2v4M15.5 2v4M8.5 15.5l2.5 2.5 4.5-5"/></svg><b>Cancel monthly</b></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="18" rx="2"/><path d="M3.5 9.5h17M8.5 2v4M15.5 2v4M8.5 15.5l2.5 2.5 4.5-5"/></svg><b>Tax-free via WKR</b></li>
     </ul>
 
     <form class="order" id="form" novalidate>
       <div class="panel">
         <div class="plans" role="group" aria-label="Term">
-          <button type="button" class="plan" data-plan="month" aria-pressed="true">
+          <button type="button" class="plan" data-plan="month" aria-pressed="false" hidden>
             <div class="t">Monthly</div>
             <div class="p" id="monthP">€4.49</div>
             <div class="s">pp per month</div>
             <div class="s">cancel anytime</div>
           </button>
-          <button type="button" class="plan" data-plan="year" aria-pressed="false">
+          <button type="button" class="plan" data-plan="year" aria-pressed="true">
             <span class="tag" id="yearTag">Save 45%</span>
             <div class="t">1 Year</div>
             <div class="p" id="yearP">€2.49</div>
@@ -962,6 +1011,7 @@
       <details><summary>What is an account?</summary><p>One account is one phone that logs in with your company name and password.</p></details>
       <details><summary>Which phones does it work on?</summary><p><b>Android:</b> removes the addictive endless scrolling in Instagram, YouTube and Facebook.</p><p><b>iPhone:</b> removes endless scrolling, removes ads, removes suggested posts. YouTube without ads too!</p></details>
       <details><summary>Why is Lowtide so affordable?</summary><p><b>Impact first.</b> As a social enterprise, I help people first. Then I look at what is left for growth.</p><p>Lowtide has no storage for personal data and no database to store personal data. That saves me a lot of costs in security maintenance.</p></details>
+      <details><summary>Can it go through the WKR?</summary><p>Yes. In the Netherlands, Lowtide fits in the free space of the work-related costs scheme (WKR). Tax-free for you and your team, as long as that space is not used up.</p></details>
       <details><summary>How do I cancel?</summary><p>Before the start date: with one click via the link in the confirmation email, and it costs nothing. After that: email me and I stop after the current period.</p></details>
     </div>
   </div>
@@ -1049,7 +1099,7 @@
   const HOURS_PER_DAY = 1;
   const $ = (id) => document.getElementById(id);
   const eur = (n) => n.toLocaleString("en-IE", { style: "currency", currency: "EUR" });
-  let plan = "month";
+  let plan = "year"; // max 12-31: alleen jaarlijks
 
   function seats() {
     const n = Math.floor(Number($("seats").value));
@@ -1374,6 +1424,13 @@
     }
     fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
   })();
+</script>
+<script>
+  // Green word cards behind the page, like the homepage outro (12-31).
+  (() => { const W = ["Colleague","Team","Family","Friend","Sister","Brother","Neighbour","Teammate","Mum","Favourite","Dad","Partner"], pl = document.querySelector("#bgfeed .pl"); if (!pl) return;
+    for (let c = 0; c < 9; c++) { const col = document.createElement("div"); col.className = "cl"; col.style.setProperty("--t", (80 + (c % 4) * 18) + "s");
+      let h = ""; for (let r = 0; r < 12; r++) { const w = W[(c * 5 + r) % W.length]; h += `<div class="tl${(c + r) % 3 ? "" : " sq"}"><b>${w}</b><i></i></div>`; }
+      col.innerHTML = h + h; pl.appendChild(col); } })();
 </script>
 </body>
 </html>
