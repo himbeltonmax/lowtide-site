@@ -160,6 +160,7 @@
   body.rg .tile::after { opacity: 1; }
   .tile .lbl { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); padding: .5vmax 1.3vmax; border-radius: 2vmax; background: #fff; color: #c3242f; font: 800 1.9vmax/1.2 var(--sans); white-space: nowrap; opacity: 0; transition: opacity .9s ease; }
   body.rg .tile .lbl { opacity: 1; }
+  .tile.g .lbl { color: #1f7a50; }
   body.flt .tile.r { transform: scale(0); opacity: 0; }
   #noise { transition: opacity .7s ease, background-color 1.2s ease; }
   body.flt #noise { background-color: #2a5546; }
@@ -488,7 +489,8 @@
   // Loud, neutral colour pairs for the fake "videos" (no brands, no photos).
   var C = [['#ff3d6e','#ffb03b'],['#7b3dff','#ff4fd8'],['#00c2ff','#3d5bff'],['#ff6a3d','#ff2d55'],['#19e68c','#00a3ff'],
            ['#ffd60a','#ff7a00'],['#ff4fd8','#ff9a8b'],['#3dffd2','#7b3dff'],['#ff2d55','#7b3dff'],['#00e0ff','#19e68c']];
-  var W = [['Advertentie','Ad'],['AI','AI'],['Onbekend','Unknown'],['Crypto','Crypto'],['Aanbevolen','Suggested']];
+  var W = [['Advertentie','Ad'],['AI','AI'],['Onbekend','Unknown'],['Crypto','Crypto'],['Aanbevolen','Suggested'],['Gesponsord','Sponsored'],['Reel','Reel'],['Short','Short'],['Clickbait','Clickbait'],['Scam','Scam'],['Gokken','Gambling'],['Influencer','Influencer'],['Viral','Viral'],['Trend','Trend'],['Nepnieuws','Fake news']],
+      G = [['Vriend','Friend'],['Vriendin','Friend'],['Broer','Brother'],['Zus','Sister'],['Moeder','Mom'],['Familie','Family'],['Collega','Colleague'],['Buur','Neighbour'],['Teamgenoot','Teammate'],['Favoriet','Favourite']];
   var plane = document.getElementById('plane');
   var cols = 9, per = 7, anims = [];
   function tile() {
@@ -499,7 +501,7 @@
     t.style.setProperty('--p', (1 + Math.random() * 1.6).toFixed(2) + 's');
     var h = '<span class="ava"></span>';
     if (r >= .3) h += '<span class="play"></span><span class="side"><i></i><i></i><i></i></span>';
-    if (t.classList.contains('r')) { var w = W[Math.floor(Math.random() * W.length)]; h += '<b class="lbl"><span lang="nl">' + w[0] + '</span><span lang="en">' + w[1] + '</span></b>'; }
+    { var L = t.classList.contains('r') ? W : G, w = L[Math.floor(Math.random() * L.length)]; h += '<b class="lbl"><span lang="nl">' + w[0] + '</span><span lang="en">' + w[1] + '</span></b>'; }
     t.innerHTML = h;
     return t;
   }
