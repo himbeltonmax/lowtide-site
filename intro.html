@@ -273,17 +273,15 @@
   .rm .now em { background: #c9f7d4; color: #2f5f4f; }
   .rm .soon { opacity: .6; }
   .rm .soon em { border: 1px solid rgba(247,250,245,.4); color: var(--foam); }
-  .s2-road { border-top: 0; padding-top: 0; margin: 4px 0 8px; max-width: 420px; }
-  .s2-road .rm { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; width: 100%; }
-  .s2-road .rm li { border: 0; padding: 4px 7px; gap: 4px; font-size: 11px !important; border-radius: 999px; background: rgba(247,250,245,.1); white-space: nowrap; }
-  .s2-road .rm .nm { flex: none; }
-  .s2-road .rm svg { width: 15px; height: 15px; }
-  .s2-road .rm em { font-size: 9.5px; padding: 1px 6px; }
-  .s2-road .rm svg { width: 13px; height: 13px; }
-  @media (max-height: 620px) { .s2-road { margin: 0; } }
-  .s2-road .rm li:nth-child(1) em, .s2-road .rm li:nth-child(3) em { display: none; }
-  .s2-road .rm li:nth-child(3) { flex-basis: auto; }
-  .s2-road .rm { max-width: 300px; margin: 0 auto; }
+  .s2-road { border-top: 0; padding-top: 0; margin: 2px 0 6px; gap: 6px; max-width: 100%; }
+  .rr { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap; font: 600 12px var(--sans); color: var(--foam); }
+  .rr em { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; min-width: 64px; text-align: center; }
+  .rr.now em { background: #c9f7d4; color: #2f5f4f; }
+  .rr.soon em { border: 1px solid rgba(247,250,245,.45); }
+  .rr.soon .ch { opacity: .6; }
+  .rr .ch { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: rgba(247,250,245,.1); white-space: nowrap; }
+  .rr svg { width: 13px; height: 13px; flex: none; }
+  @media (max-width: 340px) { .rr { font-size: 11px; gap: 4px; } .rr .ch { padding: 4px 7px; } .rr em { min-width: 56px; } }
   .sites svg { width: 18px; height: 18px; flex: none; }
   @media (max-width: 560px) { .sites > span:first-child { flex-basis: 100%; text-align: center; } }
   .disc { color: rgba(247,250,245,.55); font-size: 11.5px; margin-top: -14px; }
@@ -344,16 +342,11 @@
   <section class="sec s2 wrap" id="s2">
     <p class="s2-lock rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jouw eigen mobiel filtert instagram.com</span></p>
     <iframe class="duo-f rv" data-src="duo.html?v=10" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
-    <div class="road o3-road s2-road rv">
-      <h2>Roadmap</h2>
-      <ul class="rm">
-        <li class="now"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg><span class="nm">instagram.com</span><em>Live</em></li>
-        <li class="now"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="5" width="20.4" height="14" rx="4.2" fill="currentColor"/><path d="M10 9.2v5.6l4.9-2.8z" fill="#45806b"/></svg><span class="nm">youtube.com</span><em>Live</em></li>
-        <li class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.2 21v-6.6h2.2l.4-2.6h-2.6v-1.7c0-.8.3-1.3 1.4-1.3h1.3V6.5c-.3 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v2h-2.2v2.6h2.2V21z" fill="#45806b"/></svg><span class="nm">facebook.com</span><em><span lang="nl">Binnenkort</span><span lang="en">Soon</span></em></li>
-        <li class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.3a2.8 2.8 0 1 1-2-2.7V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg><span class="nm">tiktok.com</span><em><span lang="nl">Binnenkort</span><span lang="en">Soon</span></em></li>
-      </ul>
+    <div class="road s2-road rv">
+      <div class="rr now"><em>Live</em><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg>instagram.com</span><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="5" width="20.4" height="14" rx="4.2" fill="currentColor"/><path d="M10 9.2v5.6l4.9-2.8z" fill="#45806b"/></svg>youtube.com</span></div>
+      <div class="rr soon"><em><span lang="nl">Binnenkort</span><span lang="en">Soon</span></em><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.2 21v-6.6h2.2l.4-2.6h-2.6v-1.7c0-.8.3-1.3 1.4-1.3h1.3V6.5c-.3 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v2h-2.2v2.6h2.2V21z" fill="#45806b"/></svg>facebook.com</span><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.3a2.8 2.8 0 1 1-2-2.7V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg>tiktok.com</span></div>
     </div>
-    <button class="down lbl rv" type="button" data-to="s3"><span><span lang="nl">Hoe het veilig filtert</span><span lang="en">How it filters safely</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="down lbl rv" type="button" data-to="s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="sec s5 wrap" id="s3">
     <div class="ex rv"><svg class="ex-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
