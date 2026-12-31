@@ -199,6 +199,14 @@
   .brand img { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 6px 18px rgba(20,50,40,.25); }
   .brand span { font-family: var(--serif); font-size: 34px; }
   .calm-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 6vw, 52px); line-height: 1.1; max-width: 13em; }
+  .s1 .fw-h { color: #f7faf5 !important; font-size: 17px !important; font-weight: 600 !important; }
+  .s1 .fw { align-items: center !important; gap: 4px !important; }
+  .s1 .fw li::before { display: none !important; }
+  .s1 .fw li { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: rgba(255,159,145,.9); color: rgba(247,250,245,.85); }
+  .s1 { padding-bottom: 30vh !important; }
+  .s1 .stores { position: absolute; left: 50%; top: 75%; transform: translate(-50%, -50%); width: min(440px, calc(100% - 32px)); margin: 0; }
+  .s1 .stores.rise { animation-name: riseC; }
+  @keyframes riseC { from { opacity: 0; transform: translate(-50%, calc(-50% + 14px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
   .fw { list-style: none; counter-reset: fw; margin: -6px auto 0; padding: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font: 600 17px var(--sans); color: var(--foam); }
   .fw li { counter-increment: fw; display: flex; align-items: center; gap: 10px; }
   .fw li::before { content: counter(fw); width: 24px; height: 24px; border-radius: 50%; background: rgba(247,250,245,.16); border: 1px solid rgba(247,250,245,.35); font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
@@ -363,7 +371,7 @@
     <h1 class="calm-h rise" style="--d:1.5s"><span lang="nl">Zie alleen wat je volgt.</span><span lang="en">See only what you follow.</span></h1>
     <p class="calm-y rise" style="--d:2.4s"><span class="fw-h"><span lang="nl">Je eigen mobiel filtert weg:</span><span lang="en">Your own phone filters out:</span></span></p>
     <ol class="fw rise" style="--d:2.9s"><li><span lang="nl">Advertenties</span><span lang="en">Ads</span></li><li><span lang="nl">Accounts die je niet volgt</span><span lang="en">Accounts you don’t follow</span></li><li><span lang="nl">Eindeloos scrollen</span><span lang="en">Endless scrolling</span></li></ol>
-    <p class="calm-y rise" style="--d:3.6s"><span lang="nl">Krijg <b class="n-half">1 uur en 48 minuten</b> van je dag terug.</span><span lang="en">Get <b class="n-half">1 hour and 48 minutes</b> of your day back.</span></p>
+    <p class="calm-y rise" style="--d:3.6s"><span lang="nl">Krijg <b class="n-half">1 uur en 48 minuten</b><br>van je dag terug.</span><span lang="en">Get <b class="n-half">1 hour and 48 minutes</b><br>of your day back.</span></p>
     <div class="stores o1-st rise" style="--d:4.3s">
       <button class="st-btn dl-one" type="button"><span lang="nl">Probeer gratis</span><span lang="en">Try for free</span></button>
     </div>
