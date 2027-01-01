@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plan je maand | Lowtide</title>
+<title>Opzet Maurice | Lowtide</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@ h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-botto
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{background:var(--sea);color:#eef5f2}
-.hero p{color:#b9d4cc;max-width:62ch}
+.hero p{color:#b9d4cc;max-width:62ch;margin:14px 0 0}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
 .goal{background:var(--mint);color:#0b2b28;border-radius:18px;padding:24px}
 .goal .big{font-size:clamp(40px,7vw,68px)}
@@ -66,9 +66,13 @@ ul.why{padding-left:18px;margin:10px 0 0}
 </head>
 <body>
 <input id="price" type="hidden" value="29.95"><input id="pct" type="hidden" value="50"><input id="goal" type="hidden" value="20000">
-<section class="band"><div class="wrap">
-  <h1>Plan je maand</h1>
+<section class="band hero"><div class="wrap">
+  <h1>Opzet Maurice</h1>
   <p style="max-width:62ch">Jij verkoopt Lowtide aan bedrijven: een privé-filter dat eindeloos scrollen, aanbevolen posts en advertenties uit de social apps van hun team haalt. Remote, lange salesfunnels, echte impact. Hieronder zie je per bedrijfsgrootte wat één deal jou oplevert.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Plan je maand</h2>
   <p class="note">Tik op + en – om je deal-mix voor deze maand te bouwen.</p>
   <div class="mix">
     <div id="steps"></div>
@@ -99,7 +103,7 @@ ul.why{padding-left:18px;margin:10px 0 0}
 
 <script>
 {
-const SIZES=[50,100,250,500,1000];
+const SIZES=[50,250,500,1000];
 const mix={50:0,100:0,250:0,500:1,1000:1};
 const $=i=>document.getElementById(i);
 const eur=n=>'€'+Math.round(n).toLocaleString('nl-NL');
