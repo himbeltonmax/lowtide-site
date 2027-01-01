@@ -768,6 +768,10 @@
   header.hero, section.maker { display: none !important; }
   #bestellen { padding-top: 96px !important; }
   footer p { max-width: 520px; margin-left: auto; margin-right: auto; }
+  /* max 01-01: no iPhone zoom when tapping the seat picker */
+  html, button, input, .seats, .seats * { touch-action: manipulation; }
+  input, select, textarea { font-size: max(16px, 1em); }
+  .seats button { -webkit-user-select: none; user-select: none; }
 </style>
 <script src="/s.js" defer></script>
 </head>
@@ -1152,7 +1156,7 @@
     $("vat").textContent = eur(vat);
     $("incl").textContent = eur(excl + vat);
     const yr = rate("year", n);
-    $("yearP").textContent = eur(Math.round(n * yr * 100) / 100); // max 12-31: totaal voor 1 jaar
+    $("yearP").textContent = eur(yr); // max 01-01: vaste prijs per account per jaar, telt niet op
     $("monthP").textContent = eur(rate("month", n));
     $("yearTag").textContent = `Save ${Math.round((1 - yr / 12 / rate("month", n)) * 100)}%`;
     // Nudge next to the + button instead of a tier table (max 12-17): "Nog 10 extra voor 20% korting".
