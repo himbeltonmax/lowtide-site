@@ -69,7 +69,8 @@ ul.why{padding-left:18px;margin:10px 0 0}
 <section class="band hero"><div class="wrap">
   <h1>Opzet Maurice</h1>
   <p style="max-width:62ch">Jij verkoopt Lowtide aan bedrijven: een privé-filter dat eindeloos scrollen, aanbevolen posts en advertenties uit de social apps van hun team haalt. Remote, lange salesfunnels, echte impact. Hieronder zie je per bedrijfsgrootte wat één deal jou oplevert.</p>
-  <p>Voor bedrijven kost het pakket €30 per medewerker.<br>Voor jou is nu gerekend met 40% commissie op het totale pakket. Dit staat nog niet vast en is nu als voorbeeld meegegeven.</p>
+  <p>Voor bedrijven kost het pakket €30 per medewerker per jaar.<br>Voor jou is nu gerekend met 40% commissie op het totale pakket. Dit staat nog niet vast en is nu als voorbeeld meegegeven.</p>
+  <p>Recurring revenue: verlengt een klant en krijgt die weer een factuur, dan krijg jij daar hetzelfde percentage op. Elk jaar opnieuw.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -83,6 +84,7 @@ ul.why{padding-left:18px;margin:10px 0 0}
       <div class="bar"><i id="totBar" style="width:0"></i></div>
       <span id="totTxt" class="note"></span>
       <span id="accTxt"></span>
+      <span id="recTxt" class="note"></span>
     </div>
   </div>
 </div></section>
@@ -122,6 +124,7 @@ function draw(){
   $('totBar').style.width=(g?Math.min(100,tot/g*100):0)+'%';
   $('totTxt').innerHTML=g?(tot>=g?`<span class="ok">Doel gehaald: ${Math.round(tot/g*100)}%</span>`:`${Math.round(tot/g*100)}% van je doel, nog ${eur(g-tot)} te gaan`):'';
   $('accTxt').textContent=`${deals} deal${deals==1?'':'s'}, ${num(acc)} accounts`;
+  $('recTxt').innerHTML=tot?`Verlengen deze klanten, dan krijg je volgend jaar weer ${eur(tot)}. Houd je deze maand 12 maanden vol, dan loopt er vanaf jaar 2 <b>${eur(tot*12)} per jaar</b> aan terugkerende commissie binnen.`:'';
   $('iAcc').textContent=num(acc);$('iDay').textContent=num(acc);$('iYear').textContent=num(acc*365);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const s=b.dataset.s;mix[s]=Math.max(0,mix[s]+ +b.dataset.d);save();draw()});
