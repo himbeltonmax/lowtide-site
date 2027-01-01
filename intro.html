@@ -2,6 +2,17 @@
 <html lang="nl" data-lang="nl">
 <head>
 <meta charset="utf-8">
+<script>
+/* Dutch visitors on lowtide.eu/ go straight to /nl/ (browser language nl, or Dutch time zone). A choice made with the flag is kept in localStorage "lt-lang" and wins. */
+(function () {
+  var h = document.documentElement; if (h.getAttribute('data-lang') !== 'en' || location.pathname !== '/' || /[?&]lang=/.test(location.search)) return;
+  var k; try { k = localStorage.getItem('lt-lang'); } catch (e) {}
+  if (k === 'en') return;
+  var l = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase(), tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (k === 'nl' || l.indexOf('nl') === 0 || tz === 'Europe/Amsterdam') location.replace('/nl/' + location.search + location.hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lowtide · Wat als social media weer een einde had?</title>
 <meta name="robots" content="noindex, nofollow">
@@ -433,7 +444,7 @@
   }
   document.querySelectorAll('a.ip-beta').forEach(function (a) { a.addEventListener('click', function () { a.href = '/beta?l=' + LG(); }); });
   var fl = document.getElementById('ltflag');
-  if (fl) fl.addEventListener('click', function (e) { e.preventDefault(); setLang(LG() === 'en' ? 'nl' : 'en'); });
+  if (fl) fl.addEventListener('click', function (e) { e.preventDefault(); var n = LG() === 'en' ? 'nl' : 'en'; try { localStorage.setItem('lt-lang', n); } catch (x) {} setLang(n); });
   function fit() { var f = document.querySelector('.feed'), sc = document.querySelector('.screen'); if (f && sc) f.style.setProperty('--end', Math.min(0, sc.clientHeight - f.scrollHeight) + 'px'); }
   window.addEventListener('resize', fit); fit();
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
