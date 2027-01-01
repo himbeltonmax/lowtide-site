@@ -43,7 +43,15 @@ h3{font-size:13px;font-weight:600;color:var(--soft);margin:14px 0 4px}
   <h3>Toestel</h3><div id="wos"></div>
   <h3>Taal</h3><div id="wlang"></div>
  </div>
- <p class="muted">Telt alleen: pagina, Android/iPhone/overig, taal, de site waar ze vandaan komen en de campagnenaam. Geen cookies, geen IP.</p>
+ <div class="card"><h2>Intro homepage (30 dagen)</h2>
+  <div class="tiles" style="margin:4px 0 10px"><div class="tile"><b id="i_n">–</b><span>Schermtijd ingevuld</span></div><div class="tile"><b id="i_avg">–</b><span>Gemiddeld per dag</span></div><div class="tile"><b id="i_med">–</b><span>Mediaan</span></div></div>
+  <h3>Wie wil je helpen?</h3><div id="iwho"></div>
+  <h3>Schermtijd gekozen</h3><div id="ibuck"></div>
+  <h3>Gemiddelde per keuze</h3><div id="ibywho"></div>
+  <h3>Gemiddelde per toestel</h3><div id="ibyos"></div>
+  <p class="muted" id="iunt"></p>
+ </div>
+ <p class="muted">Telt alleen: pagina, Android/iPhone/overig, taal, intro-keuze en schermtijd, de site waar ze vandaan komen en de campagnenaam. Geen cookies, geen IP.</p>
  <h2 style="font-family:var(--serif);font-weight:600;font-size:21px;margin:26px 0 10px">QR-scans</h2>
  <div class="tiles"><div class="tile"><b id="t1">–</b><span>Vandaag</span></div><div class="tile"><b id="t7">–</b><span>7 dagen</span></div><div class="tile"><b id="ta">–</b><span>Totaal</span></div></div>
  <div class="card"><h2>Scans per dag (30 dagen)</h2><svg id="chart" viewBox="0 0 300 110" preserveAspectRatio="none"></svg></div>
@@ -72,7 +80,7 @@ function link(n){return "https://lowtide.eu/q?"+n}
 var DEST={app:"Lowtide app",android:"Google Play",iphone:"TestFlight",site:"Website",bedrijven:"Bedrijvenpagina"};
 function qrCanvas(text,scale){var q=qrcode(0,"L");q.addData(text);q.make();var m=q.getModuleCount(),b=2,s=scale,c=document.createElement("canvas");c.width=c.height=(m+b*2)*s;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#1d3b32";for(var r=0;r<m;r++)for(var k=0;k<m;k++)if(q.isDark(r,k))x.fillRect((k+b)*s,(r+b)*s,s,s);return c}
 function day(d){return d.toLocaleDateString("sv-SE",{timeZone:"Europe/Amsterdam"})}
-var NAMES={android:"Android-knop",iphone:"iPhone-knop",bedrijven:"Naar bedrijven",mail:"Mail",whatsapp:"WhatsApp",ios:"iPhone",other:"Overig",nl:"Nederlands",en:"Engels"};
+var NAMES={android:"Android-knop",iphone:"iPhone-knop","intro-download":"Download Lowtide (intro)","try-free":"Probeer gratis (outro)",bedrijven:"Naar bedrijven",mail:"Mail",whatsapp:"WhatsApp",ios:"iPhone",other:"Overig",nl:"Nederlands",en:"Engels"};
 function kv(id,arr,empty){$(id).innerHTML=arr.length?arr.map(function(r){return '<div class="kv"><span>'+esc(NAMES[r.k]||r.k)+'</span><b>'+r.n+'</b></div>'}).join(""):'<p class="muted">'+(empty||"Nog niets.")+'</p>'}
 function loadSite(){rpc("site_stats",{k:KEY}).then(function(d){$("w1").textContent=d.today;$("w7").textContent=d.week;$("w30").textContent=d.month;
  var by={};d.days.forEach(function(r){by[r.day]=r.n});var days=[],max=1;for(var i=29;i>=0;i--){var k=day(new Date(Date.now()-i*864e5));days.push([k,by[k]||0]);max=Math.max(max,by[k]||0)}
@@ -81,7 +89,17 @@ function loadSite(){rpc("site_stats",{k:KEY}).then(function(d){$("w1").textConte
  $("wchart").innerHTML=s;
  kv("wclicks",d.clicks);kv("wrefs",d.refs,"Nog niemand via een andere site.");kv("wsrcs",d.srcs,"Nog geen links met campagnenaam.");kv("wpages",d.pages);kv("wos",d.os);kv("wlang",d.langs);
 }).catch(function(){})}
-function load(){loadSite();rpc("qr_stats",{k:KEY}).then(function(d){localStorage.setItem("ltqr",KEY);$("login").hidden=true;$("app").hidden=false;draw(d)}).catch(function(e){$("app").hidden=true;$("login").hidden=false;$("lerr").textContent=KEY?"Sleutel klopt niet of geen verbinding.":""})}
+var WHON={me:"Mezelf",kid:"Kind",par:"Ouders",fr:"Vriend",pt:"Partner",emp:"Medewerkers",stu:"Leerlingen","?":"Geen keuze"},BK=["Onder 1 uur","1–2 uur","2–3 uur","3–4 uur","4–6 uur","6 uur of meer"];
+function hm(m){if(m==null)return "–";m=Math.round(m);return m<60?m+" min":Math.floor(m/60)+"u"+(m%60?" "+m%60+"m":"")}
+function rows(id,arr,lab,val){$(id).innerHTML=arr.length?arr.map(function(r){return '<div class="kv"><span>'+esc(lab(r))+'</span><b>'+esc(val(r))+'</b></div>'}).join(""):'<p class="muted">Nog niets.</p>'}
+function loadIntro(){rpc("intro_stats",{k:KEY}).then(function(d){$("i_n").textContent=d.n;$("i_avg").textContent=hm(d.avg);$("i_med").textContent=hm(d.median);
+ rows("iwho",d.who,function(r){return WHON[r.k]||r.k},function(r){return r.n});
+ var by={};d.buckets.forEach(function(r){by[r.k]=r.n});rows("ibuck",d.n?BK.map(function(l,i){return{k:l,n:by[i]||0}}):[],function(r){return r.k},function(r){return r.n+(d.n?" ("+Math.round(r.n/d.n*100)+"%)":"")});
+ rows("ibywho",d.bywho,function(r){return WHON[r.k]||r.k},function(r){return hm(r.avg)+" · "+r.n+"×"});
+ rows("ibyos",d.byos,function(r){return NAMES[r.k]||r.k},function(r){return hm(r.avg)+" · "+r.n+"×"});
+ $("iunt").textContent=d.untouched?d.untouched+"× verder zonder de slider te bewegen (niet meegeteld).":"";
+}).catch(function(){})}
+function load(){loadSite();loadIntro();rpc("qr_stats",{k:KEY}).then(function(d){localStorage.setItem("ltqr",KEY);$("login").hidden=true;$("app").hidden=false;draw(d)}).catch(function(e){$("app").hidden=true;$("login").hidden=false;$("lerr").textContent=KEY?"Sleutel klopt niet of geen verbinding.":""})}
 function draw(d){
  var today=day(new Date()),by={},tot=0,t1=0,t7=0,week=day(new Date(Date.now()-6*864e5));
  d.links.forEach(function(l){tot+=l.total});
