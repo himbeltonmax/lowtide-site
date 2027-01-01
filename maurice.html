@@ -81,7 +81,6 @@ ul.why{padding-left:18px;margin:10px 0 0}
       <span>Jouw commissie deze maand</span>
       <div class="big" id="tot">€0</div>
       <div class="bar"><i id="totBar" style="width:0"></i></div>
-      <span id="totTxt" class="note"></span>
       <span id="accTxt"></span>
       <span id="recTxt" class="note"></span>
     </div>
@@ -121,7 +120,6 @@ function draw(){
   SIZES.forEach(s=>{acc+=s*mix[s];tot+=s*mix[s]*per;deals+=mix[s]});
   $('tot').textContent=eur(tot);
   $('totBar').style.width=(g?Math.min(100,tot/g*100):0)+'%';
-  $('totTxt').innerHTML=g?(tot>=g?`<span class="ok">Doel gehaald: ${Math.round(tot/g*100)}%</span>`:`${Math.round(tot/g*100)}% van je doel, nog ${eur(g-tot)} te gaan`):'';
   $('accTxt').textContent=`${deals} deal${deals==1?'':'s'}, ${num(acc)} accounts`;
   $('recTxt').innerHTML=tot?`Verlengen deze klanten, dan krijg je volgend jaar weer ${eur(tot)}. Houd je deze maand 12 maanden vol, dan loopt er vanaf jaar 2 <b>${eur(tot*12)} per jaar</b> aan terugkerende commissie binnen.`:'';
   $('iAcc').textContent=num(acc);$('iDay').textContent=num(acc);$('iYear').textContent=num(acc*365);
