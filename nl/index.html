@@ -393,12 +393,12 @@
     <h1 class="g-h"><span lang="nl">Wie wil je helpen?</span><span lang="en">Who do you want to help?</span></h1>
     <div class="who-ch">
       <button type="button" data-who="me"><span lang="nl">Mezelf</span><span lang="en">Myself</span></button>
-      <button type="button" data-who="kid"><span lang="nl">Mijn kind</span><span lang="en">My child</span></button>
-      <button type="button" data-who="par"><span lang="nl">Mijn ouders</span><span lang="en">My parents</span></button>
-      <button type="button" data-who="fr"><span lang="nl">Een vriend</span><span lang="en">A friend</span></button>
-      <button type="button" data-who="pt"><span lang="nl">Mijn partner</span><span lang="en">My partner</span></button>
-      <button type="button" data-who="emp"><span lang="nl">Mijn medewerkers</span><span lang="en">My employees</span></button>
-      <button type="button" data-who="stu"><span lang="nl">Mijn leerlingen</span><span lang="en">My students</span></button>
+      <button type="button" data-who="kid"><span lang="nl">Kind</span><span lang="en">Child</span></button>
+      <button type="button" data-who="par"><span lang="nl">Ouders</span><span lang="en">Parents</span></button>
+      <button type="button" data-who="fr"><span lang="nl">Vriend</span><span lang="en">Friend</span></button>
+      <button type="button" data-who="pt"><span lang="nl">Partner</span><span lang="en">Partner</span></button>
+      <button type="button" data-who="emp"><span lang="nl">Medewerkers</span><span lang="en">Employees</span></button>
+      <button type="button" data-who="stu"><span lang="nl">Leerlingen</span><span lang="en">Students</span></button>
     </div>
   </div>
 </div>
@@ -412,7 +412,7 @@
   </div>
 </div>
 <div id="qs" aria-live="polite">
-  <p class="q long"><span lang="nl"><b>50%</b> van wat jij ziet op Social Media zijn <b>advertenties en aanbevolen video’s.</b></span><span lang="en"><b>50%</b> of what you see on Social Media is <b>ads and recommended videos.</b></span></p>
+  <p class="q long"><span lang="nl" data-w="f"><b>50%</b> van wat jij ziet op Social Media zijn <b>advertenties en aanbevolen video’s.</b></span><span lang="en" data-w="f"><b>50%</b> of what you see on Social Media is <b>ads and recommended videos.</b></span></p>
   <p class="q long last"><span lang="nl" data-w="l"><b class="n-half">1 uur en 48 minuten</b> per dag kijk jij naar advertenties en mensen die je niet volgt.</span><span lang="en" data-w="l"><b class="n-half">1 hour and 48 minutes</b> a day you watch ads and people you don’t follow.</span></p>
 </div>
 <button id="hint" class="show" type="button" aria-label="Verder / Continue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -573,18 +573,18 @@
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
 
   var WHO = {
-    me:  ['Wat is jouw schermtijd?', 'What is your screentime?', '<b class="n-half"></b> per dag kijk jij naar advertenties en mensen die je niet volgt.', '<b class="n-half"></b> a day you watch ads and people you don’t follow.', 'Krijg <b class="n-half"></b><br>van je dag terug.', 'Get <b class="n-half"></b><br>of your day back.'],
-    kid: ['Wat is de schermtijd van je kind?', 'What is your child’s screentime?', '<b class="n-half"></b> per dag kijkt jouw kind naar advertenties en mensen die het niet volgt.', '<b class="n-half"></b> a day your child watches ads and people they don’t follow.', 'Geef je kind <b class="n-half"></b><br>van de dag terug.', 'Give your child <b class="n-half"></b><br>of their day back.'],
-    par: ['Wat is de schermtijd van je ouders?', 'What is your parents’ screentime?', '<b class="n-half"></b> per dag kijken jouw ouders naar advertenties en mensen die ze niet volgen.', '<b class="n-half"></b> a day your parents watch ads and people they don’t follow.', 'Geef je ouders <b class="n-half"></b><br>van hun dag terug.', 'Give your parents <b class="n-half"></b><br>of their day back.'],
-    fr:  ['Wat is de schermtijd van je vriend?', 'What is your friend’s screentime?', '<b class="n-half"></b> per dag kijkt jouw vriend naar advertenties en mensen die hij of zij niet volgt.', '<b class="n-half"></b> a day your friend watches ads and people they don’t follow.', 'Geef je vriend <b class="n-half"></b><br>van de dag terug.', 'Give your friend <b class="n-half"></b><br>of their day back.'],
-    pt:  ['Wat is de schermtijd van je partner?', 'What is your partner’s screentime?', '<b class="n-half"></b> per dag kijkt jouw partner naar advertenties en mensen die hij of zij niet volgt.', '<b class="n-half"></b> a day your partner watches ads and people they don’t follow.', 'Geef je partner <b class="n-half"></b><br>van de dag terug.', 'Give your partner <b class="n-half"></b><br>of their day back.'],
-    emp: ['Wat is de schermtijd van je medewerkers?', 'What is your employees’ screentime?', '<b class="n-half"></b> per dag kijken jouw medewerkers naar advertenties en mensen die ze niet volgen.', '<b class="n-half"></b> a day your employees watch ads and people they don’t follow.', 'Geef je team <b class="n-half"></b><br>van de dag terug.', 'Give your team <b class="n-half"></b><br>of their day back.'],
-    stu: ['Wat is de schermtijd van je leerlingen?', 'What is your students’ screentime?', '<b class="n-half"></b> per dag kijken jouw leerlingen naar advertenties en mensen die ze niet volgen.', '<b class="n-half"></b> a day your students watch ads and people they don’t follow.', 'Geef je leerlingen <b class="n-half"></b><br>van de dag terug.', 'Give your students <b class="n-half"></b><br>of their day back.']
+    me:  ['<b>50%</b> van wat jij ziet op Social Media zijn <b>advertenties en aanbevolen video’s.</b>', '<b>50%</b> of what you see on Social Media is <b>ads and recommended videos.</b>', 'Wat is jouw schermtijd?', 'What is your screentime?', '<b class="n-half"></b> per dag kijk jij naar advertenties en mensen die je niet volgt.', '<b class="n-half"></b> a day you watch ads and people you don’t follow.', 'Krijg <b class="n-half"></b><br>van je dag terug.', 'Get <b class="n-half"></b><br>of your day back.'],
+    kid: ['<b>50%</b> van wat jouw kind ziet op Social Media zijn <b>advertenties en aanbevolen video’s.</b>', '<b>50%</b> of what your child sees on Social Media is <b>ads and recommended videos.</b>', 'Wat is de schermtijd van je kind?', 'What is your child’s screentime?', '<b class="n-half"></b> per dag kijkt jouw kind naar advertenties en mensen die het niet volgt.', '<b class="n-half"></b> a day your child watches ads and people they don’t follow.', 'Geef je kind <b class="n-half"></b><br>van de dag terug.', 'Give your child <b class="n-half"></b><br>of their day back.'],
+    par: ['<b>50%</b> van wat jouw ouders zien op Social Media zijn <b>advertenties en aanbevolen video’s.</b>', '<b>50%</b> of what your parents see on Social Media is <b>ads and recommended videos.</b>', 'Wat is de schermtijd van je ouders?', 'What is your parents’ screentime?', '<b class="n-half"></b> per dag kijken jouw ouders naar advertenties en mensen die ze niet volgen.', '<b class="n-half"></b> a day your parents watch ads and people they don’t follow.', 'Geef je ouders <b class="n-half"></b><br>van hun dag terug.', 'Give your parents <b class="n-half"></b><br>of their day back.'],
+    fr:  ['<b>50%</b> van wat jouw vriend ziet op Social Media zijn <b>advertenties en aanbevolen video’s.</b>', '<b>50%</b> of what your friend sees on Social Media is <b>ads and recommended videos.</b>', 'Wat is de schermtijd van je vriend?', 'What is your friend’s screentime?', '<b class="n-half"></b> per dag kijkt jouw vriend naar advertenties en mensen die hij of zij niet volgt.', '<b class="n-half"></b> a day your friend watches ads and people they don’t follow.', 'Geef je vriend <b class="n-half"></b><br>van de dag terug.', 'Give your friend <b class="n-half"></b><br>of their day back.'],
+    pt:  ['<b>50%</b> van wat jouw partner ziet op Social Media zijn <b>advertenties en aanbevolen video’s.</b>', '<b>50%</b> of what your partner sees on Social Media is <b>ads and recommended videos.</b>', 'Wat is de schermtijd van je partner?', 'What is your partner’s screentime?', '<b class="n-half"></b> per dag kijkt jouw partner naar advertenties en mensen die hij of zij niet volgt.', '<b class="n-half"></b> a day your partner watches ads and people they don’t follow.', 'Geef je partner <b class="n-half"></b><br>van de dag terug.', 'Give your partner <b class="n-half"></b><br>of their day back.'],
+    emp: ['<b>50%</b> van wat jouw medewerkers zien op Social Media zijn <b>advertenties en aanbevolen video’s.</b>', '<b>50%</b> of what your employees see on Social Media is <b>ads and recommended videos.</b>', 'Wat is de schermtijd van je medewerkers?', 'What is your employees’ screentime?', '<b class="n-half"></b> per dag kijken jouw medewerkers naar advertenties en mensen die ze niet volgen.', '<b class="n-half"></b> a day your employees watch ads and people they don’t follow.', 'Geef je team <b class="n-half"></b><br>van de dag terug.', 'Give your team <b class="n-half"></b><br>of their day back.'],
+    stu: ['<b>50%</b> van wat jouw leerlingen zien op Social Media zijn <b>advertenties en aanbevolen video’s.</b>', '<b>50%</b> of what your students see on Social Media is <b>ads and recommended videos.</b>', 'Wat is de schermtijd van je leerlingen?', 'What is your students’ screentime?', '<b class="n-half"></b> per dag kijken jouw leerlingen naar advertenties en mensen die ze niet volgen.', '<b class="n-half"></b> a day your students watch ads and people they don’t follow.', 'Geef je leerlingen <b class="n-half"></b><br>van de dag terug.', 'Give your students <b class="n-half"></b><br>of their day back.']
   };
-  var who = document.getElementById('who');
+  var who = document.getElementById('who'), whoT = 0;
   document.querySelectorAll('.team-btn').forEach(function (a) { a.addEventListener('click', function () { a.href = LG() === 'en' ? '/companies' : '/bedrijven'; }); });
   function setWho(k) {
-    var t = WHO[k] || WHO.me, m = { h: 0, l: 2, o: 4 };
+    var t = WHO[k] || WHO.me, m = { f: 0, h: 2, l: 4, o: 6 };
     document.querySelectorAll('[data-w]').forEach(function (n) { n.innerHTML = t[m[n.dataset.w] + (n.getAttribute('lang') === 'en' ? 1 : 0)]; });
     body.classList.toggle('emp', k === 'emp');
     document.querySelectorAll('.team-btn').forEach(function (a) { a.hidden = k !== 'emp'; a.href = LG() === 'en' ? '/companies' : '/bedrijven'; });
@@ -635,7 +635,7 @@
     clock(+gs.value);
     document.querySelectorAll('.n-yr2').forEach(function (n) { n.textContent = Math.round(yr / 2) + Y(n); });
   }
-  document.getElementById('gnext').addEventListener('click', function () { lastStep = 0; next(); });
+  document.getElementById('gnext').addEventListener('click', function () { if (Date.now() - whoT < 700) return; lastStep = 0; next(); });
 
   function run() {
     ended = false; body.classList.remove('done');
@@ -744,7 +744,7 @@
   });
   document.getElementById('skip').addEventListener('click', function () { this.classList.add('on'); this.classList.remove('call'); timers.forEach(clearTimeout); timers = []; later(slowStop, 120); });
   run(); guess.classList.add('off'); inQ = true; qi = -2; hint.classList.add('show'); body.classList.add('w0');
-  document.querySelectorAll('.who-ch button').forEach(function (b) { b.addEventListener('click', function () { setWho(b.dataset.who); lastStep = 0; next(); }); }); document.getElementById('qs').style.pointerEvents = 'auto';
+  document.querySelectorAll('.who-ch button').forEach(function (b) { b.addEventListener('click', function () { whoT = Date.now(); setWho(b.dataset.who); lastStep = 0; next(); }); }); document.getElementById('qs').style.pointerEvents = 'auto';
   // Back from beta.html (#outro): straight to the outro, no intro.
   if (location.hash === '#outro') {
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
