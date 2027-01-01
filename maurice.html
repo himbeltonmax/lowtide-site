@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commissie-dashboard Lowtide</title>
+<title>Plan je maand | Lowtide</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,33 +65,9 @@ ul.why{padding-left:18px;margin:10px 0 0}
 </style>
 </head>
 <body>
-<section class="band hero"><div class="wrap grid">
-  <div>
-    <h1>Zo verdien je €20.000 commissie per maand</h1>
-    <p>Jij verkoopt Lowtide aan bedrijven: een privé-filter dat eindeloos scrollen, aanbevolen posts en advertenties uit de social apps van hun team haalt. Remote, lange salesfunnels, echte impact. Hieronder zie je per bedrijfsgrootte wat één deal jou oplevert.</p>
-    <div class="set">
-      <label>Prijs per account per jaar (€)<input id="price" type="number" min="0" step="0.05" value="29.95"></label>
-      <label>Jouw commissie (%)<input id="pct" type="number" min="0" max="100" step="1" value="50"></label>
-      <label>Doel per maand (€)<input id="goal" type="number" min="0" step="500" value="20000"></label>
-    </div>
-    <p class="note">Prijs = lowtide.eu/bedrijven, excl. btw. Commissie op het eerste jaar van elke deal. Pas aan als afspraken veranderen.</p>
-  </div>
-  <div class="goal">
-    <small>Nodig per maand voor je doel</small>
-    <div class="big" id="gAcc">–</div>
-    <small id="gTxt">accounts verkocht</small>
-    <p style="margin:14px 0 0;color:#0b2b28" id="gEx"></p>
-  </div>
-</div></section>
-
+<input id="price" type="hidden" value="29.95"><input id="pct" type="hidden" value="50"><input id="goal" type="hidden" value="20000">
 <section class="band"><div class="wrap">
-  <h2>Wat één deal oplevert</h2>
-  <p class="note">Per bedrijfsgrootte, uitgaande van één account per medewerker.</p>
-  <div class="sizes" id="sizes"></div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Plan je maand</h2>
+  <h1>Plan je maand</h1>
   <p class="note">Tik op + en – om je deal-mix voor deze maand te bouwen.</p>
   <div class="mix">
     <div id="steps"></div>
@@ -103,18 +79,6 @@ ul.why{padding-left:18px;margin:10px 0 0}
       <span id="accTxt"></span>
     </div>
   </div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Je funnel terugrekenen</h2>
-  <p class="note">Lange salesfunnel: van eerste contact tot getekende deal. De percentages zijn jouw eigen schatting, vul je echte cijfers in zodra je die hebt.</p>
-  <div class="fset">
-    <label>Contact → gesprek (%)<input id="c1" type="number" min="1" max="100" value="10"></label>
-    <label>Gesprek → demo/voorstel (%)<input id="c2" type="number" min="1" max="100" value="40"></label>
-    <label>Voorstel → deal (%)<input id="c3" type="number" min="1" max="100" value="25"></label>
-  </div>
-  <div class="funnel" id="funnel"></div>
-  <p class="note" id="fNote"></p>
 </div></section>
 
 <section class="band imp"><div class="wrap">
@@ -144,16 +108,6 @@ function draw(){
   const p=val('price'),pc=val('pct')/100,g=val('goal');
   const per=p*pc; // commissie per account
   const need=per?g/per:0;
-  $('gAcc').textContent=per?num(Math.ceil(need)):'–';
-  $('gEx').textContent=per?`Bijvoorbeeld ${(need/1000).toLocaleString('nl-NL',{maximumFractionDigits:1})} bedrijven van 1000, of ${(need/250).toLocaleString('nl-NL',{maximumFractionDigits:1})} van 250 medewerkers.`:'';
-  $('sizes').innerHTML=SIZES.map(s=>{
-    const deal=s*p,com=deal*pc,dn=com?g/com:0;
-    return `<div class="sz${mix[s]?' on':''}"><h3>${num(s)} medewerkers</h3>
-      <div class="row"><span>Dealwaarde per jaar</span><b>${eur(deal)}</b></div>
-      <span class="note">Jouw commissie</span><div class="c">${eur(com)}</div>
-      <div class="row"><span>Deals per maand voor je doel</span><b>${com?dn.toLocaleString('nl-NL',{maximumFractionDigits:1}):'–'}</b></div>
-      <div class="bar"><i style="width:${g?Math.min(100,com/g*100):0}%"></i></div>
-      <span class="note">${g?Math.round(com/g*100):0}% van je maanddoel</span></div>`}).join('');
   $('steps').innerHTML=SIZES.map(s=>`<div class="step"><div><b>${num(s)} medewerkers</b><div class="note">${eur(s*p*pc)} per deal</div></div>
     <div class="ctr"><button data-s="${s}" data-d="-1" aria-label="Eén deal minder">−</button><output>${mix[s]}</output><button data-s="${s}" data-d="1" aria-label="Eén deal meer">+</button></div></div>`).join('');
   let acc=0,tot=0,deals=0;
@@ -162,12 +116,6 @@ function draw(){
   $('totBar').style.width=(g?Math.min(100,tot/g*100):0)+'%';
   $('totTxt').innerHTML=g?(tot>=g?`<span class="ok">Doel gehaald: ${Math.round(tot/g*100)}%</span>`:`${Math.round(tot/g*100)}% van je doel, nog ${eur(g-tot)} te gaan`):'';
   $('accTxt').textContent=`${deals} deal${deals==1?'':'s'}, ${num(acc)} accounts`;
-  // funnel op basis van deals in de mix (minimaal 1)
-  const c1=val('c1')/100||1,c2=val('c2')/100||1,c3=val('c3')/100||1;
-  const d=Math.max(deals,1),props=d/c3,talks=props/c2,leads=talks/c1;
-  const rows=[['Eerste contacten',leads],['Gesprekken',talks],['Voorstellen',props],['Deals',d]];
-  $('funnel').innerHTML=rows.map(([n,v])=>`<div class="fr"><span>${n}</span><div class="bar"><i style="width:${Math.max(3,v/leads*100)}%"></i></div><b>${num(Math.ceil(v))}</b></div>`).join('');
-  $('fNote').textContent=`Per maand, voor ${d} deal${d==1?'':'s'} uit je planning. Bij lange funnels begin je nu met contacten voor deals over een paar maanden.`;
   $('iAcc').textContent=num(acc);$('iDay').textContent=num(acc);$('iYear').textContent=num(acc*365);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const s=b.dataset.s;mix[s]=Math.max(0,mix[s]+ +b.dataset.d);save();draw()});
