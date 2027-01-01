@@ -430,7 +430,7 @@
     </div>
     <button class="down lbl rise2 later" style="--d:.4s" type="button" data-to="s2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
-  <section class="sec s2 wrap" id="s2">
+  <section class="sec s2 wrap" id="s2" hidden style="display:none">
     <p class="s2-lock rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15.4l2.1 2.1 4-4" fill="none" stroke="#f7faf5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jouw eigen mobiel filtert instagram.com</span></p>
     <iframe class="duo-f rv" data-src="duo.html?v=10" title="Zonder en met Lowtide" scrolling="no" loading="eager"></iframe>
     <button class="down lbl rv" type="button" data-to="s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -460,7 +460,7 @@
     </div>
   </section>
 </main>
-<div class="pgdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+<div class="pgdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 
 <script>
 (function () {
@@ -494,7 +494,7 @@
     document.querySelectorAll('.rv').forEach(function (n) { io.observe(n); });
   } else document.querySelectorAll('.rv').forEach(function (n) { n.classList.add('in'); });
   // Calm part: one screen per swipe (like Reels).
-  var secs = calm.querySelectorAll('.sec'), pg = 0, busy = 0, cy = null, dots = document.querySelectorAll('.pgdots i');
+  var secs = calm.querySelectorAll('.sec:not([hidden])'), pg = 0, busy = 0, cy = null, dots = document.querySelectorAll('.pgdots i');
   function go(n) {
     if (n < 0 && body.classList.contains('done') && window.ltBack) { window.ltBack(); return; }
     n = Math.max(0, Math.min(secs.length - 1, n)); if (n === pg && n) return; pg = n; busy = Date.now();
